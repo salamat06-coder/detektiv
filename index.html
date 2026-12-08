@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jinoyat Tergovi — Interaktiv Detektiv</title>
+  <title>Case 404 — Jinoyat Tergovi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700&family=Special+Elite&display=swap" rel="stylesheet" />
@@ -21,7 +21,7 @@
     <!-- 1. BOSH SAHIFA -->
     <section id="screen-home" class="screen active">
       <header class="brand">
-        <span class="tag">TERGOV DOSYESI · 3–4 O‘YINCHI</span>
+        <span class="tag">CASE 404 · TERGOV DOSYESI</span>
         <h1>Jinoyat Tergovi</h1>
         <p>Dalillarni solishtiring, gumondorlar katalogini tekshiring va haqiqiy qotilni fosh eting.</p>
       </header>
@@ -65,35 +65,56 @@
       </div>
     </section>
 
-    <!-- 2. LOBBI -->
+    <!-- 2. KUTISH XONASI (CASE 404 LOBBI) -->
     <section id="screen-lobby" class="screen">
-      <div class="row wrap-row">
-        <span class="tag">KUTISH XONASI</span>
-        <button id="btn-leave-lobby" class="chip danger-chip" type="button">Chiqish</button>
+      <div class="lobby-top">
+        <div class="lobby-brand">
+          <span class="tag">MAXFIY LOBBI</span>
+          <h2>Case 404</h2>
+        </div>
+        <button id="btn-leave-lobby" class="chip danger-chip" type="button">Xonadan chiqish</button>
       </div>
 
-      <div class="card center">
-        <p class="muted small">Xona kodi</p>
-        <div id="lobby-room-code" class="code-big">----</div>
-        <div class="action-group" style="justify-content:center; margin-top:10px;">
-          <button id="btn-copy-code" class="chip" type="button">Nusxalash</button>
+      <div class="card lobby-code-card center">
+        <span class="tag">XONA KODI</span>
+        <div class="lobby-code-wrap">
+          <span class="lobby-hash">#</span>
+          <span id="lobby-room-code" class="code-big">----</span>
         </div>
-        <h3 id="lobby-scenario-title" style="margin-top:14px;"></h3>
+        <p class="small muted" style="margin-top:6px;">Kod do‘stlaringizni taklif qilish uchun</p>
+        <button id="btn-copy-code" class="chip" type="button">Kodni nusxalash</button>
+      </div>
+
+      <div class="card lobby-case-card">
+        <span class="tag">TANLANGAN SYUJET</span>
+        <h3 id="lobby-scenario-title" style="margin-top:4px;"></h3>
         <p id="lobby-scenario-loc" class="loc"></p>
-        <p id="lobby-mode-label" class="tag" style="margin-top:8px;"></p>
+
+        <div class="lobby-meta-rows">
+          <div class="lobby-meta-row">
+            <span>Rejim</span>
+            <strong id="lobby-mode-label"></strong>
+          </div>
+          <div class="lobby-meta-row">
+            <span>Tergovchilar</span>
+            <strong><span id="player-count">0</span> / 4</strong>
+          </div>
+        </div>
+
+        <p id="lobby-crime-brief" class="lobby-briefing"></p>
       </div>
 
       <div class="card">
         <div class="row">
-          <h5>Tergovchilar (<span id="player-count">0</span>/4)</h5>
-          <span class="tag">3–4 KISHI</span>
+          <h5>Tergovchilar ro‘yxati</h5>
+          <span class="tag">MIN. 3 KISHI</span>
         </div>
         <ul id="lobby-players-list" class="list"></ul>
 
         <div id="host-lobby-controls" class="hidden" style="margin-top:12px;">
-          <button id="btn-start-game" class="btn action-gold" type="button" disabled>Kamida 3 tergovchi kerak</button>
+          <button id="btn-start-game" class="btn action-gold" type="button" disabled>O‘yinni boshlash</button>
         </div>
-        <p id="guest-wait-msg" class="muted small center hidden" style="margin-top:12px;">Bosh tergovchi o‘yinni boshlashini kuting...</p>
+        <p id="guest-wait-msg" class="muted small center hidden" style="margin-top:12px;">Bosh tergovchi ishni ochishini kuting...</p>
       </div>
     </section>
 
@@ -143,7 +164,6 @@
         <button id="btn-reopen-scene" class="chip" type="button">Sahna</button>
       </div>
 
-      <!-- Maxfiy dosye + B variant dalil rasmi -->
       <div class="dossier">
         <div class="row">
           <span class="tag">SHAXSIY DOSYE &amp; DALIL</span>
@@ -177,7 +197,6 @@
         </div>
       </div>
 
-      <!-- Tablar -->
       <div class="tabs">
         <button type="button" class="tab-btn active" data-tab="tab-suspects" id="tab-suspects-btn">Katalog</button>
         <button type="button" class="tab-btn" data-tab="tab-witnesses" id="tab-witnesses-btn">Guvohlar</button>
@@ -185,7 +204,6 @@
       </div>
       <p id="tab-hint" class="muted small"></p>
 
-      <!-- Gumondorlar katalogi -->
       <div id="tab-suspects" class="tab-panel active">
         <div class="catalog-toolbar">
           <input id="suspect-search" class="field search-field" type="search" placeholder="Gumondorni qidirish..." autocomplete="off" />
@@ -199,12 +217,10 @@
         <div id="suspects-cards-container" class="catalog-grid"></div>
       </div>
 
-      <!-- Guvohlar -->
       <div id="tab-witnesses" class="tab-panel">
         <div id="witnesses-cards-container" class="stack"></div>
       </div>
 
-      <!-- Ovoz berish -->
       <div id="tab-vote" class="tab-panel">
         <div class="card">
           <h5>Bosqich ovozi</h5>
@@ -215,7 +231,6 @@
         </div>
       </div>
 
-      <!-- Bosh tergovchi boshqaruvi -->
       <div id="host-stage-bar" class="host hidden">
         <span class="tag">BOSH TERGOVCHI BOSHQARUVI</span>
         <p id="host-vote-hint" class="small muted"></p>
@@ -247,7 +262,6 @@
     </section>
   </main>
 
-  <!-- GUMONDOR BATAFSIL MODALI -->
   <div id="suspect-modal" class="modal hidden" role="dialog" aria-modal="true">
     <div id="suspect-modal-backdrop" class="modal-backdrop"></div>
     <div id="suspect-modal-body" class="modal-card"></div>
