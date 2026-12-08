@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Case 404 — Detektiv Terminali</title>
+  <title>Case 404 — Tergov Terminali</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&family=Special+Elite&family=JetBrains+Mono:wght@500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -17,30 +17,30 @@
     <!-- 1. BOSH EKRAN -->
     <section id="screen-home" class="screen active">
       <header class="brand">
-        <span class="tag">● CASE 404 // 3–4 DETEKTIV</span>
+        <span class="tag">● TASHQI TERGOV GURUHI // CASE 404</span>
         <h1>Case 404</h1>
-        <p>Har bir detektivga alohida dalil va guvohlik tushadi. Dalillar bir-biriga o‘xshamaydi — diqqat bilan tinglang, ziddiyatlarni toping va qotilni fosh eting.</p>
+        <p>Siz voqea joyiga yetib kelgan mustaqil tergovchilarsiz. Kamera loglari, guvoh ko‘rsatmalari va ashyoviy dalillarni solishtiring — har bosqichda bitta gumondorni tergovdan chiqarib, qotilni aniqlang.</p>
       </header>
       <div class="card">
-        <label for="player-name">Detektiv ismingiz</label>
+        <label for="player-name">Tergovchi ismingiz</label>
         <input id="player-name" class="field" placeholder="Masalan: Jasur" maxlength="16" />
 
-        <label for="scenario-select">Syujetni tanlang (5 ta ish)</label>
+        <label for="scenario-select">Ishni tanlang (5 ta syujet)</label>
         <select id="scenario-select" class="field"></select>
 
-        <label>O‘yin rejimi</label>
+        <label>Tergov rejimi</label>
         <div class="modes">
           <button type="button" class="mode-btn active" data-mode="pvp">
-            <strong>Ichimizdagi soya</strong>
-            <small>Qotil o‘yinchilar orasida</small>
+            <strong>Ichki gumondor (PvP)</strong>
+            <small>Qotil o‘yinchilar orasida, soxta alibi bilan</small>
           </button>
           <button type="button" class="mode-btn" data-mode="coop">
             <strong>Yopiq ish (Co-op)</strong>
-            <small>Hamma detektiv, qotil 5 gumondor orasida</small>
+            <small>Tergovchilar jamoasi vs 6 gumondor</small>
           </button>
         </div>
 
-        <button id="btn-create-room" class="btn primary">Xona yaratish</button>
+        <button id="btn-create-room" class="btn primary">Tergov xonasi yaratish</button>
         <p class="or">yoki mavjud xonaga kiring</p>
         <div class="join-row">
           <input id="room-code-input" class="field code" placeholder="KOD" maxlength="4" />
@@ -59,35 +59,35 @@
         </div>
         <div class="action-group">
           <button id="btn-copy-code" class="chip">Nusxalash</button>
-          <button id="btn-leave-lobby" class="chip danger-chip">Xonadan chiqish</button>
+          <button id="btn-leave-lobby" class="chip danger-chip">Chiqish</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="row"><span class="muted">Syujet</span><strong id="lobby-scenario-title"></strong></div>
+        <div class="row"><span class="muted">Ish</span><strong id="lobby-scenario-title"></strong></div>
         <div class="row"><span class="muted">Rejim</span><strong id="lobby-mode-label"></strong></div>
         <p id="lobby-scenario-loc" class="loc"></p>
       </div>
 
       <div class="card">
-        <div class="row"><h3>O‘yinchilar (<span id="player-count">0</span>/4)</h3><span class="tag">kamida 3</span></div>
+        <div class="row"><h3>Tergovchilar (<span id="player-count">0</span>/4)</h3><span class="tag">3–4 kishi</span></div>
         <ul id="lobby-players-list" class="list"></ul>
       </div>
 
       <div class="card rules-box">
-        <h5>Qat’iy qoidalar</h5>
+        <h5>Tergov tartibi</h5>
         <ul class="rules-list">
-          <li>Dalillar har bir o‘yinchiga turlicha tushadi — ularni solishtiring.</li>
-          <li>PvP da detektivlar yutishi uchun ovozlarning <strong>kamida 2/3 qismi</strong> to‘g‘ri bo‘lishi shart.</li>
-          <li>Ovoz berilgach, uni o‘zgartirib bo‘lmaydi.</li>
+          <li>4 bosqich davomida yangi kamera, guvoh va ashyoviy dalillar ochiladi.</li>
+          <li>Har bosqich oxirida ovoz berib, bitta gumondor bo‘yicha qaror chiqariladi.</li>
+          <li>Agar gumondor qotil bo‘lsa — ish ochiladi; begunoh chiqarilsa, uning tafsilotlari ochiladi.</li>
         </ul>
       </div>
 
-      <div id="host-lobby-controls" class="hidden"><button id="btn-start-game" class="btn primary" disabled>Boshlash</button></div>
-      <p id="guest-wait-msg" class="muted center hidden">Host o‘yinni boshlashini kuting...</p>
+      <div id="host-lobby-controls" class="hidden"><button id="btn-start-game" class="btn primary" disabled>Tergovni boshlash</button></div>
+      <p id="guest-wait-msg" class="muted center hidden">Bosh tergovchi (Host) ishni ochishini kuting...</p>
     </section>
 
-    <!-- 3. VAZIYAT SAHNASI (ORQA FON RASMI + BLUR OYNA) -->
+    <!-- 3. BOSQICH VAZIYATI SAHNASI -->
     <section id="screen-scene" class="screen">
       <div class="scene">
         <div class="row">
@@ -96,12 +96,13 @@
         </div>
         <h2 id="scene-title"></h2>
         <p id="scene-description" class="story"></p>
+        <div id="scene-debate-box" class="debate-prompt"></div>
         <div id="scene-alert-box" class="alert"></div>
-        <button id="btn-enter-dashboard" class="btn primary">Detektiv oynasiga o‘tish →</button>
+        <button id="btn-enter-dashboard" class="btn primary">Tergov paneliga o‘tish →</button>
       </div>
     </section>
 
-    <!-- 4. DETEKTIV OYNASI (DASHBOARD) -->
+    <!-- 4. TERGOV PANELI (DASHBOARD) -->
     <section id="screen-dashboard" class="screen">
       <div class="row head wrap-row">
         <div>
@@ -109,64 +110,68 @@
           <h3 id="dash-scenario-name"></h3>
         </div>
         <div class="action-group">
-          <button id="btn-reopen-scene" class="chip">Voqea sahnasi</button>
+          <button id="btn-reopen-scene" class="chip">Bosqich bayoni</button>
           <button id="btn-leave-game" class="chip danger-chip">Chiqish</button>
         </div>
       </div>
 
-      <!-- Mening Maxfiy Dosyem -->
+      <!-- Jinoyat xulosasi va Tergovchi hisoboti -->
       <div class="dossier">
         <div class="row">
           <div>
-            <span class="badge">Maxfiy dosye</span>
-            <h4 id="my-character-name"></h4>
+            <span class="badge">Jinoyat protokoli</span>
+            <h4 id="crime-method-title"></h4>
           </div>
           <button id="btn-toggle-secret" class="chip">Yashirish</button>
         </div>
         <div id="secret-content">
+          <p id="crime-scene-summary" class="story-sm"></p>
           <div id="my-role-banner" class="role"></div>
-          <p class="secret"><strong>Sizning siringiz:</strong> <span id="my-secret-text"></span></p>
-          <p id="my-directive-box" class="directive hidden"></p>
-          <h5>Sizga tushgan shaxsiy dalil</h5>
+          <p id="my-pvp-secret" class="secret hidden"></p>
+
+          <h5>Sizga kelgan manba dalillari (kamera / guvoh / hujjat)</h5>
           <ul id="my-clues-list" class="clues"></ul>
 
-          <!-- Shaxsiy tergov qaydnomasi -->
+          <h5>Chiqarilgan gumondorlar tarixi</h5>
+          <ul id="eliminated-list" class="clues compact-list"></ul>
+
           <div class="notes-box">
-            <label for="detective-notes">Shaxsiy qaydlar (faqat sizning telefoningizda)</label>
-            <textarea id="detective-notes" class="notes-input" rows="3" placeholder="Har bir hamkasbingiz aytgan faktni yozib boring..."></textarea>
+            <label for="detective-notes">Shaxsiy tergov daftari (faqat sizda)</label>
+            <textarea id="detective-notes" class="notes-input" rows="3" placeholder="Soatlar, guvoh so‘zlari va ziddiyatlarni yozib boring..."></textarea>
           </div>
         </div>
-        <div id="secret-hidden-placeholder" class="masked hidden">Dosye yopiq. Ko‘rish uchun «Ochish»ni bosing.</div>
+        <div id="secret-hidden-placeholder" class="masked hidden">Panel yopiq. Ko‘rish uchun «Ochish»ni bosing.</div>
       </div>
 
       <!-- Tablar -->
       <div class="tabs">
-        <button id="tab-players-btn" class="tab-btn active" data-tab="tab-players">Hamkasblar</button>
-        <button id="tab-npcs-btn" class="tab-btn" data-tab="tab-npcs">Gumondorlar</button>
+        <button id="tab-suspects-btn" class="tab-btn active" data-tab="tab-suspects">Gumondorlar</button>
+        <button id="tab-witnesses-btn" class="tab-btn" data-tab="tab-witnesses">Guvohlar va izlar</button>
         <button id="tab-vote-btn" class="tab-btn" data-tab="tab-vote">Ovoz berish</button>
       </div>
       <p id="tab-hint" class="muted small"></p>
 
-      <div id="tab-players" class="tab-panel active">
-        <div id="players-cards-container" class="stack"></div>
+      <div id="tab-suspects" class="tab-panel active">
+        <div id="suspects-cards-container" class="stack"></div>
       </div>
 
-      <div id="tab-npcs" class="tab-panel">
-        <div id="npcs-cards-container" class="stack"></div>
+      <div id="tab-witnesses" class="tab-panel">
+        <div id="witnesses-cards-container" class="stack"></div>
       </div>
 
       <div id="tab-vote" class="tab-panel">
         <div class="card">
-          <h4>Qotilni tanlang</h4>
+          <h4>Bosqich yakuni: Gumondorni chiqarish ovozi</h4>
           <p id="vote-instruction" class="muted small"></p>
           <div id="vote-options-container" class="stack"></div>
-          <button id="btn-submit-vote" class="btn danger" disabled>Ovozni tasdiqlash</button>
+          <button id="btn-submit-vote" class="btn danger" disabled>Ovozni yuborish</button>
           <p id="vote-status-msg" class="muted center small"></p>
         </div>
       </div>
 
       <div id="host-stage-bar" class="host hidden">
-        <span class="tag">Host boshqaruvi</span>
+        <span class="tag">Bosh tergovchi boshqaruvi</span>
+        <p id="host-vote-hint" class="muted small"></p>
         <button id="btn-next-stage" class="btn ghost">Keyingi bosqich</button>
       </div>
     </section>
@@ -174,16 +179,16 @@
     <!-- 5. YAKUNIY NATIJA -->
     <section id="screen-result" class="screen">
       <div class="card">
-        <span class="badge">Ish yopildi</span>
+        <span class="badge">Tergov yakuni</span>
         <h2 id="result-headline"></h2>
         <div class="culprit">
-          <span class="muted">Qotil</span>
+          <span class="muted">Haqiqiy qotil</span>
           <h3 id="result-culprit-name"></h3>
         </div>
         <p id="result-explanation" class="story"></p>
         <h5 id="fates-title"></h5>
         <ul id="result-fates" class="clues"></ul>
-        <h5>Ovozlar</h5>
+        <h5>Ovozlar tarixi</h5>
         <ul id="result-votes-list" class="clues"></ul>
         <button id="btn-back-home" class="btn primary">Bosh menyu</button>
       </div>
