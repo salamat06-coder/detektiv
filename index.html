@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&family=Special+Elite&family=JetBrains+Mono:wght@500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body data-theme="silk">
+<body data-theme="silk" data-stage="0">
   <div class="bg"></div>
   <div id="bg-photo" class="bg-photo"></div>
   <div class="bg-vignette"></div>
@@ -17,9 +17,9 @@
     <!-- 1. BOSH EKRAN -->
     <section id="screen-home" class="screen active">
       <header class="brand">
-        <span class="tag">● MULTIPLAYER DETECTIVE // 3–4 O‘YINCHI</span>
+        <span class="tag">● CASE 404 // 3–4 DETEKTIV</span>
         <h1>Case 404</h1>
-        <p>3–4 detektiv bitta qotilni qidiradi. Dalillar hammaga bo‘lib tarqatiladi — gaplashmasangiz va belgilarni solishtirmasangiz yechim topilmaydi.</p>
+        <p>Har bir detektivga alohida dalil va guvohlik tushadi. Dalillar bir-biriga o‘xshamaydi — diqqat bilan tinglang, ziddiyatlarni toping va qotilni fosh eting.</p>
       </header>
       <div class="card">
         <label for="player-name">Detektiv ismingiz</label>
@@ -32,7 +32,7 @@
         <div class="modes">
           <button type="button" class="mode-btn active" data-mode="pvp">
             <strong>Ichimizdagi soya</strong>
-            <small>Qotil o‘yinchilardan biri</small>
+            <small>Qotil o‘yinchilar orasida</small>
           </button>
           <button type="button" class="mode-btn" data-mode="coop">
             <strong>Yopiq ish (Co-op)</strong>
@@ -52,19 +52,37 @@
 
     <!-- 2. KUTISH XONASI (LOBBY) -->
     <section id="screen-lobby" class="screen">
-      <div class="row">
-        <div><span class="tag">Xona kodi</span><h2 id="lobby-room-code" class="code-big">----</h2></div>
-        <button id="btn-copy-code" class="chip">Nusxalash</button>
+      <div class="row wrap-row">
+        <div>
+          <span class="tag">Xona kodi</span>
+          <h2 id="lobby-room-code" class="code-big">----</h2>
+        </div>
+        <div class="action-group">
+          <button id="btn-copy-code" class="chip">Nusxalash</button>
+          <button id="btn-leave-lobby" class="chip danger-chip">Xonadan chiqish</button>
+        </div>
       </div>
+
       <div class="card">
         <div class="row"><span class="muted">Syujet</span><strong id="lobby-scenario-title"></strong></div>
         <div class="row"><span class="muted">Rejim</span><strong id="lobby-mode-label"></strong></div>
         <p id="lobby-scenario-loc" class="loc"></p>
       </div>
+
       <div class="card">
         <div class="row"><h3>O‘yinchilar (<span id="player-count">0</span>/4)</h3><span class="tag">kamida 3</span></div>
         <ul id="lobby-players-list" class="list"></ul>
       </div>
+
+      <div class="card rules-box">
+        <h5>Qat’iy qoidalar</h5>
+        <ul class="rules-list">
+          <li>Dalillar har bir o‘yinchiga turlicha tushadi — ularni solishtiring.</li>
+          <li>PvP da detektivlar yutishi uchun ovozlarning <strong>kamida 2/3 qismi</strong> to‘g‘ri bo‘lishi shart.</li>
+          <li>Ovoz berilgach, uni o‘zgartirib bo‘lmaydi.</li>
+        </ul>
+      </div>
+
       <div id="host-lobby-controls" class="hidden"><button id="btn-start-game" class="btn primary" disabled>Boshlash</button></div>
       <p id="guest-wait-msg" class="muted center hidden">Host o‘yinni boshlashini kuting...</p>
     </section>
@@ -85,12 +103,15 @@
 
     <!-- 4. DETEKTIV OYNASI (DASHBOARD) -->
     <section id="screen-dashboard" class="screen">
-      <div class="row head">
+      <div class="row head wrap-row">
         <div>
           <span id="dash-stage-label" class="tag"></span>
           <h3 id="dash-scenario-name"></h3>
         </div>
-        <button id="btn-reopen-scene" class="chip">Voqea sahnasi</button>
+        <div class="action-group">
+          <button id="btn-reopen-scene" class="chip">Voqea sahnasi</button>
+          <button id="btn-leave-game" class="chip danger-chip">Chiqish</button>
+        </div>
       </div>
 
       <!-- Mening Maxfiy Dosyem -->
@@ -105,13 +126,14 @@
         <div id="secret-content">
           <div id="my-role-banner" class="role"></div>
           <p class="secret"><strong>Sizning siringiz:</strong> <span id="my-secret-text"></span></p>
-          <h5>Sizga tushgan dalillar va kuzatuvlar</h5>
+          <p id="my-directive-box" class="directive hidden"></p>
+          <h5>Sizga tushgan shaxsiy dalil</h5>
           <ul id="my-clues-list" class="clues"></ul>
 
           <!-- Shaxsiy tergov qaydnomasi -->
           <div class="notes-box">
             <label for="detective-notes">Shaxsiy qaydlar (faqat sizning telefoningizda)</label>
-            <textarea id="detective-notes" class="notes-input" rows="2" placeholder="Do‘stlaringiz aytgan belgilarni shu yerga yozib boring..."></textarea>
+            <textarea id="detective-notes" class="notes-input" rows="3" placeholder="Har bir hamkasbingiz aytgan faktni yozib boring..."></textarea>
           </div>
         </div>
         <div id="secret-hidden-placeholder" class="masked hidden">Dosye yopiq. Ko‘rish uchun «Ochish»ni bosing.</div>
