@@ -1,30 +1,47 @@
-// ============ 1. FIREBASE (detektiv-bd9c2) ============
-firebase.initializeApp({
-  apiKey: "AIzaSyA1lYC2DGNC-NynhJXRE70m2bfFp6WfiUU",
-  authDomain: "detektiv-bd9c2.firebaseapp.com",
-  databaseURL: "[https://detektiv-bd9c2-default-rtdb.europe-west1.firebasedatabase.app](https://detektiv-bd9c2-default-rtdb.europe-west1.firebasedatabase.app)",
-  projectId: "detektiv-bd9c2",
-  storageBucket: "detektiv-bd9c2.firebasestorage.app",
-  messagingSenderId: "157990172133",
-  appId: "1:157990172133:web:c93128021ce5f0c1b0eb0c"
-});
-const db = firebase.database();
+// ============ 1. YORDAMCHILAR (ENG TEPADA BO'LISHI SHART) ============
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[c]));
+const rng = (a) => () => {
+  a |= 0;
+  a = (a + 0x6D2B79F5) | 0;
+  let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
 
-// Zaxira SVG avatar / dalil tasviri (rasm yuklanmasa avtomatik ishlaydi)
 function fallbackSvg(title, subtitle, accent = "#e0b054") {
-  const svg = `<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="600" height="360" viewBox="0 0 600 360">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
     <rect width="600" height="360" fill="#121722"/>
-    <circle cx="300" cy="135" r="56" fill="#232c3d" stroke="${accent}" stroke-width="3"/>
-    <path d="M180 315c10-62 56-96 120-96s110 34 120 96" fill="#1c2433" stroke="${accent}" stroke-width="2"/>
+    <circle cx="300" cy="135" r="56" fill="#232c3d" stroke="${esc(accent)}" stroke-width="3"/>
+    <path d="M180 315c10-62 56-96 120-96s110 34 120 96" fill="#1c2433" stroke="${esc(accent)}" stroke-width="2"/>
     <text x="300" y="252" text-anchor="middle" fill="#ebe4d8" font-family="Arial, sans-serif" font-size="22" font-weight="bold">${esc(title)}</text>
-    <text x="300" y="282" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="14">${esc(subtitle)}</text>
+    <text x="300" y="282" text-anchor="middle" fill="${esc(accent)}" font-family="monospace" font-size="14">${esc(subtitle)}</text>
   </svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-// ============ 2. 5 TA CHUQUR TERGOV SYUJETI ============
+// ============ 2. FIREBASE (detektiv-bd9c2) ============
+if (!firebase.apps.length) {
+  firebase.initializeApp({
+    apiKey: "AIzaSyA1lYC2DGNC-NynhJXRE70m2bfFp6WfiUU",
+    authDomain: "detektiv-bd9c2.firebaseapp.com",
+    databaseURL: "https://detektiv-bd9c2-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "detektiv-bd9c2",
+    storageBucket: "detektiv-bd9c2.firebasestorage.app",
+    messagingSenderId: "157990172133",
+    appId: "1:157990172133:web:c93128021ce5f0c1b0eb0c"
+  });
+}
+const db = firebase.database();
+
+// ============ 3. 5 TA CHUQUR TERGOV SYUJETI ============
 const SCENARIOS = [
-  // 1. IPAK YO'LI EKSPRESSI
   {
     id: "silk", theme: "silk",
     title: "Ipak Yo'li Ekspressi, 1931",
@@ -32,32 +49,32 @@ const SCENARIOS = [
     crimeMethod: "Zaharlangan choy va boshi qattiq jism bilan urilgan (23:50 atrofida)",
     crimeSummary: "Professor Bahrom Qosimov 7-kupeda topildi. Piyolada achchiq bodom qoldig'i, stol yonida mis naycha va sindirilgan chiroq shishasi bor. «Oltin ipak o'ramasi» yo'qolgan.",
     evidencePhotos: [
-      "[https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=75)"
+      "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=75"
     ],
     stages: [
       { badge: "1-bosqich: Kupe № 7", time: "23:55", timer: "15:00",
-        bg: "[https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Kupe № 7",
         text: "Tashqi tergov guruhi poyezdni keyingi bekatda qarshi oldi. Professorning yonida yarim ichilgan choy va og'ir jez shamdon topildi. Soat 23:52 da to'xtagan.",
         debate: "Qotil kimligini aniqlang va 23:30–00:05 oralig'idagi harakatlarni solishtiring.",
         alert: "1-bosqich dalillari va gumondorlarning soatbay harakati ochildi." },
       { badge: "2-bosqich: Konduktor daftari", time: "01:20", timer: "12:00",
-        bg: "[https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Vagon-restoran va jurnal",
         text: "Vagon-restoran oshpazi 23:35 da 7-kupega choy yuborilganini aytdi, lekin konduktor daftaridan 23:00–00:30 oralig'i yirtib olingan.",
         debate: "Oshpaz, konduktor va gumondorlarning soatlari o'rtasidagi ziddiyatni toping.",
         alert: "2-bosqichda gumondorlarga qo'shimcha dalillar qo'shildi." },
       { badge: "3-bosqich: Tambur va cho'l", time: "03:10", timer: "08:00",
-        bg: "[https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Oxirgi vagon tamburi",
         text: "Tamburdan bo'sh mis naycha va nam mato topildi. Ayrim buyumlarda qizil cho'l loyi va oltin zarra izlari sezildi.",
         debate: "Qaysi gumondorning izlari va vaqti ashyoviy dalillarga mos kelishini aniqlang.",
         alert: "3-bosqich: navbatdagi gumondor bo'yicha ovoz bering." },
       { badge: "4-bosqich: Yakuniy fosh etish", time: "04:40", timer: "05:00",
-        bg: "[https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Buxoro yaqinlashmoqda",
         text: "Barcha so'roq bayonnomalari va ashyoviy dalillar jamlandi. Qotilni fosh etish uchun yakuniy dalil zanjirini yakunlang.",
         debate: "Yakuniy qaror: eng shubhali gumondorni aniqlab, ovoz bering.",
@@ -83,12 +100,12 @@ const SCENARIOS = [
       { name: "Nigora Rashidova", bio: "Professorning shaxsiy hamshirasi.", secret: "Professorga dorini bir marta noto'g'ri bergansiz." }
     ],
     npcs: [
-      { name: "Anvar", role: "Konduktor", cat: "staff", status: "Gumondor", bio: "Barcha kupe kalitlari uning belbog'ida.", avatar: "[https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Madam Lena", role: "Sirk raqqosasi", cat: "guests", status: "Shubhali", bio: "Oxirgi bekatda ko'tarilgan, yuki juda og'ir.", avatar: "[https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Kapitan Orlov", role: "Chegarachi", cat: "other", status: "Ehtimol", bio: "Cho'lda qidiruv ishlarini olib borgan.", avatar: "[https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Hasan", role: "Restoran oshpazi", cat: "staff", status: "Shubhali", bio: "Professorga oxirgi choyni damlagan.", avatar: "[https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Qori Sattor", role: "Savdogar", cat: "guests", status: "Toza", bio: "Poyezdda hamma bilan tanish.", avatar: "[https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Dilbar opa", role: "Arxivchi", cat: "guests", status: "Ehtimol", bio: "Samarqanddan qadimiy yozuvlarni olib ketayotgan yo'lovchi.", avatar: "[https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=75)" }
+      { name: "Anvar", role: "Konduktor", cat: "staff", status: "Gumondor", bio: "Barcha kupe kalitlari uning belbog'ida.", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75" },
+      { name: "Madam Lena", role: "Sirk raqqosasi", cat: "guests", status: "Shubhali", bio: "Oxirgi bekatda ko'tarilgan, yuki juda og'ir.", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75" },
+      { name: "Kapitan Orlov", role: "Chegarachi", cat: "other", status: "Ehtimol", bio: "Cho'lda qidiruv ishlarini olib borgan.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75" },
+      { name: "Hasan", role: "Restoran oshpazi", cat: "staff", status: "Shubhali", bio: "Professorga oxirgi choyni damlagan.", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75" },
+      { name: "Qori Sattor", role: "Savdogar", cat: "guests", status: "Toza", bio: "Poyezdda hamma bilan tanish.", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75" },
+      { name: "Dilbar opa", role: "Arxivchi", cat: "guests", status: "Ehtimol", bio: "Samarqanddan qadimiy yozuvlarni olib ketayotgan yo'lovchi.", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=75" }
     ],
     witnesses: [
       { who: "Guvoh: Vagon xodimi", detail: "23:45 da 7-kupe eshigi yarim ochiq turganini, ichkaridan esa choy piyolasi ovozi eshitilganini aytdi." },
@@ -97,8 +114,6 @@ const SCENARIOS = [
       { who: "Maxfiy guvohlik", detail: "Guvohlardan biri jinoyat vaqtida o'zini ham shubhali tutgan — u ham tekshiruv ostida." }
     ]
   },
-
-  // 2. NEON TOKIO 2089
   {
     id: "neon", theme: "neon",
     title: "Neon Tokio 2089",
@@ -106,32 +121,32 @@ const SCENARIOS = [
     crimeMethod: "Neyro-impuls zarbasi va kriokamera gazining oshirilishi (03:10)",
     crimeSummary: "Bosh muhandis Dr. Hana Mizuki 88-qavatda topildi. Kvant yadrosi olingan, 90 soniyalik kamera uzilishi va kuygan sim izlari qolgan.",
     evidencePhotos: [
-      "[https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=75)"
+      "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=75"
     ],
     stages: [
       { badge: "1-bosqich: 88-qavat", time: "03:18", timer: "15:00",
-        bg: "[https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Kvant laboratoriyasi",
         text: "Kiber-tergov guruhi binoga kirdi. Hana Mizuki kriokamera yonida topildi, xavfsizlik tizimi 03:09–03:11 oralig'ida qo'lda bloklangan.",
         debate: "03:00–03:15 oralig'ida kimda 88-qavat ruxsatnomasi yoki texnik kirish bo'lganini aniqlang.",
         alert: "1-bosqich: gumondorlarning soatbay harakati va dastlabki dalillar ochildi." },
       { badge: "2-bosqich: Server loglari", time: "03:45", timer: "12:00",
-        bg: "[https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Server va lift terminali",
         text: "Terminal buferidan o'chirilgan buyruq tiklandi: 03:10 da admin kaliti bilan yadro qulfi ochilgan.",
         debate: "03:10 dagi buyruq kimning soatbay harakatiga mos kelishini muhokama qiling.",
         alert: "2-bosqichda har bir gumondorga yangi dalil qatori qo'shildi." },
       { badge: "3-bosqich: Tomdagi maydoncha", time: "04:10", timer: "08:00",
-        bg: "[https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Tomdagi dron maydonchasi",
         text: "Tomda dron qoldiqlari, siber-gel va kislota tomchilari topildi. Qochish yo'nalishi aniqlandi.",
         debate: "Dron izlari va kislota qaysi gumondorning profiliga bog'lanishini tekshiring.",
         alert: "3-bosqich: navbatdagi gumondorni chiqarish uchun ovoz bering." },
       { badge: "4-bosqich: Yakuniy tahlil", time: "04:35", timer: "05:00",
-        bg: "[https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Shibuya blokadasi",
         text: "Barcha loglar va guvohliklar jamlandi. Qotilni aniqlab, ishni yakunlang.",
         debate: "Yakuniy muhokama: qotilning usuli, ashyosi va vaqtini solishtirib, qaror chiqaring.",
@@ -157,12 +172,12 @@ const SCENARIOS = [
       { name: "Mika Nomura", bio: "Dron operatori va mustaqil jurnalist.", secret: "Siz Hananing intervyusini yashirincha yozib olgansiz." }
     ],
     npcs: [
-      { name: "Hiroshi-9", role: "Robot qorovul", cat: "staff", status: "Shubhali", bio: "Qo'riqlash tizimining asosiy interfeysi.", avatar: "[https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Dr. Sora", role: "Genetik", cat: "staff", status: "Gumondor", bio: "Hana bilan bir loyihada ishlagan.", avatar: "[https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Taro", role: "Bar egasi", cat: "guests", status: "Ehtimol", bio: "Binoning pastki qavatidagi barni yuritadi.", avatar: "[https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Akira", role: "Vositachi", cat: "other", status: "Gumondor", bio: "Qora bozor orqali texnologiya savdosini bilib turadi.", avatar: "[https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Emi-X", role: "Virtual idol", cat: "other", status: "Toza", bio: "Hana yaratgan sun'iy ongli xostes.", avatar: "[https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Kenji", role: "Kriogen texnik", cat: "staff", status: "Ehtimol", bio: "88-qavat sovutish quvurlariga javobgar.", avatar: "[https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75)" }
+      { name: "Hiroshi-9", role: "Robot qorovul", cat: "staff", status: "Shubhali", bio: "Qo'riqlash tizimining asosiy interfeysi.", avatar: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=75" },
+      { name: "Dr. Sora", role: "Genetik", cat: "staff", status: "Gumondor", bio: "Hana bilan bir loyihada ishlagan.", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=75" },
+      { name: "Taro", role: "Bar egasi", cat: "guests", status: "Ehtimol", bio: "Binoning pastki qavatidagi barni yuritadi.", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75" },
+      { name: "Akira", role: "Vositachi", cat: "other", status: "Gumondor", bio: "Qora bozor orqali texnologiya savdosini bilib turadi.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75" },
+      { name: "Emi-X", role: "Virtual idol", cat: "other", status: "Toza", bio: "Hana yaratgan sun'iy ongli xostes.", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75" },
+      { name: "Kenji", role: "Kriogen texnik", cat: "staff", status: "Ehtimol", bio: "88-qavat sovutish quvurlariga javobgar.", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75" }
     ],
     witnesses: [
       { who: "Guvoh: Tungi navbatchi", detail: "03:09 da kriokamera yonida qisqa chaqnash va metall ovozi eshitilganini aytdi." },
@@ -171,8 +186,6 @@ const SCENARIOS = [
       { who: "Guvohlik ogohlantirishi", detail: "Guvohlar orasida ham holatni ataylab chalkashtirgan shaxs bo'lishi mumkin." }
     ]
   },
-
-  // 3. ORBITA-9
   {
     id: "orbit", theme: "orbit",
     title: "Orbita-9",
@@ -180,32 +193,32 @@ const SCENARIOS = [
     crimeMethod: "Skafandr klapanining ochilishi va bosim tushishi (Kun 112, 14:20)",
     crimeSummary: "Kapitan Elena Vorobyova ichki shlyuzda topildi. Gen-bank konteyneri bo'shatilgan, skafandr ulagichi buzilgan.",
     evidencePhotos: [
-      "[https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=75)"
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=75"
     ],
     stages: [
       { badge: "1-bosqich: Shlyuz moduli", time: "14:25", timer: "15:00",
-        bg: "[https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Ichki shlyuz moduli",
         text: "Qutqaruv moduli stansiyaga tutashdi. Kapitan shlyuz yaqinida topildi, kislorod datchigi 14:20 da keskin o'zgarish qayd etgan.",
         debate: "14:00–14:25 oralig'ida shlyuz va gen-bank moduliga kim yaqin bo'lganini aniqlang.",
         alert: "1-bosqich: gumondorlarning soatbay harakati ochildi." },
       { badge: "2-bosqich: Bort jurnali", time: "15:10", timer: "12:00",
-        bg: "[https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Boshqaruv va bort jurnali",
         text: "Bort jurnali 14:15 da zaxira kod ishlatilganini ko'rsatdi. Gumondorlarda yangi dalillar ochildi.",
         debate: "Zaxira kodni kim biladi va kimning harakati o'sha daqiqaga to'g'ri keladi?",
         alert: "2-bosqichda gumondorlarga yangi dalillar qo'shildi." },
       { badge: "3-bosqich: Ombor va skafandrlar", time: "16:00", timer: "08:00",
-        bg: "[https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Gen-bank ombori",
         text: "Sovutgich-konteyner ochiq, lekin namunalar boshqa kapsulaga o'tkazilgan. Reaktor moyi va bo'yoq izlari tekshirildi.",
         debate: "Namunalarni kim yashirgan va kimning izi dalillarga mos?",
         alert: "3-bosqich: navbatdagi gumondor bo'yicha ovoz bering." },
       { badge: "4-bosqich: Yakuniy xulosa", time: "16:45", timer: "05:00",
-        bg: "[https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Orbita-9 komandasi",
         text: "Orbita oynasi yopilmoqda. Barcha dalil va guvohliklarni solishtirib, haqiqiy qotilni aniqlang.",
         debate: "Yakuniy muhokama: qotilni barcha dalillar bo'yicha tasdiqlang.",
@@ -231,12 +244,12 @@ const SCENARIOS = [
       { name: "Lin Mei", bio: "Aloqa mutaxassisi.", secret: "Yerga yashirin xabar yuborgansiz." }
     ],
     npcs: [
-      { name: "Dr. Kovalenko", role: "Fizik", cat: "staff", status: "Gumondor", bio: "Kapitan bilan tez-tez bahslashgan.", avatar: "[https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Pablo", role: "Texnik-oshpaz", cat: "staff", status: "Shubhali", bio: "Ombor kalitlari unda.", avatar: "[https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Hana", role: "Astro-geolog", cat: "guests", status: "Ehtimol", bio: "Tashqi namunalar bilan ishlaydi.", avatar: "[https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Mayor Brandt", role: "Harbiy kuzatuvchi", cat: "other", status: "Shubhali", bio: "Stansiyaga Yerdan yuborilgan.", avatar: "[https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75)" },
-      { name: "ARIA-log", role: "Tizim nazoratchisi", cat: "other", status: "Toza", bio: "Avtomatik eshik loglarini yuritadi.", avatar: "[https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Nora Lin", role: "Tibbiy ofitser", cat: "staff", status: "Ehtimol", bio: "Ekipaj salomatligi hisobotini yuritadi.", avatar: "[https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=75)" }
+      { name: "Dr. Kovalenko", role: "Fizik", cat: "staff", status: "Gumondor", bio: "Kapitan bilan tez-tez bahslashgan.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75" },
+      { name: "Pablo", role: "Texnik-oshpaz", cat: "staff", status: "Shubhali", bio: "Ombor kalitlari unda.", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75" },
+      { name: "Hana", role: "Astro-geolog", cat: "guests", status: "Ehtimol", bio: "Tashqi namunalar bilan ishlaydi.", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75" },
+      { name: "Mayor Brandt", role: "Harbiy kuzatuvchi", cat: "other", status: "Shubhali", bio: "Stansiyaga Yerdan yuborilgan.", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75" },
+      { name: "ARIA-log", role: "Tizim nazoratchisi", cat: "other", status: "Toza", bio: "Avtomatik eshik loglarini yuritadi.", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75" },
+      { name: "Nora Lin", role: "Tibbiy ofitser", cat: "staff", status: "Ehtimol", bio: "Ekipaj salomatligi hisobotini yuritadi.", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=75" }
     ],
     witnesses: [
       { who: "Guvoh: Ekipaj a'zosi", detail: "14:19 da shlyuz eshigi ochilib-yopilganini, lekin o'sha paytda boshqa bo'limda bo'lganini aytdi." },
@@ -245,8 +258,6 @@ const SCENARIOS = [
       { who: "Guvohlik tekshiruvi", detail: "Guvohning vaqti boshqa bir guvoh so'zi bilan qisman to'qnashmoqda." }
     ]
   },
-
-  // 4. ALP STANSIYASI — MUZLAGAN IZ
   {
     id: "alpine", theme: "alpine",
     title: "Alp Stansiyasi: Muzlagan Iz",
@@ -254,32 +265,32 @@ const SCENARIOS = [
     crimeMethod: "Past harorat (-18°C) va boshga tushgan temir zarba (23:30)",
     crimeSummary: "Professor Lukas Veber server xonasida topildi. Sovutish tizimi qo'lda kuchaytirilgan, pech kulida erigan karta qolgan.",
     evidencePhotos: [
-      "[https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1000&q=75)"
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1000&q=75"
     ],
     stages: [
       { badge: "1-bosqich: Server xonasi", time: "23:45", timer: "15:00",
-        bg: "[https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Muzlagan server xonasi",
         text: "Qutqaruv guruhi bo'ron tinchigach bazaga kirdi. Professor Lukas Veber harorat -18°C ga tushirilgan xonada topildi.",
         debate: "23:15–23:40 oralig'ida kim server xonasi va sovutish pulti yonida bo'lganini aniqlang.",
         alert: "1-bosqich: gumondorlarning soatbay harakati va dalillar ochildi." },
       { badge: "2-bosqich: Harorat va pech", time: "00:25", timer: "12:00",
-        bg: "[https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Oshxona pechi va loglar",
         text: "Oshxona pechida yarim erigan magnit karta topildi. Sovutish tizimi 23:25 da qo'lda yoqilgan.",
         debate: "Kartani kim yoqib yuborgan va 23:25 da kim qayerda edi?",
         alert: "2-bosqichda gumondorlarga yangi dalillar qo'shildi." },
       { badge: "3-bosqich: Tashqi maydoncha", time: "01:05", timer: "08:00",
-        bg: "[https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Qor izlari va generator",
         text: "Zaxira generator eshigida jun ip va qizil antifriz tomchilari topildi.",
         debate: "Tashqi izlar qaysi gumondorning kiyimi va vaqtiga mos?",
         alert: "3-bosqich: gumondorni chiqarish uchun ovoz bering." },
       { badge: "4-bosqich: Yakuniy fosh etish", time: "01:40", timer: "05:00",
-        bg: "[https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Alp bazasi tergovi",
         text: "Barcha ko'rsatmalar va dalillar to'plandi. Qotilni aniqlab, ishni yoping.",
         debate: "Yakuniy muhokama: dalillarni solishtirib, aniq qotilga ovoz bering.",
@@ -305,12 +316,12 @@ const SCENARIOS = [
       { name: "Lukas Jr.", bio: "Yosh texnik operator.", secret: "Boshliqning seyf kodini yashirincha ko'rib olgansiz." }
     ],
     npcs: [
-      { name: "Hans", role: "Komendant", cat: "staff", status: "Gumondor", bio: "Barcha kalitlar va xavfsizlik tizimi uning qo'lida.", avatar: "[https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Dr. Elena Novak", role: "Kimyogar", cat: "staff", status: "Shubhali", bio: "Laboratoriyada muz namunalarini tahlil qiladi.", avatar: "[https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Pyer", role: "Oshpaz", cat: "staff", status: "Ehtimol", bio: "Oshxona va issiq ichimliklarga javobgar.", avatar: "[https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Greta", role: "Meteorolog", cat: "guests", status: "Toza", bio: "Tashqi ob-havo datchiklarini tekshiradi.", avatar: "[https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Tomas", role: "Logist", cat: "other", status: "Shubhali", bio: "Generator va yoqilg'i zaxirasini boshqaradi.", avatar: "[https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Martin", role: "Mexanik", cat: "other", status: "Ehtimol", bio: "Qor mashinalari va isitish quvurlariga qaraydi.", avatar: "[https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75)" }
+      { name: "Hans", role: "Komendant", cat: "staff", status: "Gumondor", bio: "Barcha kalitlar va xavfsizlik tizimi uning qo'lida.", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75" },
+      { name: "Dr. Elena Novak", role: "Kimyogar", cat: "staff", status: "Shubhali", bio: "Laboratoriyada muz namunalarini tahlil qiladi.", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=75" },
+      { name: "Pyer", role: "Oshpaz", cat: "staff", status: "Ehtimol", bio: "Oshxona va issiq ichimliklarga javobgar.", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75" },
+      { name: "Greta", role: "Meteorolog", cat: "guests", status: "Toza", bio: "Tashqi ob-havo datchiklarini tekshiradi.", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75" },
+      { name: "Tomas", role: "Logist", cat: "other", status: "Shubhali", bio: "Generator va yoqilg'i zaxirasini boshqaradi.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75" },
+      { name: "Martin", role: "Mexanik", cat: "other", status: "Ehtimol", bio: "Qor mashinalari va isitish quvurlariga qaraydi.", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75" }
     ],
     witnesses: [
       { who: "Guvoh: Baza xodimi", detail: "23:26 da koridorda sovuq havo oqimi va og'ir qadam ovozini eshitganini aytdi." },
@@ -319,8 +330,6 @@ const SCENARIOS = [
       { who: "Guvohlik eslatmasi", detail: "Guvohlarning ba'zilari bo'ron sabab vaqtni taxminiy aytgan." }
     ]
   },
-
-  // 5. QOHIRA MUZEYI: TUNGI QUM
   {
     id: "cairo", theme: "cairo",
     title: "Qohira Muzeyi: Tungi Qum",
@@ -328,32 +337,32 @@ const SCENARIOS = [
     crimeMethod: "Zaharlangan qalam/igna va boshga zarba (01:10)",
     crimeSummary: "Bosh kurator doktor Tariq Mansur sarkofag yonida topildi. Lazer signali 60 soniya o'chirilgan, papirus yo'qolgan.",
     evidencePhotos: [
-      "[https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=75)",
-      "[https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1000&q=75](https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1000&q=75)"
+      "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=75",
+      "https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1000&q=75"
     ],
     stages: [
       { badge: "1-bosqich: Qirollik zali", time: "01:25", timer: "15:00",
-        bg: "[https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Qirollik qo'lyozmalar zali",
         text: "Muzey tergovchilari yopiq zalga kirdi. Kurator yonida yirtilgan chipta va oltin muhr izlari qolgan.",
         debate: "01:00–01:20 oralig'ida kimda qo'lyozmalar zaliga kirish ruxsati yoki imkoni bor edi?",
         alert: "1-bosqich: gumondorlarning soatbay harakati va dalillar ochildi." },
       { badge: "2-bosqich: Signal va lazer logi", time: "01:55", timer: "12:00",
-        bg: "[https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Lazer nazorati xonasi",
         text: "Lazer signali 01:08 da 60 soniyaga o'chirilgan. Gumondorlarda yangi dalillar paydo bo'ldi.",
         debate: "Signal o'chgan vaqtda kim qayerda bo'lganini aytdi va kimga ishonish mumkin?",
         alert: "2-bosqichda gumondorlarga yangi dalillar qo'shildi." },
       { badge: "3-bosqich: Ichki hovli", time: "02:30", timer: "08:00",
-        bg: "[https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Tosh favvora hovlisi",
         text: "Ichki hovlidan bo'sh teri g'ilof, lupa, sariq qum va mum izlari topildi.",
         debate: "G'ilof va qum izi qaysi gumondorning harakatiga bog'lanadi?",
         alert: "3-bosqich: gumondorni chiqarish uchun ovoz bering." },
       { badge: "4-bosqich: Yakuniy fosh etish", time: "03:00", timer: "05:00",
-        bg: "[https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80](https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80)",
+        bg: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80",
         title: "Jinoyat joyi: Qohira muzeyi arxivi",
         text: "Barcha dalillar jamlandi. Qotilni aniqlab, papirus izini yoping.",
         debate: "Yakuniy muhokama: dalillar va soatlarni solishtirib, qotilni ko'rsating.",
@@ -379,12 +388,12 @@ const SCENARIOS = [
       { name: "Nadiya Solim", bio: "Hujjatli film rejissyori.", secret: "Ruxsatsiz tungi suratga olish olib borgansiz." }
     ],
     npcs: [
-      { name: "Amir", role: "Tungi qo'riqchi", cat: "staff", status: "Gumondor", bio: "Kirish-chiqish jurnalini yuritadi.", avatar: "[https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Samira", role: "Restavrator", cat: "staff", status: "Shubhali", bio: "Qadimiy qo'lyozmalarni mum va maxsus eritma bilan tozalaydi.", avatar: "[https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Mustafo", role: "Arxiv mudiri", cat: "staff", status: "Ehtimol", bio: "Yerosti ombori kalitlari unda.", avatar: "[https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Klara", role: "Sug'urtachi", cat: "guests", status: "Toza", bio: "Eksponatlar qiymatini baholash uchun kelgan.", avatar: "[https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Farid", role: "Gid-tarjimon", cat: "other", status: "Shubhali", bio: "Muzeyning barcha yashirin yo'laklarini biladi.", avatar: "[https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75)" },
-      { name: "Zayd", role: "Kurator yordamchisi", cat: "other", status: "Ehtimol", bio: "Ko'rgazma katalogi va chiptalarga javobgar.", avatar: "[https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75](https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75)" }
+      { name: "Amir", role: "Tungi qo'riqchi", cat: "staff", status: "Gumondor", bio: "Kirish-chiqish jurnalini yuritadi.", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=75" },
+      { name: "Samira", role: "Restavrator", cat: "staff", status: "Shubhali", bio: "Qadimiy qo'lyozmalarni mum va maxsus eritma bilan tozalaydi.", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=75" },
+      { name: "Mustafo", role: "Arxiv mudiri", cat: "staff", status: "Ehtimol", bio: "Yerosti ombori kalitlari unda.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=75" },
+      { name: "Klara", role: "Sug'urtachi", cat: "guests", status: "Toza", bio: "Eksponatlar qiymatini baholash uchun kelgan.", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=75" },
+      { name: "Farid", role: "Gid-tarjimon", cat: "other", status: "Shubhali", bio: "Muzeyning barcha yashirin yo'laklarini biladi.", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=75" },
+      { name: "Zayd", role: "Kurator yordamchisi", cat: "other", status: "Ehtimol", bio: "Ko'rgazma katalogi va chiptalarga javobgar.", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=75" }
     ],
     witnesses: [
       { who: "Guvoh: Muzey xodimi", detail: "01:08 da zal chiroqlari bir soniyaga o'chganini va kimdir tez yurganini aytdi." },
@@ -395,11 +404,7 @@ const SCENARIOS = [
   }
 ];
 
-// ============ 3. YORDAMCHILAR ============
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const rng = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-
+// ============ 4. HOLAT VA LOGIKA ============
 const S = {
   pid: null, name: "", code: "", host: false, mode: "pvp",
   sel: null, room: null, lastStage: -1, secret: true, listeningCode: null,
@@ -409,6 +414,8 @@ const saved = JSON.parse(localStorage.getItem("c404") || "null");
 S.pid = (saved && saved.pid) || "p_" + Math.random().toString(36).slice(2, 9);
 const persist = () => localStorage.setItem("c404", JSON.stringify({ pid: S.pid, code: S.code, host: S.host }));
 const scOf = (room) => SCENARIOS.find((s) => s.id === room.scenarioId) || SCENARIOS[0];
+const traitsHtml = (sc, tr) => sc.traits.map((t, i) =>
+  `<div class="trait"><span>${esc(t.q)}</span><b>${esc(t.o[tr[i]])}</b></div>`).join("");
 
 function derive(room, sc) {
   const r = rng(room.seed || 1);
@@ -529,7 +536,8 @@ function setPhoto(url) {
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-  $("#" + id).classList.add("active");
+  const target = $("#" + id);
+  if (target) target.classList.add("active");
   document.body.classList.toggle("in-scene", id === "screen-scene");
 }
 
@@ -548,14 +556,17 @@ function resetToHome() {
   show("screen-home");
 }
 
+// Syujetlarni select'ga to'ldirish
+const scenarioSelect = $("#scenario-select");
 SCENARIOS.forEach((sc) => {
   const o = document.createElement("option");
   o.value = sc.id;
   o.textContent = sc.title;
-  $("#scenario-select").appendChild(o);
+  scenarioSelect.appendChild(o);
 });
-$("#scenario-select").addEventListener("change", (e) => {
-  document.body.dataset.theme = SCENARIOS.find((s) => s.id === e.target.value).theme;
+scenarioSelect.addEventListener("change", (e) => {
+  const found = SCENARIOS.find((s) => s.id === e.target.value);
+  if (found) document.body.dataset.theme = found.theme;
 });
 document.body.dataset.theme = SCENARIOS[0].theme;
 
@@ -571,7 +582,6 @@ if (notesEl) {
   notesEl.addEventListener("input", () => localStorage.setItem("c404_notes", notesEl.value));
 }
 
-// Katalog qidiruv va kategoriya filtrlari
 $("#suspect-search").addEventListener("input", (e) => {
   S.search = e.target.value.trim().toLowerCase();
   if (S.room && S.lastDerived) renderSuspectsCatalog(S.room, scOf(S.room), S.lastDerived);
@@ -586,7 +596,6 @@ document.querySelectorAll(".cat-pill").forEach((pill) => {
   });
 });
 
-// Modal yopish
 $("#suspect-modal-backdrop").addEventListener("click", () => $("#suspect-modal").classList.add("hidden"));
 
 function openSuspectModal(suspectId) {
@@ -604,13 +613,15 @@ function openSuspectModal(suspectId) {
     : `${s.code} · ${s.name}`;
 
   const extraList = s.extraClues.slice(0, Math.min(s.extraClues.length, si + 1));
+  const safeAvatar = esc(s.avatar);
+  const safeFallback = fallbackSvg(s.name, s.role);
 
   $("#suspect-modal-body").innerHTML = `
     <div class="row">
       <span class="badge">${esc(s.code)} · ${isElim ? "CHIQARILGAN" : esc(s.status)}</span>
       <button type="button" class="chip" id="btn-close-modal">Yopish ✕</button>
     </div>
-    <img src="${esc(s.avatar)}" alt="${esc(titleName)}" class="modal-avatar" onerror="this.src='${fallbackSvg(s.name, s.role)}'" />
+    <img src="${safeAvatar}" alt="${esc(titleName)}" class="modal-avatar" onerror="this.onerror=null;this.src='${safeFallback}'" />
     <h3>${esc(titleName)}</h3>
     <p class="muted small" style="margin-top:4px;">${esc(s.role)} — ${esc(s.bio)}</p>
 
@@ -631,13 +642,14 @@ function openSuspectModal(suspectId) {
   $("#btn-close-modal").addEventListener("click", () => $("#suspect-modal").classList.add("hidden"));
 }
 
-// ============ 4. XONA VA CHIQISH ============
+// ============ 5. XONA VA CHIQISH ============
 async function newCode() {
   const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   for (;;) {
     let c = "";
     for (let i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)];
-    if (!(await db.ref("rooms/" + c).once("value")).exists()) return c;
+    const snap = await db.ref("rooms/" + c).once("value");
+    if (!snap.exists()) return c;
   }
 }
 
@@ -645,13 +657,17 @@ $("#btn-create-room").addEventListener("click", async () => {
   const name = $("#player-name").value.trim();
   if (!name) { $("#home-error").textContent = "Avval ismingizni kiriting."; return; }
   $("#home-error").textContent = "";
-  S.name = name; S.host = true; S.code = await newCode(); S.sel = null; S.lastStage = -1; persist();
-  await db.ref("rooms/" + S.code).set({
-    code: S.code, hostId: S.pid, scenarioId: $("#scenario-select").value, mode: S.mode,
-    status: "lobby", stage: 0, seed: 1, eliminated: [],
-    players: { [S.pid]: { name, joinedAt: Date.now(), charIndex: 0, vote: null } }
-  });
-  listen(S.code);
+  try {
+    S.name = name; S.host = true; S.code = await newCode(); S.sel = null; S.lastStage = -1; persist();
+    await db.ref("rooms/" + S.code).set({
+      code: S.code, hostId: S.pid, scenarioId: $("#scenario-select").value, mode: S.mode,
+      status: "lobby", stage: 0, seed: 1, eliminated: [],
+      players: { [S.pid]: { name, joinedAt: Date.now(), charIndex: 0, vote: null } }
+    });
+    listen(S.code);
+  } catch (err) {
+    $("#home-error").textContent = "Xona yaratishda xatolik: " + err.message;
+  }
 });
 
 $("#btn-join-room").addEventListener("click", async () => {
@@ -659,35 +675,41 @@ $("#btn-join-room").addEventListener("click", async () => {
   const code = $("#room-code-input").value.trim().toUpperCase();
   const err = $("#home-error");
   if (!name || code.length !== 4) { err.textContent = "Ismingiz va 4 harfli xona kodini kiriting."; return; }
-  const snap = await db.ref("rooms/" + code).once("value");
-  if (!snap.exists()) { err.textContent = "Bunday xona topilmadi."; return; }
-  const room = snap.val(), ids = Object.keys(room.players || {});
-  const already = ids.includes(S.pid);
-  if (!already && room.status !== "lobby") { err.textContent = "Bu xonada tergov boshlangan."; return; }
-  if (!already && ids.length >= 4) { err.textContent = "Xona to'lgan (4 tergovchi)."; return; }
-  err.textContent = "";
-  S.name = name; S.code = code; S.host = room.hostId === S.pid; S.sel = null; S.lastStage = -1; persist();
-  if (!already) await db.ref(`rooms/${code}/players/${S.pid}`).set({ name, joinedAt: Date.now(), charIndex: ids.length, vote: null });
-  listen(code);
+  try {
+    const snap = await db.ref("rooms/" + code).once("value");
+    if (!snap.exists()) { err.textContent = "Bunday xona topilmadi."; return; }
+    const room = snap.val(), ids = Object.keys(room.players || {});
+    const already = ids.includes(S.pid);
+    if (!already && room.status !== "lobby") { err.textContent = "Bu xonada tergov boshlangan."; return; }
+    if (!already && ids.length >= 4) { err.textContent = "Xona to'lgan (4 tergovchi)."; return; }
+    err.textContent = "";
+    S.name = name; S.code = code; S.host = room.hostId === S.pid; S.sel = null; S.lastStage = -1; persist();
+    if (!already) await db.ref(`rooms/${code}/players/${S.pid}`).set({ name, joinedAt: Date.now(), charIndex: ids.length, vote: null });
+    listen(code);
+  } catch (e) {
+    err.textContent = "Kirishda xatolik: " + e.message;
+  }
 });
 
 async function leaveRoom() {
   const code = S.code, pid = S.pid;
   if (code && pid) {
-    const snap = await db.ref("rooms/" + code).once("value");
-    if (snap.exists()) {
-      const room = snap.val();
-      const players = { ...(room.players || {}) };
-      delete players[pid];
-      const remaining = Object.keys(players).sort((a, b) => players[a].joinedAt - players[b].joinedAt);
-      if (remaining.length === 0) {
-        await db.ref("rooms/" + code).remove();
-      } else {
-        const u = { [`players/${pid}`]: null };
-        if (room.hostId === pid) u.hostId = remaining[0];
-        await db.ref("rooms/" + code).update(u);
+    try {
+      const snap = await db.ref("rooms/" + code).once("value");
+      if (snap.exists()) {
+        const room = snap.val();
+        const players = { ...(room.players || {}) };
+        delete players[pid];
+        const remaining = Object.keys(players).sort((a, b) => players[a].joinedAt - players[b].joinedAt);
+        if (remaining.length === 0) {
+          await db.ref("rooms/" + code).remove();
+        } else {
+          const u = { [`players/${pid}`]: null };
+          if (room.hostId === pid) u.hostId = remaining[0];
+          await db.ref("rooms/" + code).update(u);
+        }
       }
-    }
+    } catch (_) {}
   }
   resetToHome();
 }
@@ -695,8 +717,12 @@ async function leaveRoom() {
 $("#btn-leave-lobby").addEventListener("click", leaveRoom);
 $("#btn-leave-game").addEventListener("click", leaveRoom);
 
-$("#btn-copy-code").addEventListener("click", () => {
-  navigator.clipboard.writeText(S.code);
+$("#btn-copy-code").addEventListener("click", async () => {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(S.code);
+    }
+  } catch (_) {}
   $("#btn-copy-code").textContent = "Nusxalandi";
   setTimeout(() => ($("#btn-copy-code").textContent = "Nusxalash"), 1500);
 });
@@ -743,7 +769,7 @@ function renderLobby(room, sc) {
 }
 
 $("#btn-start-game").addEventListener("click", async () => {
-  if (!S.host) return;
+  if (!S.host || !S.room) return;
   const ids = Object.keys(S.room.players || {}).sort((a, b) => S.room.players[a].joinedAt - S.room.players[b].joinedAt);
   const u = { status: "playing", stage: 0, eliminated: [], seed: 1 + Math.floor(Math.random() * 2147483000) };
   ids.forEach((p, i) => {
@@ -756,10 +782,7 @@ $("#btn-start-game").addEventListener("click", async () => {
   await db.ref("rooms/" + S.code).update(u);
 });
 
-// ============ 5. VOQEA SAHNASI, KATALOG VA PANEL ============
-const traitsHtml = (sc, tr) => sc.traits.map((t, i) =>
-  `<div class="trait"><span>${esc(t.q)}</span><b>${esc(t.o[tr[i]])}</b></div>`).join("");
-
+// ============ 6. VOQEA SAHNASI, KATALOG VA PANEL ============
 function statusClass(label, isElim) {
   if (isElim) return "st-chiqarilgan";
   const k = String(label).toLowerCase();
@@ -789,11 +812,13 @@ function renderSuspectsCatalog(room, sc, D) {
       ? `${room.players[s.id].name}${s.id === S.pid ? " (siz)" : ""}`
       : s.name;
     const stText = isElim ? "Chiqarilgan" : s.status;
+    const safeAvatar = esc(s.avatar);
+    const safeFallback = fallbackSvg(s.name, s.role);
 
     return `
       <div class="cat-card ${isElim ? "eliminated" : ""}">
         <div class="cat-avatar-wrap">
-          <img src="${esc(s.avatar)}" alt="${esc(titleName)}" class="cat-avatar" loading="lazy" onerror="this.src='${fallbackSvg(s.name, s.role)}'" />
+          <img src="${safeAvatar}" alt="${esc(titleName)}" class="cat-avatar" loading="lazy" onerror="this.onerror=null;this.src='${safeFallback}'" />
           <span class="status-chip ${statusClass(stText, isElim)}">${esc(stText)}</span>
         </div>
         <div class="cat-body">
@@ -813,11 +838,10 @@ function renderSuspectsCatalog(room, sc, D) {
 }
 
 function renderGame(room, sc) {
-  const si = room.stage || 0, st = sc.stages[si];
+  const si = room.stage || 0, st = sc.stages[si] || sc.stages[0];
   const eliminated = Array.isArray(room.eliminated) ? room.eliminated : [];
   document.body.dataset.stage = String(si);
 
-  // 1-rasm uslubidagi voqea sahnasi
   $("#scene-timer-pill").textContent = `⏱ ${st.timer || "10:00"}`;
   $("#scene-stage-badge").textContent = st.badge;
   $("#scene-time-badge").textContent = st.time;
@@ -827,8 +851,11 @@ function renderGame(room, sc) {
   $("#scene-alert-box").textContent = st.alert;
 
   const heroImg = $("#scene-hero-img");
+  heroImg.onerror = () => {
+    heroImg.onerror = null;
+    heroImg.src = fallbackSvg(st.title, st.badge);
+  };
   heroImg.src = st.bg;
-  heroImg.onerror = () => { heroImg.src = fallbackSvg(st.title, st.badge); };
   setPhoto(st.bg);
 
   if (S.lastStage !== si) {
@@ -839,7 +866,7 @@ function renderGame(room, sc) {
   const D = derive(room, sc);
   S.lastDerived = D;
   const myIdx = Math.max(0, D.pids.indexOf(S.pid));
-  const isKiller = D.pvp && D.sus[D.k].id === S.pid;
+  const isKiller = D.pvp && D.sus[D.k] && D.sus[D.k].id === S.pid;
 
   $("#dash-stage-label").textContent = `${si + 1}-BOSQICH / ${sc.stages.length}`;
   $("#dash-scenario-name").textContent = sc.title;
@@ -862,11 +889,10 @@ function renderGame(room, sc) {
     pvpSec.classList.add("hidden");
   }
 
-  // B variant: Dalil rasmi + dinamik shtamp
   let clues = "";
   let activeClue = null;
   for (let i = 0; i <= si; i++) {
-    const item = D.cluesByStage[i][myIdx];
+    const item = D.cluesByStage[i] && D.cluesByStage[i][myIdx];
     if (item) {
       activeClue = item;
       clues += `<li class="${item.isReal ? "real" : ""}"><span class="pill">${esc(item.label)}</span>${esc(item.text)}</li>`;
@@ -875,16 +901,16 @@ function renderGame(room, sc) {
   $("#my-clues-list").innerHTML = clues;
 
   const evPhoto = (sc.evidencePhotos && sc.evidencePhotos[si % sc.evidencePhotos.length]) || st.bg;
+  const evFallback = fallbackSvg(sc.title, st.badge);
   $("#evidence-visual-card").innerHTML = `
     <span class="evidence-stamp">XONA ${esc(room.code)} · ${esc(st.time)}</span>
-    <img src="${esc(evPhoto)}" alt="Dalil fotosi" class="evidence-visual-img" loading="lazy" onerror="this.src='${fallbackSvg(sc.title, st.badge)}'" />
+    <img src="${esc(evPhoto)}" alt="Dalil fotosi" class="evidence-visual-img" loading="lazy" onerror="this.onerror=null;this.src='${evFallback}'" />
     <div class="evidence-caption">
       <b>${esc(activeClue ? activeClue.label : st.badge)}</b>
       <span>${esc(activeClue ? activeClue.text : st.text)}</span>
     </div>
   `;
 
-  // Chiqarilgan gumondorlar tarixi
   const elimBox = $("#eliminated-list");
   if (eliminated.length === 0) {
     elimBox.innerHTML = `<li>Hali hech kim tergovdan chiqarilmagan.</li>`;
@@ -893,7 +919,7 @@ function renderGame(room, sc) {
       const s = D.sus.find((x) => x.id === eid);
       if (!s) return "";
       const labelName = D.pvp && room.players[s.id] ? `${room.players[s.id].name} (${s.name})` : `${s.name} — ${s.role}`;
-      const wasKiller = s.id === D.sus[D.k].id;
+      const wasKiller = D.sus[D.k] && s.id === D.sus[D.k].id;
       return `<li class="${wasKiller ? "real" : ""}"><span class="pill">${wasKiller ? "QOTIL ANIQLANDI" : "BEGUNOH EDI"}</span>${esc(labelName)}</li>`;
     }).join("");
   }
@@ -932,7 +958,8 @@ document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click",
   document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
   document.querySelectorAll(".tab-panel").forEach((x) => x.classList.remove("active"));
   b.classList.add("active");
-  $("#" + b.dataset.tab).classList.add("active");
+  const panel = $("#" + b.dataset.tab);
+  if (panel) panel.classList.add("active");
 }));
 
 function topVotedSuspectId(room, D, eliminated) {
@@ -964,7 +991,7 @@ $("#btn-next-stage").addEventListener("click", async () => {
     eliminated.push(chosenId);
   }
 
-  const caughtKillerNow = chosenId && chosenId === D.sus[D.k].id;
+  const caughtKillerNow = chosenId && D.sus[D.k] && chosenId === D.sus[D.k].id;
   const isLastStage = (S.room.stage || 0) >= sc.stages.length - 1;
 
   const updates = {
@@ -981,7 +1008,7 @@ $("#btn-next-stage").addEventListener("click", async () => {
   await db.ref("rooms/" + S.code).update(updates);
 });
 
-// ============ 6. OVOZ BERISH VA YAKUNIY NATIJA ============
+// ============ 7. OVOZ BERISH VA YAKUNIY NATIJA ============
 function renderVote(room, D, eliminated) {
   const myVote = room.players[S.pid] && room.players[S.pid].vote;
   const done = D.pids.filter((p) => room.players[p] && room.players[p].vote).length;
@@ -1025,66 +1052,6 @@ $("#btn-submit-vote").addEventListener("click", async () => {
   await db.ref(`rooms/${S.code}/players/${S.pid}/vote`).set(S.sel);
 });
 
-function renderResult(room, sc) {
-  show("screen-result");
-  document.body.dataset.stage = "3";
-  const D = derive(room, sc), K = D.sus[D.k];
-  const pl = room.players || {};
-  const eliminated = Array.isArray(room.eliminated) ? room.eliminated : [];
-
-  const killerEliminated = eliminated.includes(K.id);
-  const voters = D.pids.filter((p) => !(D.pvp && p === K.id));
-  const right = voters.filter((p) => pl[p] && pl[p].vote === K.id).length;
-  const win = killerEliminated || (D.pvp ? right * 3 >= voters.length * 2 : right * 2 > D.pids.length);
-
-  $("#result-headline").textContent = win
-    ? "Tergov guruhi qotilni fosh etdi!"
-    : "Qotil tergovdan chiqib ketdi!";
-
-  $("#result-culprit-name").textContent = D.pvp && pl[K.id]
-    ? `${K.code} · ${pl[K.id].name} (${K.name})`
-    : `${K.code} · ${K.name} — ${K.role}`;
-
-  $("#result-explanation").textContent = sc.traits.map((t, i) => t.f.replace("{o}", t.o[D.tk[i]])).join(" ");
-
-  const label = (v) => {
-    if (!v) return "ovoz bermagan";
-    const s = D.sus.find((x) => x.id === v);
-    return s ? (D.pvp && pl[s.id] ? `${s.code} · ${pl[s.id].name}` : `${s.code} · ${s.name}`) : "?";
-  };
-
-  $("#result-votes-list").innerHTML = D.pids.map((p) =>
-    `<li><strong>${esc(pl[p].name)}</strong>${p === K.id && D.pvp ? " (ichki gumondor)" : ""}: ${esc(label(pl[p].vote))}</li>`).join("");
-
-  const F = FATES[sc.id], box = $("#result-fates");
-  if (box && $("#fates-title")) {
-    $("#fates-title").textContent = win ? "Ish yakuni" : "Ochiq qolgan ish";
-    if (!win || !F) {
-      box.innerHTML = `<li>${esc(F ? F.lost : "Qotil izsiz ketdi.")}</li>`;
-      return;
-    }
-    box.innerHTML = `<li class="real"><span class="pill">FOSH ETILDI</span>${esc(K.name)} (${esc(K.preTime)} / ${esc(K.postTime)}) dalillar bilan fosh etildi.</li>` +
-      F.npcs.slice(0, 3).map((txt, i) => `<li><span class="pill">QAYD #${i + 1}</span>${esc(txt)}</li>`).join("");
-  }
-}
-
-$("#btn-back-home").addEventListener("click", resetToHome);
-
-// Sahifa yangilansa o'yinga qaytish
-(async () => {
-  if (!saved || !saved.code) return;
-  const snap = await db.ref("rooms/" + saved.code).once("value");
-  const room = snap.val();
-  if (room && room.players && room.players[S.pid]) {
-    S.code = saved.code;
-    S.host = room.hostId === S.pid;
-    listen(S.code);
-  } else {
-    resetToHome();
-  }
-})();
-
-// ============ 7. 5 TA SYUJET UCHUN YAKUNIY QAYDLAR ============
 const FATES = {
   silk: {
     npcs: [
@@ -1127,3 +1094,65 @@ const FATES = {
     lost: "Tong otib muzey eshiklari ochilganda qotil izsiz g'oyib bo'ldi."
   }
 };
+
+function renderResult(room, sc) {
+  show("screen-result");
+  document.body.dataset.stage = "3";
+  const D = derive(room, sc), K = D.sus[D.k];
+  const pl = room.players || {};
+  const eliminated = Array.isArray(room.eliminated) ? room.eliminated : [];
+
+  const killerEliminated = K && eliminated.includes(K.id);
+  const voters = D.pids.filter((p) => !(D.pvp && K && p === K.id));
+  const right = K ? voters.filter((p) => pl[p] && pl[p].vote === K.id).length : 0;
+  const win = killerEliminated || (D.pvp ? right * 3 >= voters.length * 2 : right * 2 > D.pids.length);
+
+  $("#result-headline").textContent = win
+    ? "Tergov guruhi qotilni fosh etdi!"
+    : "Qotil tergovdan chiqib ketdi!";
+
+  $("#result-culprit-name").textContent = K
+    ? (D.pvp && pl[K.id] ? `${K.code} · ${pl[K.id].name} (${K.name})` : `${K.code} · ${K.name} — ${K.role}`)
+    : "Aniqlanmadi";
+
+  $("#result-explanation").textContent = sc.traits.map((t, i) => t.f.replace("{o}", t.o[D.tk[i]])).join(" ");
+
+  const label = (v) => {
+    if (!v) return "ovoz bermagan";
+    const s = D.sus.find((x) => x.id === v);
+    return s ? (D.pvp && pl[s.id] ? `${s.code} · ${pl[s.id].name}` : `${s.code} · ${s.name}`) : "?";
+  };
+
+  $("#result-votes-list").innerHTML = D.pids.map((p) =>
+    `<li><strong>${esc(pl[p].name)}</strong>${K && p === K.id && D.pvp ? " (ichki gumondor)" : ""}: ${esc(label(pl[p].vote))}</li>`).join("");
+
+  const F = FATES[sc.id], box = $("#result-fates");
+  if (box && $("#fates-title")) {
+    $("#fates-title").textContent = win ? "Ish yakuni" : "Ochiq qolgan ish";
+    if (!win || !F) {
+      box.innerHTML = `<li>${esc(F ? F.lost : "Qotil izsiz ketdi.")}</li>`;
+      return;
+    }
+    box.innerHTML = `<li class="real"><span class="pill">FOSH ETILDI</span>${esc(K.name)} (${esc(K.preTime)} / ${esc(K.postTime)}) dalillar bilan fosh etildi.</li>` +
+      F.npcs.slice(0, 3).map((txt, i) => `<li><span class="pill">QAYD #${i + 1}</span>${esc(txt)}</li>`).join("");
+  }
+}
+
+$("#btn-back-home").addEventListener("click", resetToHome);
+
+(async () => {
+  if (!saved || !saved.code) return;
+  try {
+    const snap = await db.ref("rooms/" + saved.code).once("value");
+    const room = snap.val();
+    if (room && room.players && room.players[S.pid]) {
+      S.code = saved.code;
+      S.host = room.hostId === S.pid;
+      listen(S.code);
+    } else {
+      resetToHome();
+    }
+  } catch (_) {
+    resetToHome();
+  }
+})();
