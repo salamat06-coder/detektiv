@@ -10,34 +10,53 @@ firebase.initializeApp({
 });
 const db = firebase.database();
 
-// ============ 2. 5 TA XALQARO SYUJET ============
+// ============ 2. 5 TA CHUQUR TERGOV SYUJETI ============
 const SCENARIOS = [
   // 1. IPAK YO'LI EKSPRESSI
   {
     id: "silk", theme: "silk",
     title: "Ipak Yo'li Ekspressi, 1931",
     location: "Qizilqum • Toshkent–Buxoro tungi poyezdi",
+    crimeMethod: "Zaharlangan choy va boshi qattiq jism bilan urilgan (23:50 atrofida)",
+    crimeSummary: "Professor Bahrom Qosimov 7-kupeda topildi. Piyolada achchiq bodom qoldig'i, stol yonida mis naycha va sindirilgan chiroq shishasi bor. «Oltin ipak o'ramasi» yo'qolgan.",
     stages: [
-      { badge: "1-bosqich: Kupe № 7", time: "23:40",
+      { badge: "1-bosqich: Kupe № 7", time: "23:55",
         bg: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1400&q=80",
-        title: "Oltin o'rama yo'qoldi",
-        text: "Poyezd Qizilqum cho'lida to'xtovsiz ketmoqda. Professor Bahrom Qosimov o'z kupesida jonsiz topildi. Amir Temur davriga oid «Oltin ipak o'ramasi» g'oyib bo'lgan.",
-        alert: "Poyezd Buxorogacha to'xtamaydi. Har bir detektivda faqat bitta aniq dalil bor." },
-      { badge: "2-bosqich: Konduktor daftari", time: "01:10",
+        title: "Piyola va sindirilgan shamdon",
+        text: "Tashqi tergov guruhi poyezdni keyingi bekatda qarshi oldi. Professorning yonida yarim ichilgan choy va og'ir jez shamdon topildi. Soat 23:52 da to'xtagan.",
+        debate: "Muhokama mavzusi: 23:30–00:05 oralig'ida kim 7-vagon yaqinida yurgan va kimga zahar yoki kalit kirish imkoni bo'lgan?",
+        alert: "1-bosqich dalillari va gumondorlarning soatbay harakati ochildi." },
+      { badge: "2-bosqich: Konduktor va vagon-restoran", time: "01:20",
         bg: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1400&q=80",
-        title: "Yirtilgan sahifa",
-        text: "Konduktor daftaridan bitta sahifa yirtib olingan. Professorning piyolasidan achchiq bodom hidi kelyapti, cho'ntak soati 23:52 da to'xtagan.",
-        alert: "Yangi shaxsiy dalillar tarqatildi. Ziddiyatlarni solishtiring." },
-      { badge: "3-bosqich: Cho'l tongi", time: "04:30",
+        title: "Yirtilgan sahifa va choynak",
+        text: "Vagon-restoran oshpazi 23:35 da 7-kupega choy yuborilganini aytdi, lekin konduktor jurnalidan 23:00–00:30 oralig'i yirtib olingan. Gumondorlarda yangi dalillar aniqlandi.",
+        debate: "Muhokama mavzusi: oshpaz, konduktor va yo'lovchilarning aytgan vaqtlari bir-biriga to'g'ri kelyaptimi?",
+        alert: "2-bosqichda gumondorlarga qo'shimcha dalillar qo'shildi." },
+      { badge: "3-bosqich: Tambur va o'rama izi", time: "03:10",
         bg: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80",
-        title: "Buxoroga bir soat qoldi",
-        text: "Oxirgi vagon tamburidan bo'sh mis naycha topildi. Tong otmoqda — qotilni aniqlash uchun kamida 2/3 ovoz kerak.",
-        alert: "Yakuniy bosqich: dalillarni jamlab, aniq gumondorga ovoz bering." }
+        title: "Mis naycha va qizil loy",
+        text: "Oxirgi vagon tamburidan bo'sh mis naycha va nam mato topildi. Yo'lovchi yuklari tekshirilganda ayrim buyumlarda qizil cho'l loyi va oltin zarra izlari sezildi.",
+        debate: "Muhokama mavzusi: qaysi gumondor o'ramani yashirgan bo'lishi mumkin, qaysi biri shunchaki tasodifiy shubhali?",
+        alert: "3-bosqichdalarni solishtirib, navbatdagi gumondor bo'yicha ovoz bering." },
+      { badge: "4-bosqich: Yakuniy fosh etish", time: "04:40",
+        bg: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80",
+        title: "Buxoro yaqinlashmoqda",
+        text: "Barcha so'roq bayonnomalari va ashyoviy dalillar jamlandi. Qotil o'zini oqlashga urinmoqda — faqat aniq dalillar zanjiri uni fosh etadi.",
+        debate: "Yakuniy muhokama: qotilning usuli, vaqti va izini to'liq moslashtirib, hal qiluvchi ovozni bering.",
+        alert: "So'nggi bosqich: eng shubhali gumondorni aniqlang." }
     ],
     traits: [
-      { q: "Kupega kirgan yo'li", o: ["konduktor kaliti", "sindirilgan deraza", "soxta chipta"], f: "Kupe eshigi {o} orqali ochilgan." },
-      { q: "Qoldirgan izi", o: ["qo'lqopida oltin chang", "etigida qizil loy", "yengida choy dog'i"], f: "Voqea joyida {o} topildi." },
-      { q: "Odati", o: ["chap qo'lda yozadi", "doim tamaki chekadi", "chet tilida pichirlaydi"], f: "Guvohlarga ko'ra, qotil {o}." }
+      { q: "Qotillik usuli / vositasi", o: ["achchiq bodom zahari + jez shamdon", "uyqu dorisi + bo'g'ish arqoni", "o'tkir qog'oz kesgich + zahar"], f: "Ekspertiza: jinoyat {o} orqali sodir etilgan." },
+      { q: "Voqea joyida topilgan ashyo", o: ["bo'sh mis naycha va soxta chipta", "yirtilgan daftar varag'i va kalit", "singan lupa va ipak iplar"], f: "7-kupeda {o} ashyoviy dalil sifatida olindi." },
+      { q: "Qotilning o'ziga xos izi", o: ["etigida qizil loy va oltin chang", "qo'lqopida zahar qoldig'i", "yengida siyoh va tamaki hidi"], f: "Tergov izi: qotilda {o} aniqlangan." }
+    ],
+    schedule: [
+      { pre: "22:30–23:30: Restoranda professor bilan bahslashgan, keyin o'z kupesiga kirgan.", post: "00:10–01:15: Tamburda derazani artgan, keyin konduktor bilan gaplashgan." },
+      { pre: "22:45–23:40: Koridorda qo'lyozma qog'ozlarini ko'zdan kechirgan.", post: "00:05–01:00: O'z yukini qayta bog'lagan, oynadan tashqariga qaragan." },
+      { pre: "23:00–23:45: Cho'l bekatida yuk tushirishni nazorat qilgan.", post: "00:00–00:50: Vagonlar oralig'ida havo almashtirgan, keyin yotgan." },
+      { pre: "23:10–23:50: 7-kupe yonidan dori qutisi bilan o'tgan.", post: "00:15–01:10: Xodimlar xonasida suv ichgan, keyin kupesiga qaytgan." },
+      { pre: "22:50–23:40: Konduktor bilan jadvalni tekshirgan.", post: "00:20–01:20: Oxirgi vagonda chiroqlarni o'chirgan." },
+      { pre: "23:05–23:45: Og'ir sandiqni joylashtirgan.", post: "00:10–01:05: O'zini yomon his qilib, kupeda qolgan." }
     ],
     characters: [
       { name: "Zulayho Sobirova", bio: "Etnograf, professorning sobiq shogirdi.", secret: "Professor sizning ishingizni o'z nomi bilan chop etmoqchi edi." },
@@ -50,7 +69,14 @@ const SCENARIOS = [
       { name: "Madam Lena", role: "Sirk raqqosasi", bio: "Oxirgi bekatda ko'tarilgan, yuki juda og'ir." },
       { name: "Kapitan Orlov", role: "Chegarachi", bio: "Cho'lda qidiruv ishlarini olib borgan." },
       { name: "Hasan", role: "Vagon-restoran oshpazi", bio: "Professorga oxirgi choyni damlagan." },
-      { name: "Qori Sattor", role: "Moy savdogari", bio: "Poyezdda hamma bilan tanish." }
+      { name: "Qori Sattor", role: "Moy savdogari", bio: "Poyezdda hamma bilan tanish." },
+      { name: "Dilbar opa", role: "Arxivchi", bio: "Samarqanddan qadimiy yozuvlarni olib ketayotgan yo'lovchi." }
+    ],
+    witnesses: [
+      { who: "Guvoh: Vagon xodimi", detail: "23:45 da 7-kupe eshigi yarim ochiq turganini, ichkaridan esa choy piyolasi ovozi eshitilganini aytdi." },
+      { who: "Kamera / Jurnal qaydnomasi", detail: "23:52 da cho'ntak soati to'xtagan; shu vaqtda 3 nafar shaxs yo'lakda harakatlangan." },
+      { who: "Ashyoviy ekspertiza", detail: "Zahar miqdori kichik dozada berilgan, lekin boshga tushgan zarba hal qiluvchi bo'lgan." },
+      { who: "Maxfiy guvohlik", detail: "Guvohlardan biri jinoyat vaqtida o'zini ham shubhali tutgan — u ham tekshiruv ostida." }
     ]
   },
 
@@ -59,27 +85,46 @@ const SCENARIOS = [
     id: "neon", theme: "neon",
     title: "Neon Tokio 2089",
     location: "Yaponiya • Shibuya, 88-qavat kvant laboratoriyasi",
+    crimeMethod: "Neyro-impuls zarbasi va kriokamera gazining oshirilishi (03:10)",
+    crimeSummary: "Bosh muhandis Dr. Hana Mizuki 88-qavatda topildi. Kvant yadrosi olingan, 90 soniyalik kamera uzilishi va kuygan sim izlari qolgan.",
     stages: [
-      { badge: "1-bosqich: Laboratoriya", time: "03:12",
+      { badge: "1-bosqich: 88-qavat", time: "03:18",
         bg: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1400&q=80",
-        title: "Yadro o'chirildi",
-        text: "Kuro korporatsiyasining bosh muhandisi Dr. Hana Mizuki yopiq laboratoriyada jonsiz topildi. Kvant yadrosi stenddan olingan. Binodagi barcha kameralar 90 soniya ishlamagan.",
-        alert: "Bino bloklangan. Har bir detektivga alohida dalil kirdi." },
-      { badge: "2-bosqich: Server loglari", time: "03:40",
+        title: "Stend bo'sh, kamera uzilgan",
+        text: "Kiber-tergov guruhi binoga kirdi. Hana Mizuki kriokamera yonida topildi, xavfsizlik tizimi 03:09–03:11 oralig'ida qo'lda bloklangan.",
+        debate: "Muhokama mavzusi: 03:00–03:15 oralig'ida kimda 88-qavat ruxsatnomasi yoki texnik kirish bo'lgan?",
+        alert: "1-bosqich: gumondorlarning soatbay harakati va dastlabki dalillar ochildi." },
+      { badge: "2-bosqich: Server va lift loglari", time: "03:45",
         bg: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1400&q=80",
-        title: "Kod ichidagi iz",
-        text: "Kiritish tizimi loglari tiklandi. Hana o'z qo'li bilan terminalga yarim xabar qoldirgan, lekin uni kimdir o'chirib ulgurgan. Yomg'ir kislotasi hidi hali ham oynada.",
-        alert: "2-bosqich dalillari ochildi. Boshqa o'yinchilar bilan solishtiring." },
-      { badge: "3-bosqich: Tom", time: "04:05",
+        title: "O'chirilgan xabar",
+        text: "Terminal buferidan o'chirilgan buyruq tiklandi: 03:10 da admin kaliti bilan yadro qulfi ochilgan. Gumondorlarga yangi dalillar biriktirildi.",
+        debate: "Muhokama mavzusi: 03:10 dagi buyruq kimning harakat vaqtiga mos keladi?",
+        alert: "2-bosqichda har bir gumondorga yangi dalil qatori qo'shildi." },
+      { badge: "3-bosqich: Tomdagi maydoncha", time: "04:10",
         bg: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80",
-        title: "Dron qoldiqlari",
-        text: "Tom ustida yonib ketgan yuk droni va bir juft nam qo'lqop topildi. Qotil yadroni binodan chiqarmoqchi bo'lgan.",
-        alert: "Yakuniy bosqich: ovoz berishga tayyorlaning." }
+        title: "Yonib ketgan yuk droni",
+        text: "Tomda dron qoldiqlari, siber-gel va kislota tomchilari topildi. Qochish yo'nalishi aniqlandi.",
+        debate: "Muhokama mavzusi: qaysi gumondorning harakati dron va yadro yo'qolishiga bog'lanadi?",
+        alert: "3-bosqich: navbatdagi gumondorni chiqarish uchun ovoz bering." },
+      { badge: "4-bosqich: Yakuniy tahlil", time: "04:35",
+        bg: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1400&q=80",
+        title: "Dronlar yaqinlashmoqda",
+        text: "Barcha loglar va guvohliklar jamlandi. Endi gumondorlar orasidagi ziddiyatlarni yakuniy tekshirib, qotilni aniqlash kerak.",
+        debate: "Yakuniy muhokama: qotilning usuli, ashyosi va vaqtini solishtirib, qaror chiqaring.",
+        alert: "So'nggi bosqich: qotilni aniqlang." }
     ],
     traits: [
-      { q: "Kirgan yo'li", o: ["klon-barmoq biometrikasi", "buzilgan lift kodi", "tomdan dron orqali"], f: "Laboratoriyaga kirish {o} bilan amalga oshgan." },
-      { q: "Qoldirgan izi", o: ["qo'lqopda siber-gel", "etikda yomg'ir kislotasi", "yengida kuygan sim"], f: "Joyda {o} izi aniqlandi." },
-      { q: "Tashqi belgisi", o: ["ko'z implanti qizil yonadi", "kiber-protez chap qo'li", "ovozi sintezator orqali"], f: "Kameralar qotilni tasvirlaganda: {o}." }
+      { q: "Jinoyat usuli / vositasi", o: ["neyro-impuls + kriogaz", "tok uzatuvchi skaner", "zaharli aerozol purkagich"], f: "Sud-tibbiy tahlil: o'lim {o} sabab bo'lgan." },
+      { q: "Voqea joyida topilgan ashyo", o: ["kuygan sim va dron moduli", "buzilgan biometrik karta", "o'chirilgan xotira chipi"], f: "Laboratoriyada {o} topildi." },
+      { q: "Gumondordagi o'ziga xos iz", o: ["qo'lqopda siber-gel va kislota", "kiber-qo'lda kuygan iz", "ko'z implantida log xatosi"], f: "Tergov izi: gumondorda {o} qayd etilgan." }
+    ],
+    schedule: [
+      { pre: "02:30–03:05: 84-qavat server xonasida port ochgan.", post: "03:15–03:50: Pastki qavatdagi bar yonida ko'ringan." },
+      { pre: "02:40–03:05: Yuridik hujjatlarni nusxalagan.", post: "03:15–03:45: Liftda yolg'iz pastga tushgan." },
+      { pre: "02:20–03:00: Xavfsizlik datchiklarini kalibrlagan.", post: "03:12–03:55: 88-qavat zaxira zinapoyasida ko'ringan." },
+      { pre: "02:45–03:08: Tomda dron batareyasini tekshirgan.", post: "03:15–03:40: Dron qoldiqlari yonida turgan." },
+      { pre: "02:35–03:05: Bar xodimiga buyurtma bergan.", post: "03:20–03:50: Qora bozor aloqasi bilan bog'langan." },
+      { pre: "02:50–03:08: Genetik laboratoriya namunasini solishtirgan.", post: "03:16–03:48: Karantinda qolgan." }
     ],
     characters: [
       { name: "Kai Tanaka", bio: "Mustaqil xaker, korporatsiyaga yollangan.", secret: "Siz Hana bilan yashirin kelishuv tuzgan edingiz." },
@@ -92,7 +137,14 @@ const SCENARIOS = [
       { name: "Dr. Sora", role: "Genetik", bio: "Hana bilan bir loyihada ishlagan." },
       { name: "Taro", role: "Bar egasi", bio: "Binoning pastki qavatidagi barni yuritadi." },
       { name: "Akira", role: "Vositachi", bio: "Qora bozor orqali texnologiya savdosini bilib turadi." },
-      { name: "Emi-X", role: "Virtual idol", bio: "Hana yaratgan sun'iy ongli xostes." }
+      { name: "Emi-X", role: "Virtual idol", bio: "Hana yaratgan sun'iy ongli xostes." },
+      { name: "Kenji", role: "Kriogen texnik", bio: "88-qavat sovutish quvurlariga javobgar." }
+    ],
+    witnesses: [
+      { who: "Guvoh: Tungi navbatchi", detail: "03:09 da kriokamera yonida qisqa chaqnash va metall ovozi eshitilganini aytdi." },
+      { who: "Server logi", detail: "03:10 da yadro konteyneri qulfi masofadan emas, mahalliy terminaldan ochilgan." },
+      { who: "Ashyoviy dalil", detail: "Kuygan sim izida yuqori kuchlanishli impuls qoldig'i saqlanib qolgan." },
+      { who: "Guvohlik ogohlantirishi", detail: "Guvohlar orasida ham holatni ataylab chalkashtirgan shaxs bo'lishi mumkin." }
     ]
   },
 
@@ -101,27 +153,46 @@ const SCENARIOS = [
     id: "orbit", theme: "orbit",
     title: "Orbita-9",
     location: "Yer orbitasi • 400 km balandlikdagi stansiya",
+    crimeMethod: "Skafandr klapanining ochilishi va bosim tushishi (Kun 112, 14:20)",
+    crimeSummary: "Kapitan Elena Vorobyova ichki shlyuzda topildi. Gen-bank konteyneri bo'shatilgan, skafandr ulagichi buzilgan.",
     stages: [
-      { badge: "1-bosqich: Shlyuz", time: "Kun 112",
+      { badge: "1-bosqich: Shlyuz moduli", time: "14:25",
         bg: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=80",
-        title: "Kapitan jim",
-        text: "Kapitan Elena Vorobyova ichki shlyuzda jonsiz topildi. Stansiyaning gen-banki ochilgan, namunalar yo'q. Shlyuz jurnali ataylab tozalangan.",
-        alert: "Yerga aloqa 6 soatga uzilgan. Har bir detektivda alohida fakt bor." },
-      { badge: "2-bosqich: Bort jurnali", time: "Kun 112, +2s",
+        title: "Bosim tushishi va jimjitlik",
+        text: "Qutqaruv moduli stansiyaga tutashdi. Kapitan shlyuz yaqinida topildi, kislorod datchigi 14:20 da keskin o'zgarish qayd etgan.",
+        debate: "Muhokama mavzusi: 14:00–14:25 oralig'ida shlyuz va gen-bank moduliga kim yaqin bo'lgan?",
+        alert: "1-bosqich: gumondorlarning soatbay harakati ochildi." },
+      { badge: "2-bosqich: Bort jurnali", time: "15:10",
         bg: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=80",
-        title: "Kislorod sarfi",
-        text: "Bort kompyuteri 40 daqiqa davomida kislorod sarfi oshganini ko'rsatdi. Kapitanning qo'lida skafandr bo'laklari qolgan.",
-        alert: "Yangi dalillar ochildi. Barcha tafsilotlarni muhokama qiling." },
-      { badge: "3-bosqich: Ombor", time: "Kun 112, +4s",
+        title: "Zaxira kod va kislorod",
+        text: "Bort jurnali 14:15 da zaxira kod ishlatilganini ko'rsatdi. Gumondorlarda yangi dalillar ochildi.",
+        debate: "Muhokama mavzusi: zaxira kodni kim biladi va kimning harakati o'sha daqiqaga to'g'ri keladi?",
+        alert: "2-bosqichda gumondorlarga yangi dalillar qo'shildi." },
+      { badge: "3-bosqich: Ombor va skafandrlar", time: "16:00",
         bg: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80",
-        title: "Yashirin konteyner",
-        text: "Omborxonadan namunalar uchun mo'ljallangan sovutgich-konteyner topildi, lekin u bo'sh. Qotil namunalarni boshqa joyga o'tkazgan.",
-        alert: "Yakuniy bosqich: qotilni aniqlash vaqti keldi." }
+        title: "Bo'sh konteyner",
+        text: "Sovutgich-konteyner ochiq, lekin namunalar boshqa kapsulaga o'tkazilgan. Reaktor moyi va bo'yoq izlari tekshirildi.",
+        debate: "Muhokama mavzusi: namunalarni kim yashirgan va kimning izi dalillarga mos?",
+        alert: "3-bosqich: navbatdagi gumondor bo'yicha ovoz bering." },
+      { badge: "4-bosqich: Yakuniy xulosa", time: "16:45",
+        bg: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80",
+        title: "Yerga qaytish oynasi",
+        text: "Orbita oynasi yopilmoqda. Barcha dalil va guvohliklarni solishtirib, haqiqiy qotilni aniqlang.",
+        debate: "Yakuniy muhokama: qotilni barcha dalillar bo'yicha tasdiqlang.",
+        alert: "So'nggi bosqich: qaror qiling." }
     ],
     traits: [
-      { q: "Shlyuzga kirgan yo'li", o: ["zaxira kodi", "texnik tunnel", "skafandr ombori"], f: "Shlyuzga kirish {o} orqali bo'lgan." },
-      { q: "Qoldirgan izi", o: ["ballonda bo'yoq dog'i", "qo'lqopda reaktor moyi", "etikda oy changi"], f: "Joyda {o} topildi." },
-      { q: "Odati", o: ["chap qo'li titraydi", "uyqusizlikdan ko'zi qizargan", "ovozini o'zgartirgich ishlatadi"], f: "Bort kamerasi qayd etgan: qotil {o}." }
+      { q: "Jinoyat usuli / vositasi", o: ["skafandr klapani + bosim", "tokli asbob + kislorod uzilishi", "sovutgich gazining sizishi"], f: "Texnik tahlil: halokat {o} orqali qilingan." },
+      { q: "Voqea joyida topilgan ashyo", o: ["buzilgan klapan va zaxira kalit", "bo'sh sovutgich kapsula", "kesilgan kabel va log chip"], f: "Shlyuz yonidan {o} topildi." },
+      { q: "Gumondordagi o'ziga xos iz", o: ["skafandrda reaktor moyi", "qo'lqopda bo'yoq dog'i", "jurnalda o'chirilgan yozuv"], f: "Tergov izi: gumondorda {o} aniqlandi." }
+    ],
+    schedule: [
+      { pre: "13:40–14:15: Boshqaruv pultida orbita burchagini o'zgartirgan.", post: "14:25–15:00: Modullararo koridorda tekshiruv o'tkazgan." },
+      { pre: "13:50–14:18: Gen-bank haroratini qayd etgan.", post: "14:25–15:05: Shaxsiy kabinada hujjat yozgan." },
+      { pre: "13:45–14:16: Kislorod filtrini almashtirgan.", post: "14:22–14:55: Ombor yonida asbob yig'gan." },
+      { pre: "13:55–14:18: Tashqi namunalarni skanerlash bilan band bo'lgan.", post: "14:26–15:00: Kuzatuv oynasi oldida turgan." },
+      { pre: "13:30–14:10: Kapitan bilan aloqa kanalini tekshirgan.", post: "14:25–15:05: Zaxira aloqa terminalida ishlagan." },
+      { pre: "13:40–14:15: Ombor qulflarini nazorat qilgan.", post: "14:24–14:58: Oshxona modulida bo'lgan." }
     ],
     characters: [
       { name: "Daniyar Aliyev", bio: "Stansiya uchuvchisi.", secret: "Siz kapitan topshirig'ini bajarmay, ruxsatsiz tashqariga chiqqansiz." },
@@ -130,11 +201,18 @@ const SCENARIOS = [
       { name: "Lin Mei", bio: "Aloqa mutaxassisi.", secret: "Yerga yashirin xabar yuborgansiz." }
     ],
     npcs: [
-      { name: "ARIA", role: "Bort AI", bio: "Barcha eshiklarni boshqaradi, jurnal yuritadi." },
       { name: "Dr. Kovalenko", role: "Fizik", bio: "Kapitan bilan tez-tez bahslashgan." },
       { name: "Pablo", role: "Texnik-oshpaz", bio: "Ombor kalitlari unda." },
       { name: "Hana", role: "Astro-geolog", bio: "Tashqi namunalar bilan ishlaydi." },
-      { name: "Mayor Brandt", role: "Harbiy kuzatuvchi", bio: "Stansiyaga Yerdan yuborilgan." }
+      { name: "Mayor Brandt", role: "Harbiy kuzatuvchi", bio: "Stansiyaga Yerdan yuborilgan." },
+      { name: "ARIA-log", role: "Tizim nazoratchisi", bio: "Avtomatik eshik loglarini yuritadi." },
+      { name: "Nora Lin", role: "Tibbiy ofitser", bio: "Ekipaj salomatligi hisobotini yuritadi." }
+    ],
+    witnesses: [
+      { who: "Guvoh: Ekipaj a'zosi", detail: "14:19 da shlyuz eshigi ochilib-yopilganini, lekin o'sha paytda boshqa bo'limda bo'lganini aytdi." },
+      { who: "Bosim datchigi", detail: "14:20 da bosim 12 soniya ichida tushib, keyin darhol barqarorlashtirilgan." },
+      { who: "Ashyoviy dalil", detail: "Klapan chetida maxsus moy va qo'lqop tolasi qolgan." },
+      { who: "Guvohlik tekshiruvi", detail: "Guvohning vaqti boshqa bir guvoh so'zi bilan qisman to'qnashmoqda." }
     ]
   },
 
@@ -143,27 +221,46 @@ const SCENARIOS = [
     id: "alpine", theme: "alpine",
     title: "Alp Stansiyasi: Muzlagan Iz",
     location: "Shveysariya • 3200m balandlikdagi yopiq qor bazasi",
+    crimeMethod: "Past harorat (-18°C) va boshga tushgan temir zarba (23:30)",
+    crimeSummary: "Professor Lukas Veber server xonasida topildi. Sovutish tizimi qo'lda kuchaytirilgan, pech kulida erigan karta qolgan.",
     stages: [
-      { badge: "1-bosqich: Server xonasi", time: "23:40",
+      { badge: "1-bosqich: Server xonasi", time: "23:45",
         bg: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=80",
-        title: "Bo'ron ichidagi fojia",
-        text: "Kuchli qor ko'chkisi bazani tashqi dunyodan uzib qo'ydi. Professor Lukas Veber server xonasida jonsiz topildi, xona harorati esa ataylab -18°C gacha tushirilgan.",
-        alert: "Vertolyot tonggacha ucholmaydi. Har bir detektivda alohida fakt bor." },
-      { badge: "2-bosqich: Harorat loglari", time: "00:15",
+        title: "Muzlagan server xonasi",
+        text: "Qutqaruv guruhi bo'ron tinchigach bazaga kirdi. Professor Lukas Veber harorat -18°C ga tushirilgan xonada topildi.",
+        debate: "Muhokama mavzusi: 23:15–23:40 oralig'ida kim server xonasi va sovutish pulti yonida bo'lgan?",
+        alert: "1-bosqich: gumondorlarning soatbay harakati va dalillar ochildi." },
+      { badge: "2-bosqich: Harorat va pech", time: "00:25",
         bg: "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1400&q=80",
-        title: "Eritilgan ruxsatnoma",
-        text: "Oshxona pechi kulidan yarim erigan plastik karta topildi. Sovutish tizimi 23:25 da qo'lda maksimal darajaga yoqilgani aniqlandi.",
-        alert: "Yangi shaxsiy dalillar ochildi. Qarama-qarshi ma'lumotlarni tekshiring." },
-      { badge: "3-bosqich: Zaxira generator", time: "00:50",
+        title: "Eritilgan karta izi",
+        text: "Oshxona pechida yarim erigan magnit karta topildi. Sovutish tizimi 23:25 da qo'lda yoqilgan.",
+        debate: "Muhokama mavzusi: kartani kim yoqib yuborgan va 23:25 da kim qayerda edi?",
+        alert: "2-bosqichda gumondorlarga yangi dalillar qo'shildi." },
+      { badge: "3-bosqich: Tashqi maydoncha", time: "01:05",
         bg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
-        title: "Yirtilgan qo'lqop",
-        text: "Eshik tutqichida qolgan jun ip va tashqi maydonchadagi qor izlari qotilning yo'nalishini ko'rsatmoqda.",
-        alert: "Yakuniy bosqich: dalillarni jamlab, ovoz bering." }
+        title: "Qordagi izlar va jun ip",
+        text: "Zaxira generator eshigida jun ip va qizil antifriz tomchilari topildi.",
+        debate: "Muhokama mavzusi: tashqi izlar qaysi gumondorning kiyimi va vaqtiga mos?",
+        alert: "3-bosqich: gumondorni chiqarish uchun ovoz bering." },
+      { badge: "4-bosqich: Yakuniy fosh etish", time: "01:40",
+        bg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80",
+        title: "Vertolyot tayyor",
+        text: "Barcha ko'rsatmalar va dalillar to'plandi. Qotilni aniqlab, ishni yoping.",
+        debate: "Yakuniy muhokama: dalillarni solishtirib, aniq qotilga ovoz bering.",
+        alert: "So'nggi bosqich: qotilni toping." }
     ],
     traits: [
-      { q: "Xonaga kirgan yo'li", o: ["admin magnit kartasi", "ventilyatsiya lyuki", "oshxona zaxira eshigi"], f: "Server xonasiga kirish {o} orqali bo'lgan." },
-      { q: "Qoldirgan izi", o: ["etikda qizil antifriz", "qo'lqopda kul izi", "kurtkasida muzlagan choy"], f: "Voqea joyida {o} aniqlandi." },
-      { q: "Xususiyati", o: ["og'ir qor etigi kiyadi", "soati 5 daqiqa orqada", "doim termus olib yuradi"], f: "Baza kuzatuviga ko'ra, qotil {o}." }
+      { q: "Jinoyat usuli / vositasi", o: ["past harorat + temir zarba", "dori dozasi + sovuq havo", "tokli kabel + muzlash"], f: "Ekspertiza: jinoyat {o} bilan bog'liq." },
+      { q: "Voqea joyida topilgan ashyo", o: ["erigan karta va temir dasta", "jun ip va buzilgan qulf", "muzlagan termus va kalit"], f: "Bazada {o} dalil sifatida qayd etildi." },
+      { q: "Gumondordagi o'ziga xos iz", o: ["etikda qizil antifriz va kul", "qo'lqopda muz va yog'", "soatda 5 daqiqalik farq"], f: "Tergov izi: gumondorda {o} aniqlangan." }
+    ],
+    schedule: [
+      { pre: "22:50–23:25: Muzlik namunalarini yashirgan.", post: "23:40–00:20: Laboratoriyada qolgan." },
+      { pre: "23:00–23:25: Antennani o'chirganini aytadi.", post: "23:35–00:15: Aloqa xonasida choy ichgan." },
+      { pre: "22:55–23:28: Dori omborini tekshirgan.", post: "23:42–00:18: Bemor xonasida bo'lgan." },
+      { pre: "23:05–23:26: Server terminaliga yaqinlashgan.", post: "23:38–00:12: Generator xonasida ko'ringan." },
+      { pre: "22:45–23:25: Oshxonada pech yonida turgan.", post: "23:35–00:15: Oziq-ovqat omborini yopgan." },
+      { pre: "23:00–23:27: Yoqilg'i klapanini tekshirgan.", post: "23:40–00:25: Baza kirishida qor tozalagan." }
     ],
     characters: [
       { name: "Klara Lind", bio: "Muzlik qatlamlarini o'rganuvchi glyatsiolog.", secret: "Veber sizning maqolangizni o'z nomidan chop etmoqchi edi." },
@@ -176,7 +273,14 @@ const SCENARIOS = [
       { name: "Dr. Elena Novak", role: "Kimyogar", bio: "Laboratoriyada muz namunalarini tahlil qiladi." },
       { name: "Pyer", role: "Oshpaz", bio: "Oshxona va issiq ichimliklarga javobgar." },
       { name: "Greta", role: "Meteorolog", bio: "Tashqi ob-havo datchiklarini tekshiradi." },
-      { name: "Tomas", role: "Logist", bio: "Generator va yoqilg'i zaxirasini boshqaradi." }
+      { name: "Tomas", role: "Logist", bio: "Generator va yoqilg'i zaxirasini boshqaradi." },
+      { name: "Martin", role: "Mexanik", bio: "Qor mashinalari va isitish quvurlariga qaraydi." }
+    ],
+    witnesses: [
+      { who: "Guvoh: Baza xodimi", detail: "23:26 da koridorda sovuq havo oqimi va og'ir qadam ovozini eshitganini aytdi." },
+      { who: "Harorat logi", detail: "Sovutish rejimi 23:25 da o'zgartirilgan, lekin o'sha paytda tizimda ikki foydalanuvchi ko'ringan." },
+      { who: "Ashyoviy dalil", detail: "Pech kulidan qolgan qoldiq xavfsizlik kartasiga tegishli." },
+      { who: "Guvohlik eslatmasi", detail: "Guvohlarning ba'zilari bo'ron sabab vaqtni taxminiy aytgan." }
     ]
   },
 
@@ -185,27 +289,46 @@ const SCENARIOS = [
     id: "cairo", theme: "cairo",
     title: "Qohira Muzeyi: Tungi Qum",
     location: "Misr • Yopiq qadimiy qo'lyozmalar zali",
+    crimeMethod: "Zaharlangan qalam/igna va boshga zarba (01:10)",
+    crimeSummary: "Bosh kurator doktor Tariq Mansur sarkofag yonida topildi. Lazer signali 60 soniya o'chirilgan, papirus yo'qolgan.",
     stages: [
-      { badge: "1-bosqich: Qirollik zali", time: "01:20",
+      { badge: "1-bosqich: Qirollik zali", time: "01:25",
         bg: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1400&q=80",
-        title: "Qadimiy papirus g'oyib bo'ldi",
-        text: "Qohira muzeyining tungi ko'rgazmasidan so'ng bosh kurator doktor Tariq Mansur sarkofag yonida jonsiz topildi. Shisha vitrina ichidagi oltin muhrli papirus yo'qolgan.",
-        alert: "Muzey eshiklari bloklangan. Har bir detektivda alohida dalil bor." },
-      { badge: "2-bosqich: Lazer signallari", time: "01:55",
+        title: "Sarkofag yonidagi hodisa",
+        text: "Muzey tergovchilari yopiq zalga kirdi. Kurator yonida yirtilgan chipta va oltin muhr izlari qolgan.",
+        debate: "Muhokama mavzusi: 01:00–01:20 oralig'ida kimda qo'lyozmalar zaliga kirish ruxsati yoki imkoni bor edi?",
+        alert: "1-bosqich: gumondorlarning soatbay harakati va dalillar ochildi." },
+      { badge: "2-bosqich: Signal va lazer logi", time: "01:55",
         bg: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=80",
-        title: "O'chirilgan signal",
-        text: "Qo'riqlash pulti 01:08 da zal lazerlari 60 soniyaga o'chirilganini ko'rsatmoqda. Kurator qo'lida yirtilgan chipta va oltin chang qolgan.",
-        alert: "2-bosqich dalillari tarqatildi. Faktlarni bir-biringizga ayting." },
+        title: "60 soniyalik uzilish",
+        text: "Lazer signali 01:08 da 60 soniyaga o'chirilgan. Gumondorlarda yangi dalillar paydo bo'ldi.",
+        debate: "Muhokama mavzusi: signal o'chgan vaqtda kim qayerda bo'lganini aytdi va kimga ishonish mumkin?",
+        alert: "2-bosqichda gumondorlarga yangi dalillar qo'shildi." },
       { badge: "3-bosqich: Ichki hovli", time: "02:30",
         bg: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80",
-        title: "Favvora yonidagi iz",
-        text: "Ichki hovlidagi tosh favvora ortidan bo'sh teri g'ilof va maxsus lupa topildi. Endi qotilni aniqlash vaqti keldi.",
-        alert: "Yakuniy bosqich: ovoz berishni boshlang." }
+        title: "Favvora ortidagi g'ilof",
+        text: "Ichki hovlidan bo'sh teri g'ilof, lupa, sariq qum va mum izlari topildi.",
+        debate: "Muhokama mavzusi: g'ilof va qum izi qaysi gumondorning harakatiga bog'lanadi?",
+        alert: "3-bosqich: gumondorni chiqarish uchun ovoz bering." },
+      { badge: "4-bosqich: Yakuniy fosh etish", time: "03:00",
+        bg: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1400&q=80",
+        title: "Tong oldi tekshiruvi",
+        text: "Barcha dalillar jamlandi. Qotilni aniqlab, papirus izini yoping.",
+        debate: "Yakuniy muhokama: dalillar va soatlarni solishtirib, qotilni ko'rsating.",
+        alert: "So'nggi bosqich: hal qiluvchi ovozni bering." }
     ],
     traits: [
-      { q: "Zalga kirgan yo'li", o: ["kurator ruxsatnomasi", "restavratsiya narvoni", "yerosti ombor yo'lagi"], f: "Qirollik zaliga kirish {o} orqali bo'lgan." },
-      { q: "Qoldirgan izi", o: ["poyabzalida sariq qum", "qo'lqopida mum dog'i", "yengida qizil siyoh"], f: "Vitrina yonida {o} topildi." },
-      { q: "Belgisi", o: ["qadimiy tilni o'qiy oladi", "kumush uzuk taqadi", "tungi ko'zoynak ishlatadi"], f: "Guvohlar ta'rificha, qotil {o}." }
+      { q: "Jinoyat usuli / vositasi", o: ["zaharli igna + zarba", "bo'g'ish + uyqu moddasi", "o'tkir qalam + zahar"], f: "Ekspertiza: jinoyat {o} bilan amalga oshirilgan." },
+      { q: "Voqea joyida topilgan ashyo", o: ["teri g'ilof va lupa", "yirtilgan chipta va muhr", "sinmagan shisha va arqon"], f: "Zal yaqinida {o} topildi." },
+      { q: "Gumondordagi o'ziga xos iz", o: ["sariq qum va mum dog'i", "qizil siyoh va kumush uzuk", "tungi ko'zoynak va chang"], f: "Tergov izi: gumondorda {o} aniqlandi." }
+    ],
+    schedule: [
+      { pre: "00:35–01:07: Papirus tarjimasini yozib olgan.", post: "01:15–01:50: Kutubxonada kitob varaqalagan." },
+      { pre: "00:40–01:06: Kurator bilan moliyaviy gaplashgan.", post: "01:15–01:45: Kirish zalida kutib turgan." },
+      { pre: "00:30–01:07: Datchik loglarini ko'zdan kechirgan.", post: "01:14–01:50: Server xonasida ishlagan." },
+      { pre: "00:45–01:06: Zal burchagida kamera burchagini tekshirgan.", post: "01:16–01:48: Hovlida yorug'lik sozlagan." },
+      { pre: "00:35–01:07: Kirish jurnaliga belgi qo'ygan.", post: "01:15–01:55: Asosiy darvozani tekshirgan." },
+      { pre: "00:40–01:06: Restavratsiya stolida mum eritgan.", post: "01:15–01:45: Arxiv yo'lagida turgan." }
     ],
     characters: [
       { name: "Laylo Haddod", bio: "Misrshunos olima, papirus tarjimoni.", secret: "Papirusdagi yozuv sizning ilmiy nazariyangizni rad etardi." },
@@ -218,7 +341,14 @@ const SCENARIOS = [
       { name: "Samira", role: "Restavrator", bio: "Qadimiy qo'lyozmalarni mum va maxsus eritma bilan tozalaydi." },
       { name: "Mustafo", role: "Arxiv mudiri", bio: "Yerosti ombori kalitlari unda." },
       { name: "Klara", role: "San'at sug'urtachisi", bio: "Eksponatlar qiymatini baholash uchun kelgan." },
-      { name: "Farid", role: "Gid-tarjimon", bio: "Muzeyning barcha yashirin yo'laklarini biladi." }
+      { name: "Farid", role: "Gid-tarjimon", bio: "Muzeyning barcha yashirin yo'laklarini biladi." },
+      { name: "Zayd", role: "Kurator yordamchisi", bio: "Ko'rgazma katalogi va chiptalarga javobgar." }
+    ],
+    witnesses: [
+      { who: "Guvoh: Muzey xodimi", detail: "01:08 da zal chiroqlari bir soniyaga o'chganini va kimdir tez yurganini aytdi." },
+      { who: "Lazer nazorati", detail: "60 soniyalik uzilish vaqtida vitrina sensori bir marta faollashgan." },
+      { who: "Ashyoviy dalil", detail: "Favvora ortidagi g'ilofda qoldiq izlar va lupa topildi." },
+      { who: "Guvohlik eslatmasi", detail: "Guvohlar orasida ham holatni yashirgan shaxs bo'lishi mumkin." }
     ]
   }
 ];
@@ -228,74 +358,104 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rng = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-// Har bir o'yinchiga boshqasida uchramaydigan noyob dalil/fakt shakllantiradi
-function buildPersonalClue(sc, sus, k, tk, stageIdx, playerIdx, r) {
-  const realTraitIdx = stageIdx % sc.traits.length;
-  const realTrait = sc.traits[realTraitIdx];
-  const realText = realTrait.f.replace("{o}", realTrait.o[tk[realTraitIdx]]);
-
-  // Agar bu bosqichda haqiqiy belgini qotilga ishora qiluvchi dalil sifatida beradigan o'yinchi bo'lsa:
-  const truthCarrierIdx = (k + stageIdx) % Math.max(1, sus.length);
-  if (playerIdx === truthCarrierIdx) {
-    return {
-      isReal: true,
-      label: `${stageIdx + 1}-bosqich · ASOSIY DALIL`,
-      text: realText
-    };
-  }
-
-  // Qolgan o'yinchilarga boshqa gumondorlardan birining aniq faktini beramiz (takrorlanmasligi uchun)
-  const altSusIndex = (k + 1 + stageIdx + playerIdx) % sus.length;
-  const altSus = sus[altSusIndex === k ? (altSusIndex + 1) % sus.length : altSusIndex];
-  const altTraitIdx = (stageIdx + playerIdx + 1) % sc.traits.length;
-  const altTrait = sc.traits[altTraitIdx];
-  const altOption = altTrait.o[altSus.tr[altTraitIdx]];
-  const isActuallyKillerTrait = altOption === realTrait.o[altTraitIdx];
-
-  const templates = [
-    `Qaydga ko‘ra, ${altSus.name} bo‘yicha tafsilot: «${altTrait.q}» — ${altOption}.`,
-    `Tekshiruv ma’lumoti: ${altTrait.q.toLowerCase()} bo‘yicha «${altOption}» qayd etilgan.`,
-    `Guvohlik yozuvi: «${altOption}» belgisi ${altSus.name} ishi bilan bog‘lanmoqda${isActuallyKillerTrait ? " (qotil belgisiga mos!)" : " (boshqa versiya)"}.`
-  ];
-
-  return {
-    isReal: isActuallyKillerTrait,
-    label: `${stageIdx + 1}-bosqich · SHAXSIY FAKT`,
-    text: templates[Math.floor(r() * templates.length)]
-  };
-}
-
 function derive(room, sc) {
   const r = rng(room.seed || 1);
   const playersObj = room.players || {};
   const pids = Object.keys(playersObj).sort((a, b) => playersObj[a].charIndex - playersObj[b].charIndex);
   const pvp = room.mode === "pvp";
-  const sus = pvp
-    ? pids.map((p, i) => ({ ...sc.characters[i % sc.characters.length], id: p }))
-    : sc.npcs.map((n, i) => ({ ...n, id: "npc_" + i }));
+
+  const baseList = pvp
+    ? pids.map((p, i) => ({ ...sc.characters[i % sc.characters.length], id: p, slotIdx: i }))
+    : sc.npcs.map((n, i) => ({ ...n, id: "npc_" + i, slotIdx: i }));
+
+  const sus = baseList.map((item, idx) => {
+    const sched = sc.schedule[idx % sc.schedule.length];
+    return {
+      ...item,
+      code: `G-0${idx + 1}`,
+      preTime: sched.pre,
+      postTime: sched.post,
+      extraClues: []
+    };
+  });
 
   const k = Math.floor(r() * sus.length);
   const tk = sc.traits.map(() => Math.floor(r() * 3));
 
+  // Qotil barcha 3 ta asosiy dalil belgisiga ega; boshqalarning belgilari turlicha farqlanadi
+  const usedCombos = new Set([tk.join(",")]);
   sus.forEach((s, i) => {
-    if (i === k) { s.tr = tk.slice(); return; }
-    const match = 1 + Math.floor(r() * 2);
-    const pos = [0, 1, 2].sort(() => r() - 0.5).slice(0, match);
-    s.tr = tk.map((v, j) => (pos.includes(j) ? v : (v + 1 + Math.floor(r() * 2)) % 3));
+    if (i === k) {
+      s.tr = tk.slice();
+      return;
+    }
+    const anchor = (i + (room.seed || 1)) % sc.traits.length;
+    let cand = sc.traits.map((t, j) => {
+      if (j === anchor && i % 2 === 1) return tk[j];
+      return (tk[j] + 1 + ((i + j + (room.seed || 1)) % 2)) % 3;
+    });
+    let guard = 0;
+    while (usedCombos.has(cand.join(",")) && guard < 12) {
+      const idx = (i + guard) % 3;
+      cand[idx] = (cand[idx] + 1) % 3;
+      guard++;
+    }
+    usedCombos.add(cand.join(","));
+    s.tr = cand;
   });
 
-  // Har bir bosqich va har bir o'yinchi uchun alohida dalil massivi: cluesByStage[stageIdx][playerIdx]
-  const cluesByStage = sc.stages.map((_, si) =>
-    pids.map((__, pi) => buildPersonalClue(sc, sus, k, tk, si, pi, r))
+  // Har bir bosqichda gumondorlarning o'ziga ham qo'shimcha tergov dalillari qo'shiladi
+  const stageExtraPool = [
+    (s, isKiller) => isKiller
+      ? "Kamera tekshiruvi: jinoyat oynasida ushbu gumondorning harakati vaqti mos tushmoqda."
+      : `Kamera tekshiruvi: bu gumondorning ${s.preTime.split(":")[0]} soat atrofidagi harakati qisman tasdiqlandi.`,
+    (s, isKiller) => isKiller
+      ? "Ashyoviy moslik: topilgan izlar va usul ushbu gumondor profiliga to'g'ri kelmoqda."
+      : `Guvoh so'rovi: ${s.name} bo'yicha ziddiyat bor — alibisini qayta tekshirish talab etiladi.`,
+    (s, isKiller) => isKiller
+      ? "Yakuniy dalil: barcha bosqichlardagi izlar aynan shu gumondorga ishora qilmoqda."
+      : `Qo'shimcha qayd: ${s.postTime.split(":")[0]} dan keyingi harakati bo'yicha qo'shimcha savol bor.`
+  ];
+
+  sus.forEach((s, i) => {
+    const isKiller = i === k;
+    s.extraClues = [
+      stageExtraPool[0](s, isKiller),
+      stageExtraPool[1](s, isKiller),
+      stageExtraPool[2](s, isKiller)
+    ];
+  });
+
+  // Har bir tergovchiga (o'yinchiga) alohida manba dalillari (kamera / guvoh / hujjat)
+  const cluesByStage = sc.stages.map((st, si) =>
+    pids.map((__, pi) => {
+      const traitIdx = si % sc.traits.length;
+      const trait = sc.traits[traitIdx];
+      const killerSus = sus[k];
+      const otherSus = sus[(k + 1 + si + pi) % sus.length];
+      const targetSus = pi === (si + k) % Math.max(1, pids.length) ? killerSus : otherSus;
+      const val = trait.o[targetSus.tr[traitIdx]];
+
+      const sources = [
+        `Kamera / Log (${st.time})`,
+        `Guvoh ko'rsatmasi`,
+        `Ashyoviy tahlil`,
+        `Hujjat / Jurnal`
+      ];
+      const srcLabel = sources[(si + pi) % sources.length];
+      const text = pi === (si + k) % Math.max(1, pids.length)
+        ? `${trait.f.replace("{o}", trait.o[tk[traitIdx]])} (${targetSus.code} ${targetSus.name} profili mos).`
+        : `${targetSus.code} ${targetSus.name} bo'yicha «${trait.q}» — «${val}» qayd etildi.`;
+
+      return {
+        label: `${si + 1}-bosqich · ${srcLabel}`,
+        text,
+        isReal: targetSus.id === killerSus.id
+      };
+    })
   );
 
-  // Qotil uchun maxfiy chalg'ituvchi ko'rsatma
-  const decoyTraitIdx = (k + 1) % sc.traits.length;
-  const decoyTrait = sc.traits[decoyTraitIdx];
-  const decoyOption = decoyTrait.o[(tk[decoyTraitIdx] + 1) % 3];
-  const killerDirective = `Qotil vazifasi: «${decoyTrait.q}» belgisini «${decoyOption}» deb himoya qiling va gumonni boshqaga burishga urining.`;
-
-  return { pids, sus, k, tk, cluesByStage, killerDirective, pvp };
+  return { pids, sus, k, tk, cluesByStage, pvp };
 }
 
 const S = { pid: null, name: "", code: "", host: false, mode: "pvp", sel: null, room: null, lastStage: -1, secret: true, listeningCode: null };
@@ -335,7 +495,6 @@ function resetToHome() {
   show("screen-home");
 }
 
-// Syujetlar ro'yxatini to'ldirish
 SCENARIOS.forEach((sc) => {
   const o = document.createElement("option");
   o.value = sc.id;
@@ -376,7 +535,7 @@ $("#btn-create-room").addEventListener("click", async () => {
   S.name = name; S.host = true; S.code = await newCode(); S.sel = null; S.lastStage = -1; persist();
   await db.ref("rooms/" + S.code).set({
     code: S.code, hostId: S.pid, scenarioId: $("#scenario-select").value, mode: S.mode,
-    status: "lobby", stage: 0, seed: 1,
+    status: "lobby", stage: 0, seed: 1, eliminated: [],
     players: { [S.pid]: { name, joinedAt: Date.now(), charIndex: 0, vote: null } }
   });
   listen(S.code);
@@ -391,8 +550,8 @@ $("#btn-join-room").addEventListener("click", async () => {
   if (!snap.exists()) { err.textContent = "Bunday xona topilmadi."; return; }
   const room = snap.val(), ids = Object.keys(room.players || {});
   const already = ids.includes(S.pid);
-  if (!already && room.status !== "lobby") { err.textContent = "Bu xonada o'yin boshlangan."; return; }
-  if (!already && ids.length >= 4) { err.textContent = "Xona to'lgan (4 o'yinchi)."; return; }
+  if (!already && room.status !== "lobby") { err.textContent = "Bu xonada tergov boshlangan."; return; }
+  if (!already && ids.length >= 4) { err.textContent = "Xona to'lgan (4 tergovchi)."; return; }
   err.textContent = "";
   S.name = name; S.code = code; S.host = room.hostId === S.pid; S.sel = null; S.lastStage = -1; persist();
   if (!already) await db.ref(`rooms/${code}/players/${S.pid}`).set({ name, joinedAt: Date.now(), charIndex: ids.length, vote: null });
@@ -400,23 +559,20 @@ $("#btn-join-room").addEventListener("click", async () => {
 });
 
 async function leaveRoom() {
-  const code = S.code;
-  const pid = S.pid;
+  const code = S.code, pid = S.pid;
   if (code && pid) {
     const snap = await db.ref("rooms/" + code).once("value");
     if (snap.exists()) {
       const room = snap.val();
       const players = { ...(room.players || {}) };
       delete players[pid];
-      const remainingIds = Object.keys(players).sort((a, b) => players[a].joinedAt - players[b].joinedAt);
-      if (remainingIds.length === 0) {
+      const remaining = Object.keys(players).sort((a, b) => players[a].joinedAt - players[b].joinedAt);
+      if (remaining.length === 0) {
         await db.ref("rooms/" + code).remove();
       } else {
-        const updates = { [`players/${pid}`]: null };
-        if (room.hostId === pid) {
-          updates.hostId = remainingIds[0];
-        }
-        await db.ref("rooms/" + code).update(updates);
+        const u = { [`players/${pid}`]: null };
+        if (room.hostId === pid) u.hostId = remaining[0];
+        await db.ref("rooms/" + code).update(u);
       }
     }
   }
@@ -460,23 +616,23 @@ function renderLobby(room, sc) {
   $("#lobby-scenario-title").textContent = sc.title;
   $("#lobby-scenario-loc").textContent = sc.location;
   $("#lobby-mode-label").textContent = room.mode === "pvp"
-    ? "Ichimizdagi soya (qotil o'yinchilar orasida)"
-    : "Yopiq ish (qotil 5 gumondor orasida)";
+    ? "Ichki gumondor (qotil o'yinchilar orasida)"
+    : "Yopiq ish (6 gumondor orasida)";
   const ids = Object.keys(room.players || {});
   $("#player-count").textContent = ids.length;
   $("#lobby-players-list").innerHTML = ids.map((p) =>
-    `<li><span>${esc(room.players[p].name)}${p === S.pid ? " (siz)" : ""}</span><span class="tag">${p === room.hostId ? "HOST" : "TAYYOR"}</span></li>`).join("");
+    `<li><span>${esc(room.players[p].name)}${p === S.pid ? " (siz)" : ""}</span><span class="tag">${p === room.hostId ? "BOSH TERGOVCHI" : "TAYYOR"}</span></li>`).join("");
   $("#host-lobby-controls").classList.toggle("hidden", !S.host);
   $("#guest-wait-msg").classList.toggle("hidden", S.host);
   const ok = ids.length >= 3 && ids.length <= 4;
   $("#btn-start-game").disabled = !ok;
-  $("#btn-start-game").textContent = ok ? `Boshlash (${ids.length} o'yinchi)` : "Boshlash uchun kamida 3 o'yinchi kerak";
+  $("#btn-start-game").textContent = ok ? `Tergovni boshlash (${ids.length} kishi)` : "Kamida 3 tergovchi kerak";
 }
 
 $("#btn-start-game").addEventListener("click", async () => {
   if (!S.host) return;
   const ids = Object.keys(S.room.players || {}).sort((a, b) => S.room.players[a].joinedAt - S.room.players[b].joinedAt);
-  const u = { status: "playing", stage: 0, seed: 1 + Math.floor(Math.random() * 2147483000) };
+  const u = { status: "playing", stage: 0, eliminated: [], seed: 1 + Math.floor(Math.random() * 2147483000) };
   ids.forEach((p, i) => {
     u[`players/${p}/charIndex`] = i;
     u[`players/${p}/vote`] = null;
@@ -487,17 +643,20 @@ $("#btn-start-game").addEventListener("click", async () => {
   await db.ref("rooms/" + S.code).update(u);
 });
 
-// ============ 5. O'YIN VA DETEKTIV OYNASI ============
+// ============ 5. TERGOV BOSQICHLARI VA PANELI ============
 const traitsHtml = (sc, tr) => sc.traits.map((t, i) =>
   `<div class="trait"><span>${esc(t.q)}</span><b>${esc(t.o[tr[i]])}</b></div>`).join("");
 
 function renderGame(room, sc) {
   const si = room.stage || 0, st = sc.stages[si];
+  const eliminated = Array.isArray(room.eliminated) ? room.eliminated : [];
   document.body.dataset.stage = String(si);
+
   $("#scene-stage-badge").textContent = st.badge;
   $("#scene-time-badge").textContent = st.time;
   $("#scene-title").textContent = st.title;
   $("#scene-description").textContent = st.text;
+  $("#scene-debate-box").textContent = st.debate;
   $("#scene-alert-box").textContent = st.alert;
   setPhoto(st.bg);
 
@@ -506,29 +665,32 @@ function renderGame(room, sc) {
     show("screen-scene");
   }
 
-  const D = derive(room, sc), me = room.players[S.pid], ch = sc.characters[me.charIndex] || sc.characters[0];
+  const D = derive(room, sc);
   const myIdx = Math.max(0, D.pids.indexOf(S.pid));
-  const killer = D.pvp && D.sus[D.k].id === S.pid;
+  const isKiller = D.pvp && D.sus[D.k].id === S.pid;
 
   $("#dash-stage-label").textContent = `${si + 1}-BOSQICH / ${sc.stages.length}`;
   $("#dash-scenario-name").textContent = sc.title;
-  $("#my-character-name").textContent = ch.name;
-  $("#my-secret-text").textContent = ch.secret;
+  $("#crime-method-title").textContent = sc.crimeMethod;
+  $("#crime-scene-summary").textContent = sc.crimeSummary;
 
   const rb = $("#my-role-banner");
-  rb.classList.toggle("killer", killer);
-  rb.textContent = killer
-    ? "MAXFIY ROL: Siz qotilsiz! Qattiq shartlar ostida o'zingizni himoya qiling."
-    : D.pvp
-      ? "ROL: Detektiv. G'alaba uchun kamida 2/3 ovoz bilan qotilni toping."
-      : "ROL: Detektiv. Qotil 5 gumondor ichida — ko'pchilik ovoz bilan toping.";
-
-  const dirBox = $("#my-directive-box");
-  if (dirBox) {
-    dirBox.classList.toggle("hidden", !killer);
-    dirBox.textContent = killer ? D.killerDirective : "";
+  const pvpSec = $("#my-pvp-secret");
+  if (D.pvp) {
+    rb.classList.toggle("killer", isKiller);
+    rb.textContent = isKiller
+      ? "SIZ ICHKI GUMONDORSIZ (QOTIL): Tergovchilarni chalg'iting va soxta alibingizni saqlang."
+      : "TASHQI TERGOVCHI (PvP): Gumondor o'yinchilar orasidagi qotilni aniqlang.";
+    pvpSec.classList.remove("hidden");
+    const myChar = sc.characters[myIdx % sc.characters.length];
+    pvpSec.innerHTML = `<strong>Yashirin holat (${esc(myChar.name)}):</strong> ${esc(myChar.secret)}`;
+  } else {
+    rb.classList.remove("killer");
+    rb.textContent = "TASHQI TERGOVCHI (CO-OP): Siz mustaqil tergovchisiz. Gumondorlarni bosqichma-bosqich tekshirib, qotilni toping.";
+    pvpSec.classList.add("hidden");
   }
 
+  // Bosqichlar davomida ochilgan manba dalillari
   let clues = "";
   for (let i = 0; i <= si; i++) {
     const item = D.cluesByStage[i][myIdx];
@@ -538,25 +700,66 @@ function renderGame(room, sc) {
   }
   $("#my-clues-list").innerHTML = clues;
 
-  const card = (name, role, bio, tr) =>
-    `<div class="entity"><div class="entity-head"><strong>${esc(name)}</strong><span>${esc(role)}</span></div><p>${esc(bio)}</p>${tr ? traitsHtml(sc, tr) : ""}</div>`;
+  // Chiqarilgan gumondorlar tarixi
+  const elimBox = $("#eliminated-list");
+  if (eliminated.length === 0) {
+    elimBox.innerHTML = `<li>Hali hech kim tergovdan chiqarilmagan.</li>`;
+  } else {
+    elimBox.innerHTML = eliminated.map((eid) => {
+      const s = D.sus.find((x) => x.id === eid);
+      if (!s) return "";
+      const labelName = D.pvp && room.players[s.id] ? `${room.players[s.id].name} (${s.name})` : `${s.name} — ${s.role}`;
+      const wasKiller = s.id === D.sus[D.k].id;
+      return `<li class="${wasKiller ? "real" : ""}"><span class="pill">${wasKiller ? "QOTIL ANIQLANDI" : "BEGUNOH EDI"}</span>${esc(labelName)}</li>`;
+    }).join("");
+  }
 
-  $("#tab-players-btn").textContent = D.pvp ? `Gumondorlar (${D.pids.length})` : `Hamkasblar (${D.pids.length})`;
-  $("#tab-npcs-btn").textContent = D.pvp ? `Guvohlar (${sc.npcs.length})` : `Gumondorlar (${sc.npcs.length})`;
+  // Gumondorlar kartochkalari (soatlari + har bosqichda ko'payib boruvchi dalillar)
+  $("#tab-suspects-btn").textContent = `Gumondorlar (${D.sus.length})`;
+  $("#tab-witnesses-btn").textContent = `Guvohlar (${sc.witnesses.length})`;
+  $("#tab-hint").textContent = "Har gumondorning voqeadan oldingi/keyingi soatlari va yangi dalillari ko'rsatilgan.";
 
-  $("#players-cards-container").innerHTML = D.pids.map((p, i) =>
-    card(room.players[p].name + (p === S.pid ? " (siz)" : ""), sc.characters[i % sc.characters.length].name, sc.characters[i % sc.characters.length].bio, D.pvp ? D.sus[i].tr : null)).join("");
+  $("#suspects-cards-container").innerHTML = D.sus.map((s, idx) => {
+    const isElim = eliminated.includes(s.id);
+    const titleName = D.pvp && room.players[s.id]
+      ? `${s.code} · ${room.players[s.id].name}${s.id === S.pid ? " (siz)" : ""}`
+      : `${s.code} · ${s.name}`;
+    const subRole = D.pvp ? s.name : s.role;
+    const extraForStage = s.extraClues.slice(0, Math.min(s.extraClues.length, si + 1));
 
-  $("#npcs-cards-container").innerHTML = sc.npcs.map((n, i) =>
-    card(n.name, n.role, n.bio, D.pvp ? null : D.sus[i].tr)).join("");
+    return `
+      <div class="entity ${isElim ? "eliminated" : ""}">
+        <div class="entity-head">
+          <strong>${esc(titleName)}${isElim ? " [CHIQARILGAN]" : ""}</strong>
+          <span>${esc(subRole)}</span>
+        </div>
+        <p>${esc(s.bio)}</p>
+        <div class="timeline-box">
+          <div><b>Oldin:</b> ${esc(s.preTime)}</div>
+          <div><b>Keyin:</b> ${esc(s.postTime)}</div>
+        </div>
+        ${traitsHtml(sc, s.tr)}
+        <div class="timeline-box">
+          <div><b>Bosqich dalillari (${extraForStage.length}):</b></div>
+          ${extraForStage.map((ec, eIdx) => `<div>• [${eIdx + 1}-bosqich] ${esc(ec)}</div>`).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
 
-  $("#tab-hint").textContent = D.pvp
-    ? "Qotil o'yinchilardan biri. Har bir detektivdagi farqli faktlarni solishtiring."
-    : "Qotil 5 gumondordan biri. Faqat bitta gumondorning barcha belgilari haqiqiy dalillarga mos keladi.";
+  // Guvohlar va voqea joyi izlari
+  $("#witnesses-cards-container").innerHTML = sc.witnesses.map((w) =>
+    `<div class="entity"><div class="entity-head"><strong>${esc(w.who)}</strong><span>Tergov qaydnomasi</span></div><p>${esc(w.detail)}</p></div>`
+  ).join("");
 
-  renderVote(room, D);
+  renderVote(room, D, eliminated);
+
+  const votesCount = D.pids.filter((p) => room.players[p] && room.players[p].vote).length;
   $("#host-stage-bar").classList.toggle("hidden", !S.host);
-  $("#btn-next-stage").textContent = si < sc.stages.length - 1 ? `${si + 2}-bosqichga o'tish (Yangi dalillar)` : "Ovoz berishni yakunlash va Qotilni ochish";
+  $("#host-vote-hint").textContent = `Ovoz berganlar: ${votesCount}/${D.pids.length}. Bosqichni o'tkazishda eng ko'p ovoz olgan gumondor chiqariladi.`;
+  $("#btn-next-stage").textContent = si < sc.stages.length - 1
+    ? `Ovozni yakunlab ${si + 2}-bosqichga o'tish`
+    : "Yakuniy ovozni yopish va Natijani ko'rish";
 }
 
 $("#btn-enter-dashboard").addEventListener("click", () => show("screen-dashboard"));
@@ -567,6 +770,7 @@ $("#btn-toggle-secret").addEventListener("click", () => {
   $("#secret-hidden-placeholder").classList.toggle("hidden", S.secret);
   $("#btn-toggle-secret").textContent = S.secret ? "Yashirish" : "Ochish";
 });
+
 document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
   document.querySelectorAll(".tab-panel").forEach((x) => x.classList.remove("active"));
@@ -574,34 +778,72 @@ document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click",
   $("#" + b.dataset.tab).classList.add("active");
 }));
 
+function topVotedSuspectId(room, D, eliminated) {
+  const tally = {};
+  D.pids.forEach((p) => {
+    const v = room.players[p] && room.players[p].vote;
+    if (v && !eliminated.includes(v)) {
+      tally[v] = (tally[v] || 0) + 1;
+    }
+  });
+  let bestId = null, bestCount = 0;
+  Object.keys(tally).forEach((id) => {
+    if (tally[id] > bestCount) {
+      bestCount = tally[id];
+      bestId = id;
+    }
+  });
+  return bestId;
+}
+
 $("#btn-next-stage").addEventListener("click", async () => {
   if (!S.host || !S.room) return;
-  const sc = scOf(S.room), ref = db.ref("rooms/" + S.code);
-  if (S.room.stage < sc.stages.length - 1) {
-    await ref.update({ stage: S.room.stage + 1 });
-  } else {
-    await ref.update({ status: "result" });
+  const sc = scOf(S.room);
+  const D = derive(S.room, sc);
+  const eliminated = Array.isArray(S.room.eliminated) ? S.room.eliminated.slice() : [];
+  const chosenId = topVotedSuspectId(S.room, D, eliminated);
+
+  if (chosenId && !eliminated.includes(chosenId)) {
+    eliminated.push(chosenId);
   }
+
+  const caughtKillerNow = chosenId && chosenId === D.sus[D.k].id;
+  const isLastStage = (S.room.stage || 0) >= sc.stages.length - 1;
+
+  const updates = {
+    eliminated,
+    stage: isLastStage ? S.room.stage : (S.room.stage || 0) + 1,
+    status: (caughtKillerNow || isLastStage) ? "result" : "playing"
+  };
+
+  D.pids.forEach((p) => {
+    updates[`players/${p}/vote`] = null;
+  });
+  S.sel = null;
+
+  await db.ref("rooms/" + S.code).update(updates);
 });
 
-// ============ 6. OVOZ VA NATIJA (QAT'IY QOIDALAR) ============
-function renderVote(room, D) {
-  const myVote = room.players[S.pid].vote;
-  const done = D.pids.filter((p) => room.players[p].vote).length;
+// ============ 6. OVOZ BERISH VA YAKUNIY NATIJA ============
+function renderVote(room, D, eliminated) {
+  const myVote = room.players[S.pid] && room.players[S.pid].vote;
+  const done = D.pids.filter((p) => room.players[p] && room.players[p].vote).length;
   const voteTabBtn = $("#tab-vote-btn");
   if (voteTabBtn) voteTabBtn.textContent = `Ovoz (${done}/${D.pids.length})`;
-  $("#vote-instruction").textContent = D.pvp
-    ? "O'yinchilardan kim qotil? (Ovoz berilgach o'zgarmaydi)"
-    : "5 gumondordan kim qotil? (Ovoz berilgach o'zgarmaydi)";
+
+  $("#vote-instruction").textContent = "Ushbu bosqichda tergovdan chiqarish uchun bitta gumondorga ovoz bering.";
 
   const box = $("#vote-options-container");
   box.innerHTML = "";
-  D.sus.forEach((s) => {
-    if (D.pvp && s.id === S.pid) return;
+
+  const available = D.sus.filter((s) => !(D.pvp && s.id === S.pid) && !eliminated.includes(s.id));
+  available.forEach((s) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "vote-option";
-    b.textContent = D.pvp ? `${room.players[s.id].name} (${s.name})` : `${s.name} — ${s.role}`;
+    b.textContent = D.pvp && room.players[s.id]
+      ? `${s.code} · ${room.players[s.id].name} (${s.name})`
+      : `${s.code} · ${s.name} — ${s.role}`;
     if ((myVote || S.sel) === s.id) b.classList.add("selected");
     b.disabled = Boolean(myVote);
     b.addEventListener("click", () => {
@@ -615,7 +857,7 @@ function renderVote(room, D) {
   });
 
   $("#btn-submit-vote").disabled = Boolean(myVote) || !S.sel;
-  $("#btn-submit-vote").textContent = myVote ? "Ovozingiz qabul qilindi (qulflangan)" : "Ovozni tasdiqlash";
+  $("#btn-submit-vote").textContent = myVote ? "Ovozingiz qabul qilindi" : "Ovozni yuborish";
   $("#vote-status-msg").textContent = `Ovoz berganlar: ${done} / ${D.pids.length}`;
 }
 
@@ -628,49 +870,44 @@ $("#btn-submit-vote").addEventListener("click", async () => {
 
 function renderResult(room, sc) {
   show("screen-result");
-  document.body.dataset.stage = "2";
+  document.body.dataset.stage = "3";
   const D = derive(room, sc), K = D.sus[D.k];
   const pl = room.players || {};
+  const eliminated = Array.isArray(room.eliminated) ? room.eliminated : [];
 
-  // Qat'iy g'alaba sharti: PvP da ovoz beruvchilarning kamida 2/3 qismi topishi kerak
+  const killerEliminated = eliminated.includes(K.id);
   const voters = D.pids.filter((p) => !(D.pvp && p === K.id));
   const right = voters.filter((p) => pl[p] && pl[p].vote === K.id).length;
-  const win = D.pvp
-    ? (voters.length > 0 && right * 3 >= voters.length * 2)
-    : (right * 2 > D.pids.length);
+  const win = killerEliminated || (D.pvp ? right * 3 >= voters.length * 2 : right * 2 > D.pids.length);
 
   $("#result-headline").textContent = win
-    ? "Detektivlar qat'iy g'alaba qildi!"
-    : (D.pvp ? "Qotil g'alaba qildi (2/3 ovoz yetarli bo'lmadi)!" : "Qotil qochib ketdi (ko'pchilik ovoz to'planmadi)!");
+    ? "Tergov guruhi qotilni fosh etdi!"
+    : "Qotil tergovdan chiqib ketdi!";
 
-  $("#result-culprit-name").textContent = D.pvp ? `${pl[K.id].name} (${K.name})` : `${K.name} — ${K.role}`;
+  $("#result-culprit-name").textContent = D.pvp && pl[K.id]
+    ? `${K.code} · ${pl[K.id].name} (${K.name})`
+    : `${K.code} · ${K.name} — ${K.role}`;
+
   $("#result-explanation").textContent = sc.traits.map((t, i) => t.f.replace("{o}", t.o[D.tk[i]])).join(" ");
 
   const label = (v) => {
     if (!v) return "ovoz bermagan";
     const s = D.sus.find((x) => x.id === v);
-    return s ? (D.pvp ? (pl[s.id] ? pl[s.id].name : "Chiqib ketgan") : s.name) : "?";
+    return s ? (D.pvp && pl[s.id] ? `${s.code} · ${pl[s.id].name}` : `${s.code} · ${s.name}`) : "?";
   };
+
   $("#result-votes-list").innerHTML = D.pids.map((p) =>
-    `<li><strong>${esc(pl[p].name)}</strong>${p === K.id && D.pvp ? " (qotil)" : ""}: ${esc(label(pl[p].vote))}</li>`).join("");
+    `<li><strong>${esc(pl[p].name)}</strong>${p === K.id && D.pvp ? " (ichki gumondor)" : ""}: ${esc(label(pl[p].vote))}</li>`).join("");
 
   const F = FATES[sc.id], box = $("#result-fates");
   if (box && $("#fates-title")) {
-    $("#fates-title").textContent = win ? "Qolganlarning taqdiri" : "Ish yopilmadi";
+    $("#fates-title").textContent = win ? "Ish yakuni" : "Ochiq qolgan ish";
     if (!win || !F) {
-      box.innerHTML = `<li>${esc(F ? F.lost : "Qotil izsiz g'oyib bo'ldi.")}</li>`;
+      box.innerHTML = `<li>${esc(F ? F.lost : "Qotil izsiz ketdi.")}</li>`;
       return;
     }
-    const rows = [];
-    D.pids.forEach((p, i) => {
-      if (!(D.pvp && p === K.id)) {
-        const ch = sc.characters[i % sc.characters.length];
-        rows.push([`${pl[p].name} (${ch.name})`, F.chars[i % F.chars.length]]);
-      }
-    });
-    sc.npcs.forEach((n, i) => { if (D.pvp || "npc_" + i !== K.id) rows.push([`${n.name}, ${n.role}`, F.npcs[i]]); });
-    box.innerHTML = `<li class="real"><span class="pill">QOTIL</span>${esc(K.name)} qo'lga olindi.</li>` +
-      rows.map((r) => `<li><span class="pill">${esc(r[0])}</span>${esc(r[1])}</li>`).join("");
+    box.innerHTML = `<li class="real"><span class="pill">FOSH ETILDI</span>${esc(K.name)} (${esc(K.preTime)} / ${esc(K.postTime)}) dalillar bilan fosh etildi.</li>` +
+      F.npcs.slice(0, 3).map((txt, i) => `<li><span class="pill">QAYD #${i + 1}</span>${esc(txt)}</li>`).join("");
   }
 }
 
@@ -690,86 +927,46 @@ $("#btn-back-home").addEventListener("click", resetToHome);
   }
 })();
 
-// ============ 7. 5 TA SYUJET UCHUN TAQDIRLAR ============
+// ============ 7. 5 TA SYUJET UCHUN YAKUNIY QAYDLAR ============
 const FATES = {
   silk: {
-    chars: [
-      "Zulayho tadqiqotini o'z nomi bilan nashr etdi va Buxoro universitetida kafedra mudiri bo'ldi.",
-      "Mark soxta nusxani muzeyga topshirib, diplomatik janjaldan zo'rg'a qutuldi.",
-      "Rustam ota qarzini to'lab, karvonini Samarqandga eson-omon yetkazdi.",
-      "Nigora dori xatosini o'zi tan oldi, afv etildi va shifoxonaga qaytdi."
-    ],
     npcs: [
-      "Anvar daftarini tuzatib, bosh konduktor bo'ldi.",
-      "Madam Lena Buxoro sahnasida so'nggi chiqishini qildi va izsiz ketdi.",
-      "Kapitan Orlov cho'ldagi izlarni hisobotiga yozib, mukofot oldi.",
-      "Hasan Buxoro bekatida o'z oshxonasini ochdi.",
-      "Qori Sattor moy savdosini tashlab, bu kechani butun umr hikoya qilib yurdi."
+      "Konduktor jurnali va choy piyolasi tahlili rasmiy ishga tikildi.",
+      "O'rama izlari va soat ko'rsatkichi to'liq solishtirildi.",
+      "Buxoro bekatida tergov bayonnomasi rasmiylashtirildi."
     ],
-    lost: "Poyezd Buxoroga yetdi. Qotil olomon orasida g'oyib bo'ldi, o'rama hech qachon topilmadi."
+    lost: "Poyezd Buxoroga yetdi. Qotil izlarini yashirib, tergovdan chiqib ketdi."
   },
   neon: {
-    chars: [
-      "Kai yadro loglarini ochiq e'lon qilib, shaharning eng mashhur xakeriga aylandi.",
-      "Yuna firibgarlik rejasini tan olib, litsenziyasidan mahrum bo'ldi.",
-      "Ren ishni yopib, kiber-politsiyada bo'lim boshlig'i bo'ldi.",
-      "Mika intervyuni nashr etib, jurnalistika mukofotini oldi."
-    ],
     npcs: [
-      "Hiroshi-9 xotirasi tozalanib, yangi qo'riqlash tarmog'iga ulandi.",
-      "Dr. Sora Hananing tadqiqotini davom ettirdi va yangi kashfiyotni uning nomi bilan atadi.",
-      "Taro barini yopib, qirg'oqdagi kichik kafega ko'chdi.",
-      "Akira vositachilik tarmog'ini tarqatib yubordi va izsiz yo'qoldi.",
-      "Emi-X Hananing so'nggi xabarini ovozli yodgorlikka aylantirdi."
+      "88-qavat server loglari va uzilish vaqti tasdiqlandi.",
+      "Dron qoldiqlari kiber-laboratoriyaga topshirildi.",
+      "Kvant yadrosi xavfsizlik protokoli yangilandi."
     ],
-    lost: "Politsiya dronlari yetib kelganda yadro shahar tashqarisida edi. Qotil neon olomonda yo'qoldi."
+    lost: "90 soniyalik uzilish ortida qotil yadro bilan shahar tashqarisiga chiqib ketdi."
   },
   orbit: {
-    chars: [
-      "Daniyar ruxsatsiz chiqishi uchun hisobot berdi va keyingi uchishga ruxsat oldi.",
-      "Ingrid nusxalangan namunani topshirib, gen-bank rahbari bo'lib qoldi.",
-      "Sam kislorod tizimini qayta yozib, stansiyaning yangi avtomatikasini yaratdi.",
-      "Lin yashirin xabarini tan oldi va Yerga qaytarildi."
-    ],
     npcs: [
-      "ARIA jurnalini ochiq qoldirib, yangi kapitan yordamchisiga aylandi.",
-      "Dr. Kovalenko yangi tajriba laboratoriyasiga kapitanning nomini berdi.",
-      "Pablo ombor kalitlarini topshirdi va stansiyada oshpaz bo'lib qoldi.",
-      "Hana tashqi namunalarni Yerga yetkazib, ekspeditsiyani yakunladi.",
-      "Mayor Brandt Yerga to'liq hisobot yuborib, stansiyani tark etdi."
+      "Shlyuz bosim loglari va klapan dalillari qayd etildi.",
+      "Gen-bank namunalari xavfsiz konteynerga qaytarildi.",
+      "Ekipaj ko'rsatmalari orbital hisobotga kiritildi."
     ],
-    lost: "Aloqa tiklanganda qotil namunalarni allaqachon yashirgan edi. Orbita-9 shubha ichida aylanishda davom etdi."
+    lost: "Aloqa tiklanganda qotil namunalarni yashirib, tergovdan qutulib qoldi."
   },
   alpine: {
-    chars: [
-      "Klara muzlik namunalari bo'yicha yirik ilmiy grant yutib oldi.",
-      "Marko aloqa tizimini tiklab, xizmat intizomi bo'yicha ogohlantirish bilan qutuldi.",
-      "Sofiya tibbiy ombor hisobotini tartibga keltirib, ekspeditsiyani yakunladi.",
-      "Lukas Jr. stansiyaning bosh tizim administratoriga aylandi."
-    ],
     npcs: [
-      "Hans baza xavfsizlik protokollarini yangiladi.",
-      "Dr. Elena Novak yangi muz qatlami kashfiyotini e'lon qildi.",
-      "Pyer ekspeditsiya tugagach Shveysariyada tog' restoranini ochdi.",
-      "Greta iqlim o'zgarishi bo'yicha muhim ma'ruzani taqdim etdi.",
-      "Tomas generator tizimini to'liq modernizatsiya qildi."
+      "Server xonasidagi harorat loglari va pech qoldiqlari tekshirildi.",
+      "Qor izlari va zaxira generator dalillari tasdiqlandi.",
+      "Tog' bazasi xavfsizlik hisoboti yopildi."
     ],
-    lost: "Tongda vertolyot yetib keldi, ammo qotil bo'ron izlari orasida haqiqatni yashirib ulgurgan edi."
+    lost: "Bo'ron ortida izlar ko'milib, qotil tergovdan chiqib ketdi."
   },
   cairo: {
-    chars: [
-      "Laylo qadimiy papirus matnini to'liq tarjima qilib, xalqaro e'tirofga erishdi.",
-      "Artur muzey fondiga rasmiy xayriya ajratib, obro'sini saqlab qoldi.",
-      "Karim muzeyning barcha xavfsizlik datchiklarini yangiladi.",
-      "Nadiya Qohira muzeyi haqida shov-shuvli hujjatli filmni namoyish etdi."
-    ],
     npcs: [
-      "Amir tungi smena boshlig'i etib tayinlandi.",
-      "Samira papirusni maxsus shisha kapsulada qayta tikladi.",
-      "Mustafo yerosti arxivini raqamlashtirish loyihasini boshladi.",
-      "Klara eksponatlar sug'urtasini muvaffaqiyatli rasmiylashtirdi.",
-      "Farid muzeyning eng mashhur ekskursovodiga aylandi."
+      "Lazer signali va chipta dalillari arxivga tikildi.",
+      "Ichki hovlidagi ashyolar ekspertizadan o'tkazildi.",
+      "Muzey qo'riqlash tizimi kuchaytirildi."
     ],
-    lost: "Tong otib eshiklar ochilganda qadimiy papirus Qohiraning qora bozoriga chiqib ketgan edi."
+    lost: "Tong otib muzey eshiklari ochilganda qotil izsiz g'oyib bo'ldi."
   }
 };
