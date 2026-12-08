@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case 404 — Detektiv Terminali</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&family=Special+Elite&family=JetBrains+Mono:wght@500;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="silk">
+  <div class="bg"></div>
+  <div id="bg-photo" class="bg-photo"></div>
+  <div class="bg-vignette"></div>
+
+  <main class="app">
+
+    <!-- 1. BOSH EKRAN -->
+    <section id="screen-home" class="screen active">
+      <header class="brand">
+        <span class="tag">● MULTIPLAYER DETECTIVE // 3–4 O‘YINCHI</span>
+        <h1>Case 404</h1>
+        <p>3–4 detektiv bitta qotilni qidiradi. Dalillar hammaga bo‘lib tarqatiladi — gaplashmasangiz va belgilarni solishtirmasangiz yechim topilmaydi.</p>
+      </header>
+      <div class="card">
+        <label for="player-name">Detektiv ismingiz</label>
+        <input id="player-name" class="field" placeholder="Masalan: Jasur" maxlength="16" />
+
+        <label for="scenario-select">Syujetni tanlang (5 ta ish)</label>
+        <select id="scenario-select" class="field"></select>
+
+        <label>O‘yin rejimi</label>
+        <div class="modes">
+          <button type="button" class="mode-btn active" data-mode="pvp">
+            <strong>Ichimizdagi soya</strong>
+            <small>Qotil o‘yinchilardan biri</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="coop">
+            <strong>Yopiq ish (Co-op)</strong>
+            <small>Hamma detektiv, qotil 5 gumondor orasida</small>
+          </button>
+        </div>
+
+        <button id="btn-create-room" class="btn primary">Xona yaratish</button>
+        <p class="or">yoki mavjud xonaga kiring</p>
+        <div class="join-row">
+          <input id="room-code-input" class="field code" placeholder="KOD" maxlength="4" />
+          <button id="btn-join-room" class="btn ghost">Kirish</button>
+        </div>
+        <p id="home-error" class="error"></p>
+      </div>
+    </section>
+
+    <!-- 2. KUTISH XONASI (LOBBY) -->
+    <section id="screen-lobby" class="screen">
+      <div class="row">
+        <div><span class="tag">Xona kodi</span><h2 id="lobby-room-code" class="code-big">----</h2></div>
+        <button id="btn-copy-code" class="chip">Nusxalash</button>
+      </div>
+      <div class="card">
+        <div class="row"><span class="muted">Syujet</span><strong id="lobby-scenario-title"></strong></div>
+        <div class="row"><span class="muted">Rejim</span><strong id="lobby-mode-label"></strong></div>
+        <p id="lobby-scenario-loc" class="loc"></p>
+      </div>
+      <div class="card">
+        <div class="row"><h3>O‘yinchilar (<span id="player-count">0</span>/4)</h3><span class="tag">kamida 3</span></div>
+        <ul id="lobby-players-list" class="list"></ul>
+      </div>
+      <div id="host-lobby-controls" class="hidden"><button id="btn-start-game" class="btn primary" disabled>Boshlash</button></div>
+      <p id="guest-wait-msg" class="muted center hidden">Host o‘yinni boshlashini kuting...</p>
+    </section>
+
+    <!-- 3. VAZIYAT SAHNASI (ORQA FON RASMI + BLUR OYNA) -->
+    <section id="screen-scene" class="screen">
+      <div class="scene">
+        <div class="row">
+          <span id="scene-stage-badge" class="badge"></span>
+          <span id="scene-time-badge" class="tag"></span>
+        </div>
+        <h2 id="scene-title"></h2>
+        <p id="scene-description" class="story"></p>
+        <div id="scene-alert-box" class="alert"></div>
+        <button id="btn-enter-dashboard" class="btn primary">Detektiv oynasiga o‘tish →</button>
+      </div>
+    </section>
+
+    <!-- 4. DETEKTIV OYNASI (DASHBOARD) -->
+    <section id="screen-dashboard" class="screen">
+      <div class="row head">
+        <div>
+          <span id="dash-stage-label" class="tag"></span>
+          <h3 id="dash-scenario-name"></h3>
+        </div>
+        <button id="btn-reopen-scene" class="chip">Voqea sahnasi</button>
+      </div>
+
+      <!-- Mening Maxfiy Dosyem -->
+      <div class="dossier">
+        <div class="row">
+          <div>
+            <span class="badge">Maxfiy dosye</span>
+            <h4 id="my-character-name"></h4>
+          </div>
+          <button id="btn-toggle-secret" class="chip">Yashirish</button>
+        </div>
+        <div id="secret-content">
+          <div id="my-role-banner" class="role"></div>
+          <p class="secret"><strong>Sizning siringiz:</strong> <span id="my-secret-text"></span></p>
+          <h5>Sizga tushgan dalillar va kuzatuvlar</h5>
+          <ul id="my-clues-list" class="clues"></ul>
+
+          <!-- Shaxsiy tergov qaydnomasi -->
+          <div class="notes-box">
+            <label for="detective-notes">Shaxsiy qaydlar (faqat sizning telefoningizda)</label>
+            <textarea id="detective-notes" class="notes-input" rows="2" placeholder="Do‘stlaringiz aytgan belgilarni shu yerga yozib boring..."></textarea>
+          </div>
+        </div>
+        <div id="secret-hidden-placeholder" class="masked hidden">Dosye yopiq. Ko‘rish uchun «Ochish»ni bosing.</div>
+      </div>
+
+      <!-- Tablar -->
+      <div class="tabs">
+        <button id="tab-players-btn" class="tab-btn active" data-tab="tab-players">Hamkasblar</button>
+        <button id="tab-npcs-btn" class="tab-btn" data-tab="tab-npcs">Gumondorlar</button>
+        <button id="tab-vote-btn" class="tab-btn" data-tab="tab-vote">Ovoz berish</button>
+      </div>
+      <p id="tab-hint" class="muted small"></p>
+
+      <div id="tab-players" class="tab-panel active">
+        <div id="players-cards-container" class="stack"></div>
+      </div>
+
+      <div id="tab-npcs" class="tab-panel">
+        <div id="npcs-cards-container" class="stack"></div>
+      </div>
+
+      <div id="tab-vote" class="tab-panel">
+        <div class="card">
+          <h4>Qotilni tanlang</h4>
+          <p id="vote-instruction" class="muted small"></p>
+          <div id="vote-options-container" class="stack"></div>
+          <button id="btn-submit-vote" class="btn danger" disabled>Ovozni tasdiqlash</button>
+          <p id="vote-status-msg" class="muted center small"></p>
+        </div>
+      </div>
+
+      <div id="host-stage-bar" class="host hidden">
+        <span class="tag">Host boshqaruvi</span>
+        <button id="btn-next-stage" class="btn ghost">Keyingi bosqich</button>
+      </div>
+    </section>
+
+    <!-- 5. YAKUNIY NATIJA -->
+    <section id="screen-result" class="screen">
+      <div class="card">
+        <span class="badge">Ish yopildi</span>
+        <h2 id="result-headline"></h2>
+        <div class="culprit">
+          <span class="muted">Qotil</span>
+          <h3 id="result-culprit-name"></h3>
+        </div>
+        <p id="result-explanation" class="story"></p>
+        <h5 id="fates-title"></h5>
+        <ul id="result-fates" class="clues"></ul>
+        <h5>Ovozlar</h5>
+        <ul id="result-votes-list" class="clues"></ul>
+        <button id="btn-back-home" class="btn primary">Bosh menyu</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
