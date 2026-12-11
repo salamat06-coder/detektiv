@@ -3,24 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CASE 404 — Interaktiv Detektiv Tergovi</title>
+<title>CASE 404 — Ko‘p O‘yinchili Detektiv Tergovi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 :root {
-  --ink: #120f0d;
-  --wood: #201812;
-  --card: #281f17;
-  --card2: #1c1510;
-  --paper: #ebe0c8;
-  --paper2: #d6c7a7;
+  --ink: #110e0c;
+  --wood: #1f1711;
+  --card: #271e16;
+  --card2: #19130e;
+  --paper: #ece1ca;
   --brass: #d8ad52;
-  --brass-dim: #8a6b2d;
-  --red: #c83e32;
+  --brass-dim: #88692c;
+  --red: #c93f33;
   --green: #69a665;
+  --blue: #64b5d6;
   --mute: #9c8e78;
-  --line: #3e3022;
+  --line: #3d2f21;
   --ff: 'Special Elite', 'Courier New', monospace;
   --fm: 'JetBrains Mono', monospace;
   --fb: 'Inter', system-ui, sans-serif;
@@ -32,7 +33,7 @@ html, body {
   margin: 0;
   background: var(--ink);
   color: var(--paper);
-  font: 16px/1.55 var(--fb);
+  font: 15.5px/1.55 var(--fb);
   -webkit-font-smoothing: antialiased;
 }
 body {
@@ -40,21 +41,20 @@ body {
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background:
-    radial-gradient(950px 520px at 50% -8%, #38281b 0%, transparent 65%),
-    radial-gradient(600px 400px at 90% 90%, #241911 0%, transparent 60%),
+    radial-gradient(960px 520px at 50% -8%, #38271a 0%, transparent 65%),
+    radial-gradient(600px 420px at 92% 92%, #231810 0%, transparent 60%),
     var(--ink);
 }
 
-main {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 16px 16px 72px;
-}
-
+main { max-width: 860px; margin: 0 auto; padding: 16px 16px 80px; }
 h1, h2, h3 { font-family: var(--ff); font-weight: 400; margin: 0; }
-h1 { font-size: clamp(2rem, 5.5vw, 2.65rem); line-height: 1.12; color: var(--paper); }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+h1 { font-size: clamp(1.95rem, 5vw, 2.6rem); line-height: 1.12; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
 .hidden { display: none !important; }
 
 .btn {
@@ -62,46 +62,129 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
   color: #181108;
   border: 0;
   border-radius: 5px;
-  padding: 11px 16px;
+  padding: 10px 15px;
   font-weight: 700;
-  font-size: .95rem;
+  font-size: .92rem;
   transition: transform .12s ease, filter .15s ease;
 }
 .btn:hover:not(:disabled) { filter: brightness(1.07); }
 .btn:active:not(:disabled) { transform: scale(.98); }
-.btn.ghost {
-  background: rgba(255,255,255,.03);
-  color: var(--paper);
-  border: 1px solid var(--mute);
-}
-.btn.danger {
-  background: var(--red);
-  color: #fff6f4;
-}
-.btn:disabled { opacity: .38; cursor: not-allowed; }
+.btn.ghost { background: rgba(255,255,255,.03); color: var(--paper); border: 1px solid var(--mute); }
+.btn.danger { background: var(--red); color: #fff6f4; }
+.btn.blue { background: var(--blue); color: #0c1921; }
+.btn:disabled { opacity: .36; cursor: not-allowed; }
 
-/* Bosh sahifa: Tergov stoli */
-.desk-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 14px 0 18px;
-  flex-wrap: wrap;
+.icon-chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: .83rem;
 }
+
 .kicker {
   font-family: var(--fm);
-  font-size: .78rem;
+  font-size: .76rem;
   letter-spacing: .12em;
   color: var(--brass);
   text-transform: uppercase;
   margin-bottom: 6px;
 }
-.desk-sub { color: var(--mute); margin: 8px 0 0; max-width: 60ch; }
+
+/* Bosh sahifa va Multiplayer panel */
+.desk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0 16px;
+  flex-wrap: wrap;
+}
+.desk-sub { color: var(--mute); margin: 8px 0 0; max-width: 62ch; }
+
+.mp-box {
+  background: var(--card);
+  border: 1px solid var(--brass-dim);
+  border-radius: 7px;
+  padding: 15px;
+  margin: 16px 0;
+}
+.mp-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+}
+.inp {
+  background: var(--card2);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-size: .92rem;
+}
+.inp.code {
+  font-family: var(--fm);
+  text-transform: uppercase;
+  width: 120px;
+  letter-spacing: .12em;
+  text-align: center;
+}
+.lobby-panel {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--card2);
+  border: 1px dashed var(--brass-dim);
+  border-radius: 5px;
+}
+.room-code-big {
+  font-family: var(--fm);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: .15em;
+  background: #120e0b;
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--brass-dim);
+}
+.player-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.p-chip {
+  font-family: var(--fm);
+  font-size: .78rem;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: var(--card);
+  border: 1px solid var(--green);
+  color: #bce3b9;
+}
+
+.paper {
+  background: var(--paper);
+  color: #231911;
+  border-radius: 3px;
+  padding: 14px 16px;
+  font-family: var(--ff);
+  box-shadow: 0 6px 0 rgba(0,0,0,.38);
+  transform: rotate(-.2deg);
+}
+.paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #9e8d70;
+  padding-bottom: 6px;
+  margin-bottom: 9px;
+  font-family: var(--fm);
+  font-size: .74rem;
+  color: #5c4b36;
+}
 
 .cases-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 14px;
   margin-top: 18px;
 }
@@ -114,8 +197,8 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
   flex-direction: column;
   transition: transform .18s ease, border-color .18s ease;
 }
-.case-card:hover { transform: translateY(-3px); border-color: var(--brass); }
-.case-thumb { width: 100%; aspect-ratio: 16 / 9; display: block; background: #18130f; }
+.case-card:hover { transform: translateY(-2px); border-color: var(--brass); }
+.case-thumb { width: 100%; aspect-ratio: 16 / 9; display: block; background: #17120e; }
 .case-body { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 10px; }
 .case-meta {
   display: flex;
@@ -123,30 +206,21 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
   align-items: center;
   gap: 8px;
   font-family: var(--fm);
-  font-size: .74rem;
+  font-size: .73rem;
   color: var(--brass);
 }
-.case-badge {
-  padding: 2px 7px;
-  border-radius: 3px;
-  border: 1px solid var(--line);
-  color: var(--mute);
-}
-.case-badge.solved {
-  border-color: var(--green);
-  color: var(--green);
-  background: rgba(105, 166, 101, .12);
-}
-.case-card h3 { font-size: 1.22rem; margin: 4px 0; color: var(--paper); }
-.case-loc { font-size: .84rem; color: var(--mute); margin: 0; }
-.case-desc { font-size: .88rem; color: #cfc3ae; margin: 6px 0 0; line-height: 1.45; }
+.case-badge { padding: 2px 7px; border-radius: 3px; border: 1px solid var(--line); color: var(--mute); }
+.case-badge.solved { border-color: var(--green); color: var(--green); background: rgba(105,166,101,.12); }
+.case-card h3 { font-size: 1.2rem; margin: 4px 0; }
+.case-loc { font-size: .83rem; color: var(--mute); margin: 0; }
+.case-desc { font-size: .87rem; color: #cfc3ae; margin: 6px 0 0; line-height: 1.45; }
 
-/* Yuqori harakat paneli */
+/* Yuqori AP va Xona paneli */
 .bar {
   position: sticky;
   top: env(safe-area-inset-top, 0px);
-  z-index: 10;
-  background: rgba(18, 15, 13, .95);
+  z-index: 15;
+  background: rgba(17, 14, 12, .96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
   display: flex;
@@ -157,28 +231,23 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
   margin-bottom: 14px;
   flex-wrap: wrap;
 }
-.bar-left { display: flex; align-items: center; gap: 12px; }
 .pips { display: flex; gap: 4px; margin-top: 3px; }
-.pip {
-  width: 11px;
-  height: 17px;
-  border-radius: 2px;
-  background: var(--brass);
-  transition: background .2s ease, transform .2s ease;
-}
+.pip { width: 11px; height: 16px; border-radius: 2px; background: var(--brass); }
 .pip.off { background: #362a1f; }
 .bar small { color: var(--mute); font-size: .82rem; }
-.bar-actions { display: flex; gap: 8px; align-items: center; }
-.icon-chip {
-  background: var(--card);
-  border: 1px solid var(--line);
-  color: var(--paper);
-  border-radius: 4px;
-  padding: 6px 10px;
-  font-size: .84rem;
+.bar-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+
+/* Bildirishnoma tasmasi */
+.toast-feed {
+  background: #1c242b;
+  border: 1px solid #355266;
+  color: #cde8f7;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: .86rem;
+  margin-bottom: 12px;
 }
 
-/* Sahna va Dosye qog'ozi */
 .scene-banner {
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -188,135 +257,106 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
 }
 .scene-banner svg { width: 100%; height: auto; display: block; }
 
-.paper {
-  background: var(--paper);
-  color: #231911;
-  border-radius: 3px;
-  padding: 15px 17px;
-  font-family: var(--ff);
-  box-shadow: 0 7px 0 rgba(0, 0, 0, .38);
-  transform: rotate(-.25deg);
-}
-.paper-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px dashed #9e8d70;
-  padding-bottom: 6px;
-  margin-bottom: 10px;
-  font-family: var(--fm);
-  font-size: .75rem;
-  color: #5c4b36;
-}
-
 .sec {
   margin: 26px 0 10px;
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
+  flex-wrap: wrap;
 }
 .sec small { font-family: var(--fb); font-size: .82rem; color: var(--mute); }
 
-/* 1. Tekshirish nuqtalari */
+/* 1. Nuqtalar */
 .hot {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
 }
 .hot button {
   background: var(--card);
   border: 1px dashed var(--mute);
   border-radius: 5px;
-  padding: 12px 13px;
+  padding: 12px;
   text-align: left;
   min-height: 76px;
   transition: border-color .15s ease, background .15s ease;
 }
-.hot button:hover:not(:disabled) { border-color: var(--brass); background: #31261c; }
-.hot button.done {
-  border: 1px solid var(--green);
-  background: #1f2b1d;
-  cursor: default;
-}
+.hot button:hover:not(:disabled) { border-color: var(--brass); background: #30251b; }
+.hot button.done { border: 1px solid var(--green); background: #1e2a1c; cursor: default; }
+.hot button.locked { border: 1px dotted #54473a; background: #18130f; opacity: .72; cursor: not-allowed; }
 .hot b { display: block; font-family: var(--ff); font-weight: 400; font-size: 1rem; margin-bottom: 3px; }
-.hot span { font-size: .82rem; color: var(--mute); }
+.hot span { font-size: .81rem; color: var(--mute); }
 .hot button.done span { color: #9bc498; }
 
-/* 2. Topilgan dalillar */
+/* 2. Dalillar va Laboratoriya */
 .tray { display: flex; flex-wrap: wrap; gap: 9px; }
 .ev {
   background: var(--paper);
   color: #231911;
   font-family: var(--ff);
-  font-size: .88rem;
+  font-size: .87rem;
   padding: 9px 12px;
   border-radius: 2px;
   max-width: 100%;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, .3);
-  transform: rotate(.45deg);
+  box-shadow: 0 3px 0 rgba(0,0,0,.3);
+  transform: rotate(.35deg);
 }
-.ev:nth-child(even) { transform: rotate(-.55deg); }
+.ev:nth-child(even) { transform: rotate(-.45deg); }
+.ev.synth { background: #dcebf2; border-left: 4px solid #2b6f8a; }
 
-/* 3. Gumondorlar kartochkalari + Avatarkalar */
-.sus-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 13px;
+.lab-box {
+  margin-top: 12px;
+  background: var(--card);
+  border: 1px solid #385161;
+  border-radius: 6px;
+  padding: 12px;
 }
+.lab-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.lab-sel {
+  background: var(--card2);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: .88rem;
+  flex: 1;
+  min-width: 165px;
+}
+
+/* 3. Gumondorlar */
+.sus-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
 .sus {
   background: var(--card);
   border: 1px solid var(--line);
   border-left: 4px solid var(--brass);
   border-radius: 6px;
   padding: 14px;
-  transition: opacity .2s ease, border-color .2s ease;
 }
-.sus.out {
-  border-color: var(--line);
-  border-left-color: var(--green);
-  opacity: .78;
+.sus.blocked {
+  border-left-color: #695b4e;
+  opacity: .72;
 }
-.sus.caught {
-  border-color: var(--red);
-  border-left-color: var(--red);
-  background: #2e1b18;
-}
-
-.sus-top {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-}
+.sus-top { display: flex; gap: 13px; align-items: center; }
 .avatar-box {
-  position: relative;
-  width: 74px;
-  height: 74px;
+  width: 72px;
+  height: 72px;
   border-radius: 6px;
   overflow: hidden;
   flex-shrink: 0;
   border: 1.5px solid var(--brass-dim);
   background: #17120e;
 }
-.sus.out .avatar-box { border-color: var(--green); }
-.sus.caught .avatar-box { border-color: var(--red); }
 .avatar-box svg { width: 100%; height: 100%; display: block; }
-
 .sus-info { flex: 1; min-width: 0; }
-.sus-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.sus h3 { font-size: 1.25rem; line-height: 1.2; }
-.sus .role { color: var(--mute); font-size: .86rem; margin-top: 2px; }
+.sus-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.sus h3 { font-size: 1.24rem; line-height: 1.2; }
+.sus .role { color: var(--mute); font-size: .85rem; margin-top: 2px; }
 
 .pill-status {
   font-family: var(--fm);
-  font-size: .72rem;
+  font-size: .71rem;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 3px;
@@ -325,8 +365,8 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
   white-space: nowrap;
 }
 .pill-status.asked { border-color: var(--brass-dim); color: var(--brass); }
-.pill-status.cleared { border-color: var(--green); color: var(--green); background: rgba(105,166,101,.12); }
-.pill-status.killer { border-color: var(--red); color: #ff9c92; background: rgba(200,62,50,.2); }
+.pill-status.lie { border-color: #d9823b; color: #f5aa6c; background: rgba(217,130,59,.14); }
+.pill-status.blocked { border-color: var(--red); color: #ff9c92; background: rgba(200,62,50,.15); }
 
 .say {
   font-family: var(--ff);
@@ -334,7 +374,7 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
   padding: 10px 12px;
   background: var(--card2);
   border-radius: 4px;
-  font-size: .95rem;
+  font-size: .94rem;
   line-height: 1.5;
   color: #efe5d1;
 }
@@ -343,55 +383,73 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--brass); 
   margin: 8px 0;
   padding: 10px 12px;
   border-radius: 4px;
-  font-size: .91rem;
+  font-size: .9rem;
   background: var(--card2);
   line-height: 1.5;
 }
-.log.crit { border-left: 4px solid var(--red); }
-.log.min { border-left: 4px solid var(--brass); }
-.log.no { border-left: 4px solid #574c41; color: var(--mute); }
+.log.lie { border-left: 4px solid #e08638; }
+.log.alibi { border-left: 4px solid var(--blue); }
+.log.no { border-left: 4px solid var(--red); color: #e6aba5; }
 
 .stamp {
   display: inline-block;
-  border: 2px solid var(--red);
-  color: var(--red);
+  border: 1.5px solid #e08638;
+  color: #e08638;
   font-family: var(--ff);
-  font-size: .78rem;
+  font-size: .76rem;
   padding: 1px 7px;
-  transform: rotate(-3deg);
+  transform: rotate(-2.5deg);
   margin-right: 8px;
-  animation: st .32s cubic-bezier(.2, 1.6, .4, 1);
+  animation: st .3s cubic-bezier(.2,1.6,.4,1);
 }
-.stamp.m { border-color: var(--brass); color: var(--brass); }
-@keyframes st {
-  from { transform: scale(2.3) rotate(-12deg); opacity: 0; }
-}
+.stamp.alibi { border-color: var(--blue); color: var(--blue); }
+.stamp.no { border-color: var(--red); color: var(--red); }
+@keyframes st { from { transform: scale(2.2) rotate(-10deg); opacity: 0; } }
 
 .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-/* Shaxsiy qaydlar */
-.notes-card {
+/* Jonli Multiplayer Chat & Shaxsiy qaydlar */
+.bottom-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
   margin-top: 22px;
+}
+.panel-box {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 13px;
+  padding: 12px;
 }
-.notes-card label {
+.panel-box label {
   display: block;
   font-family: var(--fm);
-  font-size: .78rem;
+  font-size: .76rem;
   color: var(--brass);
   margin-bottom: 6px;
 }
+.chat-log {
+  height: 135px;
+  overflow-y: auto;
+  background: var(--card2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px;
+  font-size: .86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.chat-msg b { color: var(--brass); font-family: var(--fm); font-size: .78rem; }
+.chat-msg.sys { color: var(--blue); font-style: italic; font-size: .82rem; }
 .notes-area {
   width: 100%;
   background: var(--card2);
   color: var(--paper);
   border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 10px;
-  font: .92rem/1.5 var(--fb);
+  padding: 9px;
+  font: .9rem/1.5 var(--fb);
   resize: vertical;
 }
 
@@ -401,11 +459,11 @@ dialog {
   color: var(--paper);
   border: 1.5px solid var(--brass);
   border-radius: 7px;
-  max-width: 460px;
-  width: calc(100% - 28px);
+  max-width: 490px;
+  width: calc(100% - 26px);
   padding: 18px;
 }
-dialog::backdrop { background: rgba(0, 0, 0, .76); backdrop-filter: blur(3px); }
+dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(3px); }
 dialog .pick {
   display: block;
   width: 100%;
@@ -415,35 +473,56 @@ dialog .pick {
   font-family: var(--ff);
   border: 0;
   border-radius: 4px;
-  padding: 11px 12px;
-  margin: 8px 0;
-  font-size: .95rem;
+  padding: 10px 12px;
+  margin: 7px 0;
+  font-size: .92rem;
 }
-dialog .pick:hover { background: #f5ecd8; }
-dialog .pick.used { opacity: .55; }
+dialog .pick:hover { background: #f6eedb; }
+dialog .pick.used { opacity: .52; }
 
-.accuse-preview {
-  display: flex;
-  gap: 12px;
-  align-items: center;
+.warrant-field { margin: 12px 0; }
+.warrant-field label {
+  display: block;
+  font-family: var(--fm);
+  font-size: .76rem;
+  color: var(--brass);
+  margin-bottom: 5px;
+}
+.warrant-field select {
+  width: 100%;
   background: var(--card2);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   padding: 10px;
-  margin: 12px 0;
+  font-size: .92rem;
 }
 
 .end h2 { font-size: clamp(1.7rem, 5vw, 2.2rem); margin-bottom: 8px; }
 .rank-box {
   display: inline-block;
   margin: 8px 0 14px;
-  padding: 6px 14px;
+  padding: 6px 13px;
   border: 1px solid var(--brass);
   border-radius: 4px;
   font-family: var(--fm);
-  font-size: .88rem;
+  font-size: .85rem;
   color: var(--brass);
 }
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.score-cell {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 10px;
+  text-align: center;
+}
+.score-cell.ok { border-color: var(--green); }
+.score-cell.bad { border-color: var(--red); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -452,43 +531,66 @@ dialog .pick.used { opacity: .55; }
 </head>
 <body>
 <main>
-  <!-- 1. ISH TANLASH STOLI -->
+  <!-- 1. BOSH SAHIFA VA MULTIPLAYER LOBBY -->
   <section id="intro">
     <div class="desk-head">
       <div>
-        <div class="kicker">CASE 404 · MAXFIY TERGOV ARXIVI</div>
-        <h1>Jinoyat Tergovi</h1>
-        <p class="desk-sub">Har bir ishda <b>14 harakat</b> bor. Joyni tekshiring, gumondorlarni so‘roq qiling va yolg‘onlarini ashyoviy dalil bilan fosh eting.</p>
+        <div class="kicker">CASE 404 · MULTIPLAYER DEDUKSIYA ARXIVI</div>
+        <h1>Detektiv Tergovi</h1>
+        <p class="desk-sub">Dalillarni to‘plang, laboratoriya orqali ularni birlashtiring, gumondorlarning yolg‘onini tuting va <b>3 qismli ayblov orderi</b> bilan ishni yoping.</p>
       </div>
       <button class="icon-chip" id="sound-toggle-home" type="button">🔊 Ovoz: Yoqilgan</button>
     </div>
 
+    <!-- Onlayn Multiplayer Paneli -->
+    <div class="mp-box">
+      <div class="kicker" style="margin-bottom:2px;">ONLAYN JAMOAVIY REJIM (DO‘STLAR BILAN)</div>
+      <div style="font-size:.88rem;color:#d6cab5;">Xona oching va 4 xonali kodni do‘stlaringizga yuboring — dalillar, harakatlar va chat jonli sinxronlanadi.</div>
+      <div class="mp-row" id="mp-controls">
+        <input type="text" id="player-name" class="inp" maxlength="16" placeholder="Ismingiz (masalan: Sherlok)">
+        <button type="button" class="btn blue" id="btn-create-room">Xona ochish</button>
+        <input type="text" id="join-code" class="inp code" maxlength="4" placeholder="KOD">
+        <button type="button" class="btn ghost" id="btn-join-room">Qo‘shilish</button>
+      </div>
+      <div id="mp-status" style="font-size:.84rem;color:var(--mute);margin-top:8px;">Hozirgi rejim: Yolg‘iz tergov (Solo)</div>
+
+      <div id="lobby-panel" class="lobby-panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>Xona kodi: <span class="room-code-big" id="display-room-code">----</span></div>
+          <button type="button" class="icon-chip" id="btn-leave-room">Xonadan chiqish</button>
+        </div>
+        <div class="player-chips" id="lobby-players"></div>
+        <div style="font-size:.83rem;color:var(--mute);" id="lobby-hint">Xona egasi pastdan biror ishni tanlashi bilan hamma o‘yinchilar o‘yinga kiradi.</div>
+      </div>
+    </div>
+
     <div class="paper">
       <div class="paper-head">
-        <span>QISQACHA YO‘RIQNOMA</span>
-        <span>DEDUKSIYA QOIDASI</span>
+        <span>QATTIQ TERGOV QOIDALARI</span>
+        <span>ANTI-SPAM TIZIMI</span>
       </div>
-      <p style="margin:0;">Hamma ham rost gapirmaydi, lekin hamma yolg‘on qotillikni anglatmaydi. Gumondorning shaxsiy sirini dalil bilan tutsangiz (<b>Yengil yolg‘on</b>), u qotillikdan oqlanadi. Qotilning asosiy yolg‘onini fosh qilsangiz (<b>Og‘ir yolg‘on</b>), jinoyatchi qo‘lga tushadi.</p>
+      <p style="margin:0;">1) Gumondorga <b>to‘g‘ri dalil</b> ko‘rsatsangiz, yolg‘on fosh bo‘ladi va <b>0 harakat</b> ketadi. <b>Xato dalil</b> ko‘rsatsangiz <b>-2 harakat</b> jarima olasiz va 2-xatodan keyin gumondor gapirmay qo‘yadi. 2) O‘yin kim qotil ekanini o‘zi aytmaydi — <b>Qotil + Usul + Motiv</b> ni o‘zingiz isbotlaysiz.</p>
     </div>
 
     <div class="cases-grid" id="cases-grid"></div>
   </section>
 
-  <!-- 2. TERGOV JARAYONI -->
+  <!-- 2. TERGOV MAYDONI -->
   <section id="game" class="hidden">
     <div class="bar">
-      <div class="bar-left">
-        <div>
-          <small>Qolgan harakat: <b id="ap-num" style="color:var(--brass)">14</b> / 14</small>
-          <div class="pips" id="pips"></div>
-        </div>
+      <div>
+        <small id="ap-owner-label">Qolgan harakat: <b id="ap-num" style="color:var(--brass)">12</b></small>
+        <div class="pips" id="pips"></div>
       </div>
       <div class="bar-actions">
         <small id="hint"></small>
-        <button class="icon-chip" id="sound-toggle-game" type="button">🔊</button>
-        <button class="icon-chip" id="btn-home" type="button">‹ Ishlar</button>
+        <button type="button" class="btn danger" id="btn-open-warrant" style="padding:7px 12px;font-size:.84rem;">⚖️ Ayblov Orderi</button>
+        <button type="button" class="icon-chip" id="sound-toggle-game">🔊</button>
+        <button type="button" class="icon-chip" id="btn-home">‹ Ishlar</button>
       </div>
     </div>
+
+    <div id="toast-feed" class="toast-feed hidden"></div>
 
     <div class="scene-banner" id="scene-art"></div>
 
@@ -497,22 +599,43 @@ dialog .pick.used { opacity: .55; }
         <span id="case-code-label">ISH #404</span>
         <span id="case-loc-label"></span>
       </div>
-      <h2 id="case-headline" style="font-size:1.45rem;margin-bottom:8px;"></h2>
+      <h2 id="case-headline" style="font-size:1.4rem;margin-bottom:7px;"></h2>
       <p id="case-brief" style="margin:0;"></p>
     </div>
 
-    <h2 class="sec">1. Voqea joyini ko‘zdan kechiring <small>har biri 1 harakat</small></h2>
+    <h2 class="sec">1. Voqea joyi <small>4 ta ochiq + 2 ta yashirin nuqta (1 harakat)</small></h2>
     <div class="hot" id="hot"></div>
 
-    <h2 class="sec">2. Topilgan dalillar <small id="ev-count">0 / 6</small></h2>
+    <h2 class="sec">2. Dalillar va Laboratoriya <small id="ev-count">0 / 6</small></h2>
     <div class="tray" id="tray"></div>
 
-    <h2 class="sec">3. Gumondorlar <small>so‘roq va yuzlashtirish</small></h2>
+    <div class="lab-box">
+      <div class="kicker" style="margin-bottom:2px;">DALIL BIRLASHTIRISH (SINTEZ · 1 HARAKAT)</div>
+      <div style="font-size:.84rem;color:var(--mute);">Ikkita bog‘liq dalilni birlashtirib, yashirin nuqtani oching yoki yangi xulosa oling.</div>
+      <div class="lab-row">
+        <select id="comb-a" class="lab-sel"><option value="">1-dalilni tanlang...</option></select>
+        <select id="comb-b" class="lab-sel"><option value="">2-dalilni tanlang...</option></select>
+        <button type="button" class="btn blue" id="btn-combine">Birlashtirish</button>
+      </div>
+    </div>
+
+    <h2 class="sec">3. Gumondorlar <small>to‘g‘ri dalil = 0 harakat · xato dalil = -2 harakat</small></h2>
     <div class="sus-grid" id="sus"></div>
 
-    <div class="notes-card">
-      <label for="case-notes">SHAXSIY TERGOV QAYDLARI (SAQLANADI)</label>
-      <textarea id="case-notes" class="notes-area" rows="3" placeholder="Soatlar, izlar va kimning alibisi mos kelganini shu yerga yozib boring..."></textarea>
+    <div class="bottom-panels">
+      <div class="panel-box" id="chat-box-wrap">
+        <label>TERGOV RATSİYASI (JONLI CHAT)</label>
+        <div class="chat-log" id="chat-log"></div>
+        <div class="mp-row" style="margin-top:8px;">
+          <input type="text" id="chat-input" class="inp" style="flex:1;" placeholder="Sherigingizga fikr yozing...">
+          <button type="button" class="btn ghost" id="btn-send-chat" style="padding:8px 12px;">Yuborish</button>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <label for="case-notes">SHAXSIY DEDUKSIYA QAYDLARI</label>
+        <textarea id="case-notes" class="notes-area" rows="5" placeholder="Soatlar, yolg‘onlar, usul va motivni shu yerga solishtirib yozing..."></textarea>
+      </div>
     </div>
   </section>
 
@@ -520,30 +643,43 @@ dialog .pick.used { opacity: .55; }
   <section id="end" class="hidden end"></section>
 </main>
 
-<!-- Dalil tanlash modali -->
+<!-- Dalil bilan yuzlashtirish modali -->
 <dialog id="dlg">
   <h3 id="dt"></h3>
-  <p style="font-size:.86rem;color:var(--mute);margin:4px 0 10px;">Qaysi dalil uning so‘zini yolg‘onga chiqaradi?</p>
+  <p style="font-size:.85rem;color:var(--mute);margin:4px 0 10px;">Ehtiyot bo‘ling: mos kelmaydigan dalil ko‘rsatsangiz <b>-2 harakat</b> jarima olasiz!</p>
   <div id="dl"></div>
-  <button class="btn ghost" id="dx" style="margin-top:8px;width:100%;">Bekor qilish</button>
+  <button type="button" class="btn ghost" id="dx" style="margin-top:8px;width:100%;">Bekor qilish</button>
 </dialog>
 
-<!-- Ayblash tasdiqlash modali -->
-<dialog id="accuse-dlg">
-  <h3 style="color:var(--red);">Yakuniy ayblov</h3>
-  <div class="accuse-preview" id="accuse-preview"></div>
-  <p style="font-size:.92rem;color:#dfd4be;margin:0 0 14px;">Bu qarorni ortga qaytarib bo‘lmaydi. Agar adashsangiz, haqiqiy qotil qochib ketadi.</p>
-  <div class="row" style="justify-content:flex-end;">
-    <button class="btn ghost" id="accuse-cancel" type="button">Ortga</button>
-    <button class="btn danger" id="accuse-confirm" type="button">Ayblovni tasdiqlash</button>
+<!-- 3 Qismli Ayblov Orderi modali -->
+<dialog id="warrant-dlg">
+  <h3 style="color:var(--brass);">⚖️ Yakuniy Ayblov Orderi</h3>
+  <p style="font-size:.86rem;color:#d6cab5;margin:5px 0 12px;">Ishni yopish uchun uchala bandni ham to‘g‘ri isbotlang. Bitta xato bo‘lsa ham jinoyatchi oqlanib chiqadi!</p>
+
+  <div class="warrant-field">
+    <label for="w-killer">1. HAQIQIY QOTIL KIM?</label>
+    <select id="w-killer"></select>
+  </div>
+  <div class="warrant-field">
+    <label for="w-method">2. QOTILLIK USULI / QUROLI NIMA?</label>
+    <select id="w-method"></select>
+  </div>
+  <div class="warrant-field">
+    <label for="w-motive">3. ASOSIY MOTIV (SABAB) NIMA EDI?</label>
+    <select id="w-motive"></select>
+  </div>
+
+  <div class="row" style="justify-content:flex-end;margin-top:14px;">
+    <button type="button" class="btn ghost" id="warrant-cancel">Ortga qaytish</button>
+    <button type="button" class="btn danger" id="warrant-submit">Orderni imzolash</button>
   </div>
 </dialog>
 
 <script>
-// ============ 1. OVOZ EFFEKTLARI (WEB AUDIO) ============
+// ============ 1. OVOZ EFFEKTLARI ============
 let soundOn = true;
 let audioCtx = null;
-function beep(freq = 220, dur = 0.05, type = 'triangle', gainVal = 0.06) {
+function beep(freq = 240, dur = 0.05, type = 'triangle', gainVal = 0.06) {
   if (!soundOn) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -561,21 +697,17 @@ function beep(freq = 220, dur = 0.05, type = 'triangle', gainVal = 0.06) {
 }
 function toggleSound() {
   soundOn = !soundOn;
-  const label = soundOn ? '🔊 Ovoz: Yoqilgan' : '🔇 Ovoz: O‘chiq';
-  const short = soundOn ? '🔊' : '🔇';
   const h = $('#sound-toggle-home');
   const g = $('#sound-toggle-game');
-  if (h) h.textContent = label;
-  if (g) g.textContent = short;
+  if (h) h.textContent = soundOn ? '🔊 Ovoz: Yoqilgan' : '🔇 Ovoz: O‘chiq';
+  if (g) g.textContent = soundOn ? '🔊' : '🔇';
   if (soundOn) beep(420, 0.06);
 }
 
-// ============ 2. AVATARKA VA SAHNA GENERATORI (SVG) ============
+// ============ 2. SVG AVATARKA VA SAHNALAR ============
 function makeAvatar(cfg) {
   const { bg = '#241c15', skin = '#d8a987', hair = '#1d1714', coat = '#2f2925', acc = 'none', gender = 'm', accent = '#d8ad52' } = cfg;
-  const hairBack = gender === 'f'
-    ? `<path d="M26 36 C22 65 25 88 30 96 L70 96 C75 88 78 65 74 36 Z" fill="${hair}"/>`
-    : '';
+  const hairBack = gender === 'f' ? `<path d="M26 36 C22 65 25 88 30 96 L70 96 C75 88 78 65 74 36 Z" fill="${hair}"/>` : '';
   const hairFront = gender === 'f'
     ? `<path d="M31 38 C31 20 69 20 69 38 C65 28 53 26 45 33 C39 29 33 33 31 38 Z" fill="${hair}"/>`
     : `<path d="M31 39 C30 21 70 21 69 39 C65 29 35 29 31 39 Z" fill="${hair}"/>`;
@@ -604,14 +736,8 @@ function makeAvatar(cfg) {
                  <path d="M32 27 L36 14 L64 14 L68 27 Z" fill="#261f1a"/>`;
   }
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <defs>
-      <radialGradient id="rg" cx="50%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="${bg}"/>
-        <stop offset="100%" stop-color="#0e0b09"/>
-      </radialGradient>
-    </defs>
-    <rect width="100" height="100" fill="url(#rg)"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="${bg}"/>
     ${hairBack}
     <path d="M18 98 C21 74 34 67 50 67 C66 67 79 74 82 98 Z" fill="${coat}"/>
     <path d="M42 67 L50 79 L58 67 Z" fill="#e8dec8" opacity=".85"/>
@@ -623,169 +749,172 @@ function makeAvatar(cfg) {
     <path d="M45 54 Q50 57 55 54" fill="none" stroke="#5a3828" stroke-width="1.7" stroke-linecap="round"/>
     ${accessory}
   </svg>`;
-  return svg;
 }
 
 function makeSceneArt(id) {
   if (id === 'silk') {
-    return `<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="220" fill="#18110c"/>
-      <rect x="24" y="18" width="752" height="184" rx="8" fill="#241911" stroke="#4a3724"/>
-      <rect x="65" y="34" width="230" height="110" rx="6" fill="#101824" stroke="#6b4e31" stroke-width="3"/>
-      <circle cx="245" cy="64" r="14" fill="#e8dec3" opacity=".8"/>
-      <path d="M68 122 Q130 98 190 118 T292 112 L292 142 L68 142 Z" fill="#1c2533"/>
-      <rect x="330" y="128" width="150" height="12" rx="3" fill="#5e4127"/>
-      <path d="M365 128 L372 106 L390 106 L397 128 Z" fill="#d8ad52"/>
-      <circle cx="381" cy="96" r="7" fill="#f7d57c" opacity=".85"/>
-      <rect x="415" y="114" width="24" height="14" rx="2" fill="#ebe0c8"/>
-      <polygon points="545,172 565,146 585,172" fill="#d8ad52"/>
-      <text x="565" y="168" text-anchor="middle" fill="#181108" font-family="monospace" font-weight="bold" font-size="14">1</text>
-      <polygon points="635,164 655,138 675,164" fill="#d8ad52"/>
-      <text x="655" y="160" text-anchor="middle" fill="#181108" font-family="monospace" font-weight="bold" font-size="14">2</text>
-      <text x="752" y="42" text-anchor="end" fill="#9c8e78" font-family="monospace" font-size="12">KUPE № 7 · 23:52</text>
+    return `<svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="800" height="200" fill="#18110c"/>
+      <rect x="24" y="16" width="752" height="168" rx="8" fill="#241911" stroke="#4a3724"/>
+      <rect x="65" y="30" width="220" height="100" rx="6" fill="#101824" stroke="#6b4e31" stroke-width="3"/>
+      <circle cx="240" cy="58" r="13" fill="#e8dec3" opacity=".8"/>
+      <path d="M68 112 Q130 90 190 108 T282 104 L282 128 L68 128 Z" fill="#1c2533"/>
+      <rect x="330" y="118" width="145" height="11" rx="3" fill="#5e4127"/>
+      <path d="M365 118 L372 98 L390 98 L397 118 Z" fill="#d8ad52"/>
+      <rect x="415" y="105" width="22" height="13" rx="2" fill="#ebe0c8"/>
+      <polygon points="545,160 565,134 585,160" fill="#d8ad52"/>
+      <text x="565" y="156" text-anchor="middle" fill="#181108" font-family="monospace" font-weight="bold" font-size="13">1</text>
+      <polygon points="635,152 655,126 675,152" fill="#d8ad52"/>
+      <text x="655" y="148" text-anchor="middle" fill="#181108" font-family="monospace" font-weight="bold" font-size="13">2</text>
+      <text x="752" y="38" text-anchor="end" fill="#9c8e78" font-family="monospace" font-size="12">KUPE № 7 · 23:52</text>
     </svg>`;
   }
   if (id === 'neon') {
-    return `<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="220" fill="#0d111a"/>
-      <rect x="24" y="18" width="752" height="184" rx="8" fill="#131926" stroke="#2d4363"/>
-      <rect x="340" y="28" width="120" height="156" rx="12" fill="#102938" stroke="#66c7db" stroke-width="2.5"/>
-      <rect x="358" y="44" width="84" height="122" rx="6" fill="#1b4d63" opacity=".75"/>
-      <path d="M120 175 Q220 140 310 172" fill="none" stroke="#c83e32" stroke-width="3" stroke-dasharray="8 5"/>
-      <circle cx="314" cy="172" r="5" fill="#f5c451"/>
-      <polygon points="180,150 225,136 250,154 205,166" fill="#2b384d" stroke="#66c7db"/>
-      <polygon points="530,174 550,148 570,174" fill="#d8ad52"/>
-      <text x="550" y="170" text-anchor="middle" fill="#120f0d" font-family="monospace" font-weight="bold" font-size="14">1</text>
-      <polygon points="620,166 640,140 660,166" fill="#d8ad52"/>
-      <text x="640" y="162" text-anchor="middle" fill="#120f0d" font-family="monospace" font-weight="bold" font-size="14">2</text>
-      <text x="752" y="42" text-anchor="end" fill="#66c7db" font-family="monospace" font-size="12">88-QAVAT · 03:10</text>
+    return `<svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="800" height="200" fill="#0d111a"/>
+      <rect x="24" y="16" width="752" height="168" rx="8" fill="#131926" stroke="#2d4363"/>
+      <rect x="340" y="24" width="120" height="142" rx="12" fill="#102938" stroke="#66c7db" stroke-width="2.5"/>
+      <rect x="358" y="38" width="84" height="112" rx="6" fill="#1b4d63" opacity=".75"/>
+      <path d="M120 160 Q220 128 310 158" fill="none" stroke="#c83e32" stroke-width="3" stroke-dasharray="8 5"/>
+      <polygon points="530,160 550,134 570,160" fill="#d8ad52"/>
+      <text x="550" y="156" text-anchor="middle" fill="#120f0d" font-family="monospace" font-weight="bold" font-size="13">1</text>
+      <text x="752" y="38" text-anchor="end" fill="#66c7db" font-family="monospace" font-size="12">88-QAVAT · 03:10</text>
     </svg>`;
   }
   if (id === 'orbit') {
-    return `<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="220" fill="#0a1213"/>
-      <rect x="24" y="18" width="752" height="184" rx="8" fill="#101d1e" stroke="#28524d"/>
-      <rect x="490" y="34" width="240" height="118" rx="14" fill="#070b12" stroke="#3c6e68" stroke-width="3"/>
-      <path d="M493 135 Q610 85 727 128 L727 149 L493 149 Z" fill="#1d4d6b"/>
-      <circle cx="170" cy="108" r="36" fill="none" stroke="#63c7a6" stroke-width="4"/>
-      <circle cx="170" cy="108" r="14" fill="#c83e32"/>
-      <rect x="275" y="136" width="54" height="32" rx="6" fill="#263d3c" stroke="#63c7a6"/>
-      <polygon points="365,174 385,148 405,174" fill="#d8ad52"/>
-      <text x="385" y="170" text-anchor="middle" fill="#120f0d" font-family="monospace" font-weight="bold" font-size="14">1</text>
-      <text x="752" y="42" text-anchor="end" fill="#63c7a6" font-family="monospace" font-size="12">SHLYUZ · 14:20</text>
+    return `<svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="800" height="200" fill="#0a1213"/>
+      <rect x="24" y="16" width="752" height="168" rx="8" fill="#101d1e" stroke="#28524d"/>
+      <rect x="490" y="30" width="240" height="108" rx="14" fill="#070b12" stroke="#3c6e68" stroke-width="3"/>
+      <path d="M493 124 Q610 78 727 118 L727 136 L493 136 Z" fill="#1d4d6b"/>
+      <circle cx="170" cy="98" r="34" fill="none" stroke="#63c7a6" stroke-width="4"/>
+      <circle cx="170" cy="98" r="13" fill="#c83e32"/>
+      <text x="752" y="38" text-anchor="end" fill="#63c7a6" font-family="monospace" font-size="12">SHLYUZ · 14:20</text>
     </svg>`;
   }
   if (id === 'alpine') {
-    return `<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="220" fill="#0d141c"/>
-      <rect x="24" y="18" width="752" height="184" rx="8" fill="#131f2b" stroke="#344e66"/>
-      <rect x="85" y="75" width="84" height="104" rx="4" fill="#2b2421" stroke="#5b6e80"/>
-      <rect x="105" y="112" width="44" height="34" rx="3" fill="#d9622b"/>
-      <rect x="300" y="42" width="64" height="136" rx="3" fill="#1a2938" stroke="#7ab5db"/>
-      <rect x="380" y="42" width="64" height="136" rx="3" fill="#1a2938" stroke="#7ab5db"/>
-      <path d="M510 166 L575 152" stroke="#9fb3c4" stroke-width="7" stroke-linecap="round"/>
-      <polygon points="620,174 640,148 660,174" fill="#d8ad52"/>
-      <text x="640" y="170" text-anchor="middle" fill="#120f0d" font-family="monospace" font-weight="bold" font-size="14">1</text>
-      <text x="752" y="42" text-anchor="end" fill="#7ab5db" font-family="monospace" font-size="12">-18°C · 23:30</text>
+    return `<svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="800" height="200" fill="#0d141c"/>
+      <rect x="24" y="16" width="752" height="168" rx="8" fill="#131f2b" stroke="#344e66"/>
+      <rect x="85" y="68" width="84" height="96" rx="4" fill="#2b2421" stroke="#5b6e80"/>
+      <rect x="105" y="102" width="44" height="32" rx="3" fill="#d9622b"/>
+      <rect x="300" y="36" width="64" height="126" rx="3" fill="#1a2938" stroke="#7ab5db"/>
+      <rect x="380" y="36" width="64" height="126" rx="3" fill="#1a2938" stroke="#7ab5db"/>
+      <text x="752" y="38" text-anchor="end" fill="#7ab5db" font-family="monospace" font-size="12">-18°C · 23:30</text>
     </svg>`;
   }
-  return `<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
-    <rect width="800" height="220" fill="#15100a"/>
-    <rect x="24" y="18" width="752" height="184" rx="8" fill="#211910" stroke="#5c452a"/>
-    <rect x="110" y="88" width="150" height="86" rx="4" fill="#2e2316" stroke="#d8ad52"/>
-    <rect x="135" y="110" width="95" height="26" rx="3" fill="#ebe0c8"/>
-    <rect x="520" y="64" width="155" height="110" rx="10" fill="#3a2c1c" stroke="#8a6b2d"/>
-    <polygon points="335,174 355,148 375,174" fill="#d8ad52"/>
-    <text x="355" y="170" text-anchor="middle" fill="#120f0d" font-family="monospace" font-weight="bold" font-size="14">1</text>
-    <polygon points="415,168 435,142 455,168" fill="#d8ad52"/>
-    <text x="435" y="164" text-anchor="middle" fill="#120f0d" font-family="monospace" font-weight="bold" font-size="14">2</text>
-    <text x="752" y="42" text-anchor="end" fill="#d8ad52" font-family="monospace" font-size="12">QOHIRA · 01:10</text>
+  return `<svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="200" fill="#15100a"/>
+    <rect x="24" y="16" width="752" height="168" rx="8" fill="#211910" stroke="#5c452a"/>
+    <rect x="110" y="78" width="150" height="80" rx="4" fill="#2e2316" stroke="#d8ad52"/>
+    <rect x="520" y="56" width="155" height="102" rx="10" fill="#3a2c1c" stroke="#8a6b2d"/>
+    <text x="752" y="38" text-anchor="end" fill="#d8ad52" font-family="monospace" font-size="12">QOHIRA · 01:10</text>
   </svg>`;
 }
 
-// ============ 3. 5 TA TO‘LIQ SYUJET VA MANTIQIY BOG‘LIQLIK ============
+// ============ 3. 5 TA CHUQUR MANTIQIY SYUJET ============
 const CASES = [
   {
     id: 'silk',
     code: 'ISH #404-A',
     title: 'Ipak Yo‘li Ekspressi, 1931',
     loc: 'Qizilqum • Toshkent–Buxoro tungi poyezdi',
-    diff: '★★☆ O‘rta',
+    diff: '★★★ Mantiqiy',
     headline: 'Professor 23:52 da halok bo‘ldi',
-    brief: '7-kupeda professor Bahrom Qosimov topildi. Piyolada achchiq bodom hidi, polda singan chiroq. Noyob «Oltin ipak o‘ramasi» g‘oyib bo‘lgan. Poyezd Buxoroga 14 harakatda yetib boradi.',
-    killer: 'mark',
+    brief: '7-kupeda professor Bahrom Qosimov halok bo‘ldi. Piyolada achchiq bodom hidi, «Oltin ipak o‘ramasi» yo‘qolgan. Qotil, usul va motivni aniqlang.',
     spots: [
       { id: 'soat', n: 'Cho‘ntak soati', d: 'Stol ustida', t: 'Soat 23:52 da singan va to‘xtagan: qotillik aynan shu daqiqada sodir bo‘lgan.' },
-      { id: 'daftar', n: 'Konduktor daftari', d: 'Yo‘lak javonida', t: 'Konduktor daftaridan 23:00–00:30 oralig‘idagi sahifa yirtib olingan.' },
-      { id: 'piyola', n: 'Choy piyolasi', d: 'Professor yonida', t: 'Piyolada achchiq bodom zahari. Choy 23:35 da vagon-restorandan yuborilgan.' },
-      { id: 'loy', n: 'Kupe ostonasi', d: 'Eshik oldidagi gilam', t: 'Qizil cho‘l loyi izi. Faqat 23:05 da cho‘l bekatida pastga tushgan odamning etigida bo‘ladi.' },
-      { id: 'chiroq', n: 'Yo‘lak chirog‘i', d: '7-kupe tashqarisida', t: 'Yo‘lak chirog‘i 23:48 da maxsus uchburchak kalit bilan qo‘lda o‘chirilgan.' },
-      { id: 'naycha', n: 'Mis naycha', d: 'Karavot ostida', t: 'Bo‘sh mis naychada oltin ipak zarralari bor — zahar o‘rama bilan bir qutida saqlangan.' }
+      { id: 'daftar', n: 'Konduktor daftari', d: 'Yo‘lak javonida', t: '23:00–00:30 beti yirtib olingan. Chetida uchburchak kalit izi bor.' },
+      { id: 'piyola', n: 'Choy piyolasi', d: 'Professor yonida', t: 'Piyolada sianid zahari. Choy 23:35 da oshxonadan yuborilgan.' },
+      { id: 'loy', n: 'Kupe ostonasi', d: 'Eshik oldidagi gilam', t: 'Qizil cho‘l loyi: faqat 23:05 da cho‘l bekatida pastga tushganlar etigida bo‘ladi.' },
+      { id: 'chiroq', n: 'Yo‘lak chirog‘i', d: '7-kupe tashqarisida', locked: true, unlockHint: 'Konduktorni so‘roq qiling', t: 'Yo‘lak chirog‘i 23:48 da maxsus uchburchak kalit bilan qo‘lda o‘chirilgan.' },
+      { id: 'naycha', n: 'Mis naycha', d: 'Karavot ostida', locked: true, unlockHint: 'Soat + Chiroqni birlashtiring', t: 'Bo‘sh mis naychada oltin ipak tolasi va sianid qoldig‘i bor!' }
+    ],
+    combos: [
+      { a: 'soat', b: 'chiroq', id: 'zulmat_oynasi', n: '4 daqiqalik zulmat oynasi', t: '23:48 da chiroq kalit bilan o‘chirilgan, 23:52 da soat singan — qotil zulmatda 4 daqiqa harakatlangan.', unlocksSpot: 'naycha' },
+      { a: 'piyola', b: 'naycha', id: 'zahar_isboti', n: 'Zaharlanish ekspertizasi', t: 'Zahar oshxonada emas, 23:48–23:52 oralig‘ida mis naychadan choyga tomizilgan.' }
     ],
     suspects: [
       {
         id: 'anvar', n: 'Anvar', r: 'Konduktor',
         av: { bg: '#2c2219', skin: '#cfa07e', hair: '#1d1714', coat: '#1b2633', acc: 'cap', gender: 'm' },
-        say: '«23:00 dan keyin yo‘lakda turdim. Daftarga tegmadim, chiroq ham o‘z-o‘zidan o‘chgan.»',
+        say: '«23:00 dan keyin yo‘lakda turdim. Daftarga tegmadim, yo‘lak chirog‘i ham o‘z-o‘zidan o‘chib qolgan.»',
+        unlocksSpot: 'chiroq',
         br: {
-          daftar: ['m', 'Anvar daftarni o‘zi yirtgan: xodimlar xonasida 23:40 gacha uxlab qolganini yashirgan. Qotillikka aloqasi yo‘q.'],
-          chiroq: ['m', 'Uchburchak kalit faqat Anvarda bor. U 23:48 da yo‘lakni yopish uchun chiroqni o‘chirgan, 7-kupega kirmagan.']
+          daftar: { type: 'lie', text: 'Anvar sahifani o‘zi yirtganini tan oldi: 23:10–23:40 oralig‘ida xodimlar xonasida uxlab qolgan.' },
+          chiroq: { type: 'lie', text: 'Chiroqni 23:48 da uchburchak kalit bilan o‘chirganini tan oldi — yo‘lovchilar uxlashi uchun shunday qilgan.' }
         }
       },
       {
         id: 'hasan', n: 'Hasan', r: 'Vagon-restoran oshpazi',
         av: { bg: '#2b2017', skin: '#c99774', hair: '#211915', coat: '#3b3733', acc: 'chef', gender: 'm' },
-        say: '«Choyni 23:35 da yubordim, oshxonadan chiqmadim. Zahar haqida hech narsa bilmayman.»',
+        say: '«Choyni 23:35 da yubordim, oshxonadan chiqmadim. Cho‘l bekatida ham tushmadim.»',
         br: {
-          piyola: ['n', 'Choy oshxonadan toza chiqqanini ikki yo‘lovchi ko‘rgan. Zahar choyga yo‘lakda solingan.'],
-          loy: ['m', 'Hasan 23:05 da cho‘l bekatida kontrabanda tamaki olish uchun tushgan, lekin 23:35 dan keyin oshxonadan jilmagan.']
+          loy: { type: 'lie', text: 'Hasan 23:05 da cho‘l bekatida kontrabanda ziravor olganini tan oldi, ammo 23:35 dan keyin oshxonadan chiqmagan.' },
+          piyola: { type: 'alibi', text: 'Choy oshxonadan muhrlangan choynakda chiqqanini ikki yo‘lovchi tasdiqladi.' }
         }
       },
       {
         id: 'lena', n: 'Madam Lena', r: 'Sirk raqqosasi',
         av: { bg: '#301d22', skin: '#e2b799', hair: '#4a1f1d', coat: '#5c2330', acc: 'none', gender: 'f' },
-        say: '«Butun kechani vagon oxirida o‘tirdim. Cho‘l bekatida umuman tushmadim.»',
+        say: '«Butun kechani vagon oxirida o‘tirdim. Professor bilan tanish emasman.»',
         br: {
-          loy: ['m', 'Etigida qizil loy bor. U 23:05 da bekatda qora bozor vositachisi bilan uchrashgan — yolg‘on gapirgan, lekin 23:52 da vagon oxirida edi.']
+          loy: { type: 'lie', text: 'Lena 23:05 da bekatda qarz beruvchisidan yashiringanini tan oldi, ammo 23:52 da boshqa vagonda bo‘lgan.' }
         }
       },
       {
         id: 'mark', n: 'Mark Dyuval', r: 'Diplomat, kollektsioner',
         av: { bg: '#26211c', skin: '#dfb496', hair: '#382c22', coat: '#242b35', acc: 'glasses', gender: 'm' },
-        say: '«Kechki ovqatdan keyin kupemdan chiqmadim. O‘ramani ko‘rmaganman ham.»',
+        say: '«Kechki ovqatdan keyin kupemdan chiqmadim. O‘ramani ko‘rmaganman ham, qarzlarim ham yo‘q.»',
         br: {
-          naycha: ['c', 'Yengida oltin ipak zarralari topildi! Mark o‘ramani o‘g‘irlab, zaharni mis naychadan choyga solgan. Qotil fosh etildi!'],
-          loy: ['n', 'Markning tuflisi toza — u cho‘l bekatiga tushmagan.']
+          naycha: { type: 'lie', text: 'Mark mis naychani tanimasligini aytdi, biroq yengida aynan o‘sha oltin ipak tolasi aniqlandi!' },
+          zahar_isboti: { type: 'lie', text: 'Mark qimor qarzlarini yopish uchun o‘ramani o‘g‘irlab, zulmatda choyga zahar solganini rad eta olmadi.' }
         }
       },
       {
         id: 'dilbar', n: 'Dilbar opa', r: 'Arxivchi',
         av: { bg: '#26221c', skin: '#d8aa88', hair: '#59524c', coat: '#333b32', acc: 'glasses', gender: 'f' },
-        say: '«Kupemda yozuvlarni tartiblayotgan edim. Hech kimni ko‘rmadim.»',
+        say: '«Kupemda yozuvlarni tartiblayotgan edim. Yo‘lakda hech kimni ko‘rmadim.»',
         br: {
-          chiroq: ['m', 'Dilbar chiroq o‘chganini ko‘rib eshikdan qaragan va Markning 7-kupedan chiqayotganini ko‘rgan. Qo‘rqqanidan yashirgan.'],
-          soat: ['n', '23:52 da u o‘z kupesining eshigi oldida turgan edi.']
+          chiroq: { type: 'lie', text: 'Dilbar chiroq o‘chgach eshik tirqishidan kimdir 7-kupedan shoshib chiqqanini ko‘rganini tan oldi!', unlocksSpot: 'naycha' },
+          zulmat_oynasi: { type: 'alibi', text: 'Dilbar 23:52 da ko‘rgan shaxsning diplomatik paltoda bo‘lganini esladi.' }
         }
       }
     ],
-    outro: 'Zahar mis naychadan solingan, 23:52 da kupe eshigi yopilgan, o‘rama esa diplomatning chamadonidan topildi.'
+    methods: [
+      { id: 'm1', label: 'Oshxonada choynakka oldindan zahar qo‘shish' },
+      { id: 'm2', label: 'Zulmatda 7-kupega kirib, choyga mis naychadan zahar tomizish' },
+      { id: 'm3', label: 'Og‘ir shamdon bilan boshiga urish' },
+      { id: 'm4', label: 'Derazadan tashqariga itarib yuborish' }
+    ],
+    motives: [
+      { id: 'v1', label: 'Qimor qarzlarini yopish uchun «Oltin ipak o‘ramasi»ni o‘g‘irlash' },
+      { id: 'v2', label: 'Kontrabanda ziravorlar sirini yashirish' },
+      { id: 'v3', label: 'Arxiv hujjatlarini yo‘q qilish' },
+      { id: 'v4', label: 'Shaxsiy oilaviy qasos' }
+    ],
+    solution: { killer: 'mark', method: 'm2', motive: 'v1' },
+    outro: 'Diplomat Mark Dyuval katta qimor qarzlarini yopish uchun «Oltin ipak o‘ramasi»ni o‘g‘irlagan. Anvar 23:48 da yo‘lak chirog‘ini o‘chirgach, Mark zulmatda 7-kupega kirib, mis naychadan choyga sianid tomizgan.'
   },
   {
     id: 'neon',
     code: 'ISH #404-B',
     title: 'Neon Tokio 2089',
     loc: 'Shibuya • 88-qavat kvant laboratoriyasi',
-    diff: '★★★ Qiyin',
+    diff: '★★★ Mantiqiy',
     headline: 'Dr. Hana Mizuki 03:10 da halok bo‘ldi',
-    brief: '88-qavat kriokamerasi yonida bosh muhandis topildi. Kvant yadrosi o‘g‘irlangan, kameralar 90 soniyaga o‘chirilgan. Blokada yopilguncha 14 harakat bor.',
-    killer: 'ren',
+    brief: '88-qavat kriokamerasi yonida bosh muhandis halok bo‘ldi. Kvant yadrosi o‘g‘irlangan. Qotil, usul va motivni isbotlang.',
     spots: [
       { id: 'log', n: 'Server terminali', d: 'Boshqaruv pulti', t: '03:10 da yadro qulfi masofadan emas, 88-qavat lokal terminalidan admin kaliti bilan ochilgan.' },
       { id: 'sim', n: 'Kuygan neyro-kabel', d: 'Kriokamera yonida', t: 'Kabel maxsus harbiy kiber-qisqich bilan kesilib, yuqori impuls berilgan.' },
       { id: 'dron', n: 'Singan razvedka droni', d: 'Deraza ostida', t: 'Dron xotirasida 03:08 da koridordan o‘tgan kiber-protezli shaxs silueti qolgan.' },
       { id: 'karta', n: 'Lift biometrik logi', d: 'Kirish eshigida', t: '02:55 da yuridik bo‘lim kartasi 88-qavatga kirgan va 03:04 da pastga tushgan.' },
-      { id: 'kislota', n: 'Ko‘k siber-gel tomchisi', d: 'Zaxira zinapoyada', t: 'Faqat harbiy darajadagi shikastlangan kiber-protezdan oqadigan sovutgich suyuqligi.' },
-      { id: 'chip', n: 'Yashirin audio-chip', d: 'Stol ostida', t: 'Hananing ovozi: «Yadroni qora bozorga sotish rejasi fosh bo‘ldi, 03:15 da topshiraman.»' }
+      { id: 'kislota', n: 'Ko‘k siber-gel tomchisi', d: 'Zaxira zinapoyada', locked: true, unlockHint: 'Dron + Kabelni birlashtiring', t: 'Faqat harbiy kiber-protezdan oqadigan sovutgich suyuqligi izi!' },
+      { id: 'chip', n: 'Yashirin audio-chip', d: 'Stol ostida', locked: true, unlockHint: 'Jurnalist Mikani so‘roq qiling', t: 'Hananing ovozi: «Xavfsizlik boshlig‘i yadroni qora bozorga sotishini bilib qoldim, 03:15 da fosh etaman.»' }
+    ],
+    combos: [
+      { a: 'dron', b: 'sim', id: 'protez_izi', n: 'Harbiy kiber-protez tahlili', t: 'Dron tasviridagi protez va kabelni kesgan qisqich faqat ichki qo‘riqlash bo‘limida bor.', unlocksSpot: 'kislota' },
+      { a: 'log', b: 'chip', id: 'sotqin_motivi', n: 'Qora bozor kelishuvi', t: 'Yadro qulfini admin kaliti bilan ochgan shaxs Hananing fosh etishidan qo‘rqqan.' }
     ],
     suspects: [
       {
@@ -793,7 +922,7 @@ const CASES = [
         av: { bg: '#162033', skin: '#e6bfa3', hair: '#151821', coat: '#2b2438', acc: 'glasses', gender: 'f', accent: '#66c7db' },
         say: '«02:30 dan beri 70-qavatdagi ofisimda edim. 88-qavatga umuman chiqmadim.»',
         br: {
-          karta: ['m', 'Yuna 02:55 da 88-qavatga chiqib, o‘ziga tegishli noqonuniy patent nusxasini olgan, lekin 03:04 da — qotillikdan 6 daqiqa oldin tushib ketgan.']
+          karta: { type: 'lie', text: 'Yuna 02:55 da patent nusxasini olish uchun chiqqanini tan oldi, ammo 03:04 da — qotillikdan 6 daqiqa oldin tushib ketgan.' }
         }
       },
       {
@@ -801,16 +930,16 @@ const CASES = [
         av: { bg: '#13242b', skin: '#d6a686', hair: '#1c242b', coat: '#1e2833', acc: 'visor', gender: 'm', accent: '#66c7db' },
         say: '«Men tarmoqni faqat tashqaridan kuzatdim. Ichki tizimga tegmadim.»',
         br: {
-          log: ['m', 'Kai 03:09 da kameralarni o‘chirib bergan — chunki Hana undan o‘z tadqiqotini zaxiralashni so‘ragan. Lekin yadro qulfi lokal terminaldan ochilgan.']
+          log: { type: 'lie', text: 'Kai 03:09 da kameralarni o‘chirib berganini tan oldi, lekin yadro qulfi lokal terminaldan ochilgan.' }
         }
       },
       {
-        id: 'mika', n: 'Mika Nomura', r: 'Dron operatori, jurnalist',
+        id: 'mika', n: 'Mika Nomura', r: 'Jurnalist, dron operatori',
         av: { bg: '#1d1c30', skin: '#e0b79b', hair: '#3b2430', coat: '#283142', acc: 'none', gender: 'f', accent: '#66c7db' },
-        say: '«Dronim zaryadda turgan. Men binoga kirmadim.»',
+        say: '«Dronim zaryadda turgan. Men Hana bilan uchrashishni rejalashtirmagan edim.»',
+        unlocksSpot: 'chip',
         br: {
-          dron: ['m', 'Mika maxfiy reportaj uchun dronni derazadan uchirib kirgan! Dron qulagan, lekin u Hana bilan kelishib ma’lumot olmoqchi edi.'],
-          chip: ['n', 'Hana aynan Mika orqali dalilni oshkor qilmoqchi bo‘lgan.']
+          dron: { type: 'lie', text: 'Mika maxfiy intervyu uchun dron uchirganini tan oldi: Hana unga audio-chip bermoqchi edi.' }
         }
       },
       {
@@ -818,8 +947,8 @@ const CASES = [
         av: { bg: '#1b2230', skin: '#cfa080', hair: '#191c22', coat: '#1a232e', acc: 'visor', gender: 'm', accent: '#66c7db' },
         say: '«03:00 dan 03:20 gacha pastki qavatdagi qo‘riqlash markazida monitorlarga qarab o‘tirdim.»',
         br: {
-          kislota: ['c', 'Renning chap kiber-protezida yoriq va aynan o‘sha ko‘k siber-gel izi topildi! U 03:10 da yadroni olib, Hanani o‘ldirgan.'],
-          sim: ['c', 'Kabelni kesgan maxsus harbiy kiber-qisqich Renning kamaridan chiqdi! Qotil fosh etildi!']
+          kislota: { type: 'lie', text: 'Renning chap kiber-protezida yoriq va ko‘k siber-gel izi aniqlandi!' },
+          sotqin_motivi: { type: 'lie', text: 'Ren yadroni qora bozorga sotish rejasi fosh bo‘lishidan qo‘rqib, admin kaliti bilan kirganini yashira olmadi.' }
         }
       },
       {
@@ -827,11 +956,24 @@ const CASES = [
         av: { bg: '#142629', skin: '#deb497', hair: '#4a525d', coat: '#2c3a42', acc: 'glasses', gender: 'f', accent: '#66c7db' },
         say: '«03:05 da bosimni tekshirib, darhol karantin bo‘limiga o‘tdim.»',
         br: {
-          chip: ['n', 'Sora 03:06 da avtomatik karantin eshigi ortida qulflanganini tizim tasdiqlaydi.']
+          chip: { type: 'alibi', text: 'Sora 03:06 da avtomatik karantin eshigi ortida qulflanganini tizim tasdiqlaydi.' }
         }
       }
     ],
-    outro: 'Kiber-xavfsizlik boshlig‘i Ren Ishida yadroni qora bozorga sotish uchun lokal terminaldan qulfni ochgan va neyro-impuls ishlatgan.'
+    methods: [
+      { id: 'm1', label: 'Masofadan xakerlik hujumi orqali kislorodni o‘chirish' },
+      { id: 'm2', label: 'Harbiy kiber-qisqich bilan neyro-kabelni kesib, yuqori impuls berish' },
+      { id: 'm3', label: 'Kriokamera ichiga qamab qo‘yish' },
+      { id: 'm4', label: 'Zaharli gaz purkash' }
+    ],
+    motives: [
+      { id: 'v1', label: 'Patent hujjatlarini o‘g‘irlash' },
+      { id: 'v2', label: 'Kvant yadrosini qora bozorga sotish rejasi fosh bo‘lishini to‘xtatish' },
+      { id: 'v3', label: 'Ilmiy unvon uchun raqobat' },
+      { id: 'v4', label: 'Korporatsiya serverini buzish' }
+    ],
+    solution: { killer: 'ren', method: 'm2', motive: 'v2' },
+    outro: 'Kiber-xavfsizlik boshlig‘i Ren Ishida kvant yadrosini qora bozorga sotmoqchi bo‘lgan. Hana buni jurnalist Mikaga oshkor qilishidan oldin Ren lokal terminalni ochib, neyro-kabelni kesgan.'
   },
   {
     id: 'orbit',
@@ -840,39 +982,43 @@ const CASES = [
     loc: 'Yer orbitasi • 400 km balandlik',
     diff: '★★☆ O‘rta',
     headline: 'Kapitan Vorobyova 14:20 da halok bo‘ldi',
-    brief: 'Ichki shlyuzda skafandr bosim klapani ochib yuborilgan, gen-bank konteyneridan № 3 namuna g‘oyib bo‘lgan. Yerga aloqa ochilguncha 14 harakat bor.',
-    killer: 'sam',
+    brief: 'Ichki shlyuzda skafandr bosim klapani ochib yuborilgan, gen-bankdan № 3 namuna g‘oyib bo‘lgan. Qotil, usul va motivni toping.',
     spots: [
       { id: 'datchik', n: 'Shlyuz bosim datchigi', d: 'Devor panelida', t: '14:20 da bosim 12 soniya ichida tushirilgan va 14:21 da qo‘lda tiklangan.' },
       { id: 'klapan', n: 'Buzilgan skafandr klapani', d: 'Kapitan yonida', t: 'Klapan faqat bort muhandislari ishlatadigan magnit kalit bilan burab ochilgan.' },
-      { id: 'kapsula', n: 'Ag‘darilgan gen-konteyner', d: 'Shlyuz burchagida', t: '3 ta namunadan faqat № 3 (mutatsiya shtammi) olingan, qolganlari joyida.' },
-      { id: 'moy', n: 'Sariq reaktor moyi', d: 'Shlyuz tutqichida', t: 'Tutqichda quyuq sariq reaktor moyi va issiq izolyatsiya tolasi qolgan.' },
+      { id: 'kapsula', n: 'Ag‘darilgan gen-konteyner', d: 'Shlyuz burchagida', t: '3 ta namunadan faqat № 3 (mutatsiya shtammi) olingan.' },
       { id: 'radio', n: 'Aloqa terminali logi', d: 'Boshqaruv bo‘limida', t: '14:12 da Yerga shifrlangan paket yuborilgan — yuboruvchi boshqaruv pultidan chiqmagan.' },
-      { id: 'daftar', n: 'Tibbiy jurnal', d: 'Hamshira stolida', t: '14:15 da tinchlantiruvchi dori omboridan 2 ampula yo‘qolgani qayd etilgan.' }
+      { id: 'moy', n: 'Sariq reaktor moyi', d: 'Shlyuz tutqichida', locked: true, unlockHint: 'Klapan + Bosim datchigini birlashtiring', t: 'Tutqichda quyuq sariq reaktor moyi va issiq izolyatsiya tolasi qolgan.' },
+      { id: 'xat', n: 'Kapitanning yashirin bayonnomasi', d: 'Planshet xotirasida', locked: true, unlockHint: 'Biolog Ingridni so‘roq qiling', t: '«Reaktor sovutish tizimidagi xavfli nuqsonni yashirgan muhandisni Yerga topshiraman.»' }
+    ],
+    combos: [
+      { a: 'klapan', b: 'datchik', id: 'muhandis_izi', n: 'Texnik aralashuv xulosasi', t: '14:20 da ham magnit kalit, ham shlyuz bosim pulti ishlatilgan — buni faqat texnik mutaxassis bajara oladi.', unlocksSpot: 'moy' },
+      { a: 'moy', b: 'xat', id: 'qasos_sababi', n: 'Reaktor nuqsoni va qasos', t: 'Reaktor bo‘limida ishlaydigan shaxs fosh bo‘lishidan qo‘rqib kapitanning skafandrini buzgan.' }
     ],
     suspects: [
       {
         id: 'daniyar', n: 'Daniyar Aliyev', r: 'Stansiya uchuvchisi',
         av: { bg: '#122625', skin: '#cfa180', hair: '#1c1917', coat: '#1e3538', acc: 'helmet', gender: 'm', accent: '#63c7a6' },
-        say: '«14:00 dan 14:30 gacha boshqaruv pultida stansiya orbitasini to‘g‘rilab o‘tirdim.»',
+        say: '«14:00 dan 14:30 gacha boshqaruv pultidan bir soniya ham jilmadim.»',
         br: {
-          radio: ['m', 'Daniyar 14:12 da Yerga shaxsiy oilaviy xabar yuborish uchun maxfiy kanalni ishlatgan, lekin boshqaruv pultini tark etmagan.']
+          radio: { type: 'lie', text: 'Daniyar 14:12 da maxfiy kanaldan shaxsiy xabar yuborganini tan oldi, ammo 14:20 da ham pultda bo‘lgan.' }
         }
       },
       {
         id: 'ingrid', n: 'Dr. Ingrid Falk', r: 'Bosh biolog',
         av: { bg: '#152928', skin: '#e6c2a8', hair: '#a88f59', coat: '#29403f', acc: 'glasses', gender: 'f', accent: '#63c7a6' },
-        say: '«Gen-bank omboriga tushdan keyin umuman kirmadim. Namunalar taqdiridan bexabarman.»',
+        say: '«Gen-bank omboriga tushdan keyin umuman kirmadim.»',
+        unlocksSpot: 'xat',
         br: {
-          kapsula: ['m', 'Ingrid 13:50 da № 3 namunani ruxsatsiz tekshirib ko‘rgan — chunki unda xato borligidan shubhalangan. 14:20 da laboratoriyada kamerada ko‘ringan.']
+          kapsula: { type: 'lie', text: 'Ingrid 13:50 da № 3 namunani ruxsatsiz tekshirganini tan oldi, 14:20 da esa laboratoriyada kameraga tushgan.' }
         }
       },
       {
-        id: 'lin', n: 'Lin Mei', r: 'Aloqa va tibbiyot ofitseri',
+        id: 'lin', n: 'Lin Mei', r: 'Tibbiyot ofitseri',
         av: { bg: '#132426', skin: '#e2ba9d', hair: '#16181c', coat: '#24383b', acc: 'none', gender: 'f', accent: '#63c7a6' },
-        say: '«14:15 da tibbiyot bo‘limida hisobot yozayotgan edim, hech narsa olmaganman.»',
+        say: '«14:15 da tibbiyot bo‘limida hisobot yozayotgan edim.»',
         br: {
-          daftar: ['m', 'Lin uyqusizlik tufayli o‘ziga 2 ampula tinchlantiruvchi olganini yashirgan. Shlyuzga yaqinlashmagan.']
+          datchik: { type: 'alibi', text: 'Tibbiyot bo‘limi shlyuzdan uch bo‘lim narida, Linning biometrik izi esa u yerda qayd etilmagan.' }
         }
       },
       {
@@ -880,8 +1026,8 @@ const CASES = [
         av: { bg: '#142623', skin: '#8d5d42', hair: '#141210', coat: '#2d3b36', acc: 'helmet', gender: 'm', accent: '#63c7a6' },
         say: '«14:10 dan beri reaktor bo‘limida sovutish quvurlarini tozalayapman. Shlyuzga bormadim.»',
         br: {
-          moy: ['c', 'Shlyuz tutqichidagi sariq reaktor moyi faqat Samning ishchi qo‘lqopida bor! U 14:20 da shlyuzga kirib klapanni ochgan.'],
-          klapan: ['c', 'Klapanni buragan magnit kalit Samning asboblar kamarida yashirilgan holda topildi! Qotil fosh etildi!']
+          moy: { type: 'lie', text: 'Shlyuz tutqichidagi sariq reaktor moyi aynan Samning ishchi qo‘lqopida aniqlandi!' },
+          qasos_sababi: { type: 'lie', text: 'Sam reaktordagi nuqsonni yashirgani uchun tribunalgacha bormaslik maqsadida skafandr klapanini ochgan.' }
         }
       },
       {
@@ -889,61 +1035,78 @@ const CASES = [
         av: { bg: '#162426', skin: '#d8ae90', hair: '#57524b', coat: '#263036', acc: 'cap', gender: 'm', accent: '#63c7a6' },
         say: '«Men kuzatuv modulida Yerdan kelgan buyruqlarni o‘qiyotgan edim.»',
         br: {
-          datchik: ['n', 'Brandtda muhandislik kaliti yo‘q va kuzatuv moduli shlyuzdan ikki bo‘lim narida.']
+          klapan: { type: 'alibi', text: 'Brandtda magnit muhandislik kaliti mavjud emas.' }
         }
       }
     ],
-    outro: 'Bort muhandisi Sam Okoro magnit kalit bilan skafandr klapanini ochgan va № 3 namunani o‘g‘irlagan.'
+    methods: [
+      { id: 'm1', label: 'Magnit kalit bilan skafandr klapanini ochib, shlyuz bosimini tushirish' },
+      { id: 'm2', label: 'Tibbiyot bo‘limidan uyqu dorisi berish' },
+      { id: 'm3', label: 'Mutatsiya shtammi bilan zaharlash' },
+      { id: 'm4', label: 'Aloqa terminalini portlatish' }
+    ],
+    motives: [
+      { id: 'v1', label: 'Gen-bank namunasini qora bozorga sotish' },
+      { id: 'v2', label: 'Reaktordagi halokatli nuqsonni yashirgani fosh bo‘lishidan qochish' },
+      { id: 'v3', label: 'Stansiya boshqaruvini egallash' },
+      { id: 'v4', label: 'Yerga maxfiy xabar yuborish' }
+    ],
+    solution: { killer: 'sam', method: 'm1', motive: 'v2' },
+    outro: 'Bort muhandisi Sam Okoro reaktordagi xavfli nuqsonni yashirganini kapitan bilib qolganidan qo‘rqib, magnit kalit bilan skafandr klapanini ochgan.'
   },
   {
     id: 'alpine',
     code: 'ISH #404-D',
     title: 'Alp Stansiyasi: Muzlagan Iz',
     loc: 'Shveysariya • 3200m balandlikdagi baza',
-    diff: '★★★ Qiyin',
+    diff: '★★★ Mantiqiy',
     headline: 'Professor Veber 23:30 da halok bo‘ldi',
-    brief: 'Qor bo‘roni ostida qolgan bazaning server xonasi -18°C gacha muzlatilgan. Pech oldida erigan karta, polda og‘ir gaz kaliti bor. 14 harakat qoldi.',
-    killer: 'hans',
+    brief: 'Server xonasi -18°C gacha muzlatilgan. Pech oldida erigan karta, polda gaz kaliti bor. Qotil, usul va motivni aniqlang.',
     spots: [
       { id: 'pech', n: 'Temir pech kuli', d: 'Oshxona-zalda', t: 'Kul orasida yarim erigan № 04 raqamli xavfsizlik kartasi qoldig‘i topildi.' },
-      { id: 'kalit', n: 'Og‘ir gaz kaliti', d: 'Server xonasi polida', t: 'Kalit dastasida qizil antifriz dog‘i va barmoq izlari artilgan jun mato tolasi bor.' },
-      { id: 'harorat', n: 'Sovutish pulti logi', d: 'Server devorida', t: '23:25 da sovutish tizimi -18°C ga tushirilgan — bu paytda tashqi antenna uzilgan edi.' },
-      { id: 'qor', n: 'Generator eshigi izi', d: 'Tashqi yo‘lakda', t: '23:20 atrofida kimdir tashqariga chiqib, zaxira generator klapanini buragan.' },
-      { id: 'dori', n: 'Tibbiy javon', d: 'Shifokor xonasida', t: 'Kuchli og‘riq qoldiruvchi flakon bo‘sh, lekin 22:00 da ishlatilgani qayd etilgan.' },
-      { id: 'papka', n: 'Yashirilgan hisobot papkasi', d: 'Muzlik omborida', t: 'Veber yozuvi: «Baza rahbariyati moliyaviy soxtakorlik qilgan, ertaga vertolyotda topshiraman.»' }
+      { id: 'kalit', n: 'Og‘ir gaz kaliti', d: 'Server xonasi polida', t: 'Kalit dastasida qizil antifriz dog‘i va jun mato tolasi bor.' },
+      { id: 'harorat', n: 'Sovutish pulti logi', d: 'Server devorida', t: '23:25 da sovutish tizimi -18°C ga tushirilgan.' },
+      { id: 'qor', n: 'Generator eshigi izi', d: 'Tashqi yo‘lakda', t: '23:20 da kimdir tashqariga chiqib, zaxira generator klapanini buragan.' },
+      { id: 'papka', n: 'Muzlik ombori hisoboti', d: 'Pastki qavatda', locked: true, unlockHint: 'Glyatsiolog Klarani so‘roq qiling', t: 'Veber yozuvi: «Baza komendanti 2 million franklik kamomad qilgan, ertaga vertolyotda topshiraman.»' },
+      { id: 'etik', n: 'Qizil antifriz izi', d: 'Ombor yo‘lagida', locked: true, unlockHint: 'Pech + Gaz kalitini birlashtiring', t: 'Qizil antifriz izi server xonasidan to‘g‘ri komendant omborigacha olib boradi!' }
+    ],
+    combos: [
+      { a: 'pech', b: 'kalit', id: 'komendant_izi', n: '№ 04 karta va antifriz bog‘liqligi', t: 'Pechda eritilgan № 04 karta va gaz kalitidagi antifriz bitta omborga tegishli.', unlocksSpot: 'etik' },
+      { a: 'harorat', b: 'papka', id: 'jinoyat_rejasi', n: 'Muzlatish va kamomad siri', t: 'Qotil moliyaviy jinoyatni yashirish uchun zarbani sovuqdan halok bo‘lgandek ko‘rsatmoqchi bo‘lgan.' }
     ],
     suspects: [
       {
         id: 'marko', n: 'Marko Rossi', r: 'Aloqa muhandisi',
         av: { bg: '#152230', skin: '#d6a684', hair: '#211b17', coat: '#243547', acc: 'glasses', gender: 'm', accent: '#7ab5db' },
-        say: '«Bo‘ron tufayli antenna 23:15 da o‘zi uzilib qoldi. Men aloqa xonasidan chiqmadim.»',
+        say: '«Bo‘ron tufayli antenna 23:15 da o‘zi uzildi. Men xonamdan chiqmadim.»',
         br: {
-          harorat: ['m', 'Marko antennani 23:15 da shaxsiy kripto-tranzaksiya o‘tkazish uchun o‘zi uzgan, lekin server xonasiga kirmagan.']
+          harorat: { type: 'lie', text: 'Marko antennani 23:15 da shaxsiy kripto-tranzaksiya uchun o‘zi uzganini tan oldi, ammo server xonasiga kirmagan.' }
         }
       },
       {
         id: 'klara', n: 'Klara Lind', r: 'Glyatsiolog olima',
         av: { bg: '#182636', skin: '#e6c2a8', hair: '#b89b65', coat: '#2c4157', acc: 'hood', gender: 'f', accent: '#7ab5db' },
-        say: '«Kechqurun muzlik omboriga bormadim, o‘z xonamda maqola yozdim.»',
+        say: '«Kechqurun muzlik omboriga bormadim, o‘z xonamda edim.»',
+        unlocksSpot: 'papka',
         br: {
-          papka: ['m', 'Klara Veber o‘zining ilmiy maqolasini o‘g‘irlaganini bilib, papkani yashirgan. Moliyaviy firibgarlikka aloqasi yo‘q.']
+          papka: { type: 'lie', text: 'Klara o‘zining ilmiy maqolasini qidirib omborga tushganini tan oldi, ammo Veberning moliyaviy papkasini o‘qib ulgurmagan.' }
         }
       },
       {
         id: 'sofiya', n: 'Sofiya Loren', r: 'Ekspeditsiya shifokori',
         av: { bg: '#162433', skin: '#deb497', hair: '#38241e', coat: '#2b3b4a', acc: 'none', gender: 'f', accent: '#7ab5db' },
-        say: '«Dori omborida hamma narsa joyida, kechasi hech kim bezovta qilmadi.»',
+        say: '«23:30 da bemor xonasida navbatchilikda edim.»',
         br: {
-          dori: ['m', 'Sofiya o‘zining eski jarohati og‘rig‘i uchun dori ishlatganini yashirgan. 23:30 da bemor xonasida edi.']
+          kalit: { type: 'alibi', text: 'Sofiyaning qo‘lida og‘ir gaz kalitini ko‘taradigan kuch ham, antifriz izi ham yo‘q.' }
         }
       },
       {
         id: 'hans', n: 'Hans', r: 'Baza komendanti',
         av: { bg: '#14202c', skin: '#cfa07e', hair: '#4a4540', coat: '#23313d', acc: 'hood', gender: 'm', accent: '#7ab5db' },
-        say: '«23:00 dan beri oshxonada pech yonida isinib o‘tirdim. Server xonasi kaliti menda emas edi.»',
+        say: '«23:00 dan beri oshxonada pech yonida o‘tirdim. Server xonasi kaliti menda emas edi.»',
         br: {
-          pech: ['c', 'Pechda erigan № 04 kartasi aynan Hansga biriktirilgan! U Veberni urib, izni yo‘qotish uchun kartani pechga tashlagan.'],
-          kalit: ['c', 'Qizil antifriz dog‘i bor gaz kaliti Hansning omboridan olingan va etigida ham shu iz bor! Qotil fosh etildi!']
+          pech: { type: 'lie', text: 'Pechdagi № 04 karta aynan Hansga biriktirilgani isbotlandi!' },
+          etik: { type: 'lie', text: 'Etigidagi qizil antifriz va gaz kalitidagi jun tolasi Hansning kurtkasiga 100% mos tushdi!' }
         }
       },
       {
@@ -951,11 +1114,24 @@ const CASES = [
         av: { bg: '#162330', skin: '#c99875', hair: '#29211b', coat: '#2a3947', acc: 'cap', gender: 'm', accent: '#7ab5db' },
         say: '«23:20 da generatorni tekshirdim, keyin darhol yotoqxonaga kirdim.»',
         br: {
-          qor: ['n', 'Tomas chindan ham 23:20 da generatorni sozlagan — bu uning alibisini tasdiqlaydi.']
+          qor: { type: 'alibi', text: 'Tomas chindan ham 23:20 da generatorni sozlagan — bu uning alibisini tasdiqlaydi.' }
         }
       }
     ],
-    outro: 'Baza komendanti Hans moliyaviy kamomad fosh bo‘lishidan qo‘rqib, Veberni gaz kaliti bilan urgan va sovutish tizimini yoqib qo‘ygan.'
+    methods: [
+      { id: 'm1', label: 'Og‘ir gaz kaliti bilan urib, sovutish tizimini -18°C ga tushirish' },
+      { id: 'm2', label: 'Tashqariga qor bo‘roniga chiqarib yuborish' },
+      { id: 'm3', label: 'Dori bilan uxlatib qo‘yish' },
+      { id: 'm4', label: 'Generator gazidan zaharlash' }
+    ],
+    motives: [
+      { id: 'v1', label: 'Ilmiy maqola muallifligini tortib olish' },
+      { id: 'v2', label: '2 million franklik moliyaviy kamomad fosh bo‘lishining oldini olish' },
+      { id: 'v3', label: 'Kripto-tranzaksiya sirini yashirish' },
+      { id: 'v4', label: 'Vertolyot parvozini kechiktirish' }
+    ],
+    solution: { killer: 'hans', method: 'm1', motive: 'v2' },
+    outro: 'Baza komendanti Hans 2 million franklik kamomad fosh bo‘lishidan qo‘rqib, Veberni gaz kaliti bilan urgan, sovutish tizimini -18°C ga tushirgan va o‘z kartasini pechda eritib yuborgan.'
   },
   {
     id: 'cairo',
@@ -964,48 +1140,52 @@ const CASES = [
     loc: 'Misr • Yopiq qo‘lyozmalar zali',
     diff: '★★☆ O‘rta',
     headline: 'Kurator Mansur 01:10 da halok bo‘ldi',
-    brief: 'Tunda yopilgan muzey zalida lazer signali 60 soniyaga o‘chirilgan, vitrinadagi «Ra papirus»i g‘oyib bo‘lgan. Eshiklar ochilguncha 14 harakat bor.',
-    killer: 'samira',
+    brief: 'Tungi muzey zalida vitrinadagi «Ra papirus»i g‘oyib bo‘lgan, kurator esa sarkofag yonida halok bo‘lgan. Qotil, usul va motivni aniqlang.',
     spots: [
-      { id: 'lazer', n: 'Lazer nazorati logi', d: 'Qo‘riqlash pultida', t: '01:08 da zal lazeri 60 soniyaga o‘chirilgan — tizimga ichki texnik parol bilan kirilgan.' },
-      { id: 'vitrina', n: 'Singan shisha vitrina', d: 'Sarkofag yonida', t: 'Shisha tashqaridan emas, ichki qulfi ochilgandan keyin ehtiyotsizlik bilan tushirib sindirilgan.' },
-      { id: 'qum', n: 'Sariq qum va mum tomchisi', d: 'Vitrina yonida', t: 'Papirus yotgan joyda sariq sahro qumi va maxsus restavratsiya mumi qolgan.' },
-      { id: 'lupa', n: 'Stol ustidagi lupa va siyoh', d: 'Kurator stolida', t: 'To‘kilgan qora siyoh yonida tarjima qog‘ozining burchagi ataylab yirtib olingan.' },
-      { id: 'jurnal', n: 'Tungi kirish jurnali', d: 'Asosiy eshikda', t: '00:50 da tashqi mehmon chiqib ketgan deb yozilgan, lekin imzo soxtalashtirilgan.' },
-      { id: 'kamera', n: 'Ichki hovli kamerasi', d: 'Orqa yo‘lakda', t: '01:14 da ichki hovli tomondan soyali shaxs o‘tgan, qo‘lida silindr g‘ilof bor.' }
+      { id: 'lazer', n: 'Lazer nazorati logi', d: 'Qo‘riqlash pultida', t: '01:08 da zal lazeri 60 soniyaga ichki texnik parol bilan o‘chirilgan.' },
+      { id: 'vitrina', n: 'Singan shisha vitrina', d: 'Sarkofag yonida', t: 'Vitrina tashqaridan buzilmagan — ichki qulfi ochilgandan keyin ehtiyotsizlik bilan tushirib sindirilgan.' },
+      { id: 'qum', n: 'Maxsus mum tomchisi', d: 'Vitrina yonida', t: 'Papirus o‘rnida sariq sahro qumi va faqat restavratsiyada ishlatiladigan asal mumi qolgan.' },
+      { id: 'jurnal', n: 'Tungi kirish jurnali', d: 'Asosiy eshikda', t: '00:50 da tashqi mehmon chiqib ketgan deb soxta imzo qo‘yilgan.' },
+      { id: 'kamera', n: 'Ichki hovli kamerasi', d: 'Orqa yo‘lakda', locked: true, unlockHint: 'Qo‘riqchi Amirni so‘roq qiling', t: '01:14 da orqa yo‘lakdan silindr g‘ilof ko‘targan ayol silueti o‘tgan.' },
+      { id: 'soxta', n: 'Yashirin soxta papirus', d: 'Restavratsiya tortmasida', locked: true, unlockHint: 'Vitrina + Mum tomchisini birlashtiring', t: 'Asl Ra papirusining aniq nusxasi tayyorlab qo‘yilgan!' }
+    ],
+    combos: [
+      { a: 'vitrina', b: 'qum', id: 'almashtirish', n: 'Soxta nusxaga almashtirish izi', t: 'Vitrina qulfini biladigan va restavratsiya mumini ishlatadigan shaxs asl papirusni nusxasi bilan almashtirmoqchi bo‘lgan.', unlocksSpot: 'soxta' },
+      { a: 'kamera', b: 'soxta', id: 'ogri_isboti', n: 'Silindr g‘ilof va soxta nusxa', t: '01:14 da hovlidan chiqqan shaxs asl papirusni g‘ilofda olib chiqib ketgan.' }
     ],
     suspects: [
       {
         id: 'amir', n: 'Amir', r: 'Tungi qo‘riqchi',
         av: { bg: '#261d13', skin: '#c4916e', hair: '#191512', coat: '#1e2730', acc: 'cap', gender: 'm' },
-        say: '«00:50 da mehmonni kuzatib qo‘ydim va asosiy darvozadan bir qadam ham jilmadim.»',
+        say: '«00:50 da mehmonni kuzatib qo‘ydim va asosiy darvozadan jilmadim.»',
+        unlocksSpot: 'kamera',
         br: {
-          jurnal: ['m', 'Amir pora evaziga bir jurnalistni tunda suratga olishga kiritgan va jurnalni soxtalashtirgan. Qotillikda ishtiroki yo‘q.']
+          jurnal: { type: 'lie', text: 'Amir bir fotografni tunda suratga olishga kiritganini tan oldi, ammo zalga kirmagan.' }
         }
       },
       {
         id: 'laylo', n: 'Laylo Haddod', r: 'Misrshunos olima',
         av: { bg: '#291f14', skin: '#d8a886', hair: '#1d1613', coat: '#3b2d22', acc: 'glasses', gender: 'f' },
-        say: '«Men kutubxonada edim, kurator stoliga kechasi yaqinlashmadim.»',
+        say: '«Men kutubxonada edim, vitrinaga yaqinlashmadim.»',
         br: {
-          lupa: ['m', 'Laylo papirus tarjimasidagi o‘z ilmiy xatosini yashirish uchun qog‘oz burchagini yirtib olgan, lekin vitrinaga tegmagan.']
+          qum: { type: 'alibi', text: 'Laylo kimyoviy restavratsiya mumi bilan ishlamaydi.' }
         }
       },
       {
         id: 'karim', n: 'Karim Nossir', r: 'Xavfsizlik muhandisi',
         av: { bg: '#241b12', skin: '#cca07e', hair: '#1c1815', coat: '#263038', acc: 'none', gender: 'm' },
-        say: '«Lazer tizimi tunda avtomatik ishlagan, men texnik xonada uxlab qolganman.»',
+        say: '«Lazer tizimi tunda avtomatik ishlagan, men tizimga tegmadim.»',
         br: {
-          lazer: ['m', 'Karim 01:08 da tizimni qayta yuklagan — chunki o‘zining kechikib kelganini logdan o‘chirmoqchi bo‘lgan. U vitrinani ochmagan.']
+          lazer: { type: 'lie', text: 'Karim 01:08 da kechikib kelganini logdan o‘chirish uchun tizimni qayta yuklaganini tan oldi — bilmasdan o‘g‘riga 60 soniya ochib bergan!' }
         }
       },
       {
         id: 'samira', n: 'Samira', r: 'Bosh restavrator',
         av: { bg: '#2b2014', skin: '#cfa07e', hair: '#211714', coat: '#453121', acc: 'glasses', gender: 'f' },
-        say: '«00:30 da restavratsiya xonasini yopib, muzeydan chiqib ketganman.»',
+        say: '«00:30 da ustaxonani yopib, muzeydan chiqib ketganman.»',
         br: {
-          qum: ['c', 'Vitrinadagi maxsus restavratsiya mumi faqat Samiraning ustaxonasida tayyorlanadi! U papirusni soxtasiga almashtirayotganda kurator kelib qolgan.'],
-          kamera: ['c', 'Hovli kamerasidagi silindr g‘ilof Samiraning sumkasidan asl papirus bilan birga topildi! Qotil fosh etildi!']
+          qum: { type: 'lie', text: 'Vitrinadagi asal mumi faqat Samiraning shaxsiy retsepti bilan tayyorlanishi aniqlandi!' },
+          ogri_isboti: { type: 'lie', text: 'Hovli kamerasidagi silindr g‘ilof Samiraning sumkasidan asl papirus bilan birga topildi.' }
         }
       },
       {
@@ -1013,40 +1193,273 @@ const CASES = [
         av: { bg: '#241c14', skin: '#e2ba9d', hair: '#5c5349', coat: '#2c2623', acc: 'fedora', gender: 'm' },
         say: '«Men 00:50 da mehmonxonaga qaytganman, tunda muzeyda emasdim.»',
         br: {
-          vitrina: ['n', 'Artur vitrina ichki qulfi kodini bilmaydi — u tashqarida kutib turgan, xolos.']
+          vitrina: { type: 'alibi', text: 'Artur vitrina ichki qulfi kodini bilmaydi.' }
         }
       }
     ],
-    outro: 'Bosh restavrator Samira asl Ra papirusini nusxasiga almashtirayotganda kurator Mansur ustidan chiqib qolgan.'
+    methods: [
+      { id: 'm1', label: 'Asl papirusni soxtasiga almashtirayotganda ustidan chiqqan kuratorni sarkofagga urish' },
+      { id: 'm2', label: 'Lazer nuri bilan jarohatlash' },
+      { id: 'm3', label: 'Siyohga zahar qo‘shish' },
+      { id: 'm4', label: 'Asosiy darvoza oldida otib ketish' }
+    ],
+    motives: [
+      { id: 'v1', label: 'Asl «Ra papirus»ini soxtasiga almashtirib, kolleksionerga yashirincha sotish' },
+      { id: 'v2', label: 'Ilmiy tarjima xatosini yashirish' },
+      { id: 'v3', label: 'Qo‘riqchilik lavozimini egallash' },
+      { id: 'v4', label: 'Muzey byudjetini o‘zlashtirish' }
+    ],
+    solution: { killer: 'samira', method: 'm1', motive: 'v1' },
+    outro: 'Bosh restavrator Samira asl Ra papirusini nusxasiga almashtirayotganda kurator Mansur ustidan chiqib qolgan. Samira uni sarkofagga itarib yuborib, asl papirusni g‘ilofda olib chiqib ketgan.'
   }
 ];
 
-// ============ 4. O‘YIN HOLATI VA MANTIQI ============
-const AP0 = 14;
+// ============ 4. MULTIPLAYER (PEERJS P2P) VA O‘YIN HOLATI ============
 const $ = (s) => document.querySelector(s);
 const E = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 let curCase = null;
 let ended = false;
-let pendingAccuseId = null;
-const st = { ap: AP0, found: [], asked: {}, logs: {}, out: {}, caught: {} };
+let st = {
+  ap: 12,
+  maxAp: 12,
+  found: [],
+  synth: [], // { id, n, t }
+  unlockedSpots: [],
+  asked: {},
+  logs: {},
+  strikes: {}, // suspectId -> wrong confrontation count (2 = blocked)
+  chat: []
+};
 
+const net = {
+  mode: 'solo', // 'solo' | 'host' | 'guest'
+  peer: null,
+  code: '',
+  myName: 'Detektiv-1',
+  conns: [], // host connections
+  hostConn: null, // guest connection
+  players: []
+};
+
+function getMyName() {
+  const val = ($('#player-name')?.value || '').trim();
+  return val || (net.mode === 'guest' ? 'Detektiv-2' : 'Detektiv-1');
+}
+
+function genCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+
+function updateLobbyUI() {
+  const lp = $('#lobby-panel');
+  const stEl = $('#mp-status');
+  if (net.mode === 'solo') {
+    lp.classList.add('hidden');
+    stEl.textContent = 'Hozirgi rejim: Yolg‘iz tergov (Solo)';
+    return;
+  }
+  lp.classList.remove('hidden');
+  $('#display-room-code').textContent = net.code;
+  $('#lobby-players').innerHTML = net.players.map((p) => `<span class="p-chip">🕵️ ${E(p.name)}</span>`).join('');
+  if (net.mode === 'host') {
+    stEl.textContent = `Xona faol (${net.players.length} o‘yinchi ulandi). Pastdan ishni tanlang!`;
+    $('#lobby-hint').textContent = 'Xona egasi pastdan biror ishni tanlashi bilan hamma o‘yinchilar o‘yinga kiradi.';
+  } else {
+    stEl.textContent = `Xonaga ulandingiz (${net.code}). Xona egasi ishni boshlashini kuting...`;
+    $('#lobby-hint').textContent = 'Xona egasi ishni tanlagan zahoti tergov ekrani avtomatik ochiladi.';
+  }
+}
+
+function broadcastState(toastText = '') {
+  if (net.mode !== 'host') return;
+  const payload = {
+    type: 'SYNC',
+    caseId: curCase ? curCase.id : null,
+    ended,
+    st,
+    players: net.players,
+    toast: toastText
+  };
+  net.conns.forEach((c) => { if (c.open) c.send(payload); });
+}
+
+function handleIncomingData(data, fromConn) {
+  if (!data || typeof data !== 'object') return;
+
+  if (net.mode === 'host') {
+    if (data.type === 'HELLO') {
+      const pName = String(data.name || 'Sherik').slice(0, 16);
+      net.players.push({ id: fromConn.peer, name: pName });
+      updateLobbyUI();
+      broadcastState(`${pName} xonaga qo‘shildi!`);
+    } else if (data.type === 'ACTION' && curCase && !ended) {
+      applyGameAction(data.action, data.payload, data.sender || 'Sherik');
+    } else if (data.type === 'CHAT' && curCase) {
+      pushChat(data.sender || 'Sherik', data.text, false);
+    }
+  } else if (net.mode === 'guest') {
+    if (data.type === 'SYNC') {
+      net.players = data.players || net.players;
+      updateLobbyUI();
+      if (data.caseId && (!curCase || curCase.id !== data.caseId)) {
+        curCase = CASES.find((c) => c.id === data.caseId) || CASES[0];
+        ended = false;
+        openGameScreen();
+      }
+      if (data.st) {
+        st = data.st;
+        renderGame();
+      }
+      if (data.toast) showToast(data.toast);
+    } else if (data.type === 'END') {
+      curCase = CASES.find((c) => c.id === data.caseId) || curCase;
+      st = data.st || st;
+      renderEndScreen(data.warrant, data.win);
+    }
+  }
+}
+
+function createRoom() {
+  if (typeof Peer === 'undefined') {
+    $('#mp-status').textContent = 'Xato: PeerJS kutubxonasi yuklanmadi (internetni tekshiring).';
+    return;
+  }
+  leaveRoom(true);
+  net.myName = getMyName();
+  net.code = genCode();
+  $('#mp-status').textContent = 'Xona yaratilmoqda...';
+
+  const peer = new Peer('case404-uz-' + net.code);
+  net.peer = peer;
+
+  peer.on('open', () => {
+    net.mode = 'host';
+    net.players = [{ id: peer.id, name: net.myName }];
+    updateLobbyUI();
+    beep(480, 0.1);
+  });
+
+  peer.on('connection', (conn) => {
+    net.conns.push(conn);
+    conn.on('data', (d) => handleIncomingData(d, conn));
+    conn.on('close', () => {
+      net.conns = net.conns.filter((x) => x !== conn);
+      net.players = net.players.filter((p) => p.id !== conn.peer);
+      updateLobbyUI();
+      broadcastState('O‘yinchilardan biri uzildi.');
+    });
+  });
+
+  peer.on('error', (err) => {
+    $('#mp-status').textContent = 'Ulanish xatosi: ' + (err.type || 'qayta urining');
+  });
+}
+
+function joinRoom() {
+  const code = ($('#join-code').value || '').trim().toUpperCase();
+  if (code.length !== 4) {
+    $('#mp-status').textContent = '4 xonali xona kodini kiriting!';
+    return;
+  }
+  if (typeof Peer === 'undefined') {
+    $('#mp-status').textContent = 'Xato: PeerJS kutubxonasi yuklanmadi.';
+    return;
+  }
+  leaveRoom(true);
+  net.myName = getMyName();
+  net.code = code;
+  $('#mp-status').textContent = `${code} xonasiga ulanmoqda...`;
+
+  const peer = new Peer();
+  net.peer = peer;
+
+  peer.on('open', () => {
+    const conn = peer.connect('case404-uz-' + code, { reliable: true });
+    net.hostConn = conn;
+    conn.on('open', () => {
+      net.mode = 'guest';
+      net.players = [{ id: peer.id, name: net.myName }];
+      conn.send({ type: 'HELLO', name: net.myName });
+      updateLobbyUI();
+      beep(520, 0.1);
+    });
+    conn.on('data', (d) => handleIncomingData(d, conn));
+    conn.on('close', () => {
+      $('#mp-status').textContent = 'Xona egasi bilan aloqa uzildi.';
+      net.mode = 'solo';
+      updateLobbyUI();
+    });
+  });
+
+  peer.on('error', () => {
+    $('#mp-status').textContent = 'Xona topilmadi yoki kod xato.';
+  });
+}
+
+function leaveRoom(silent = false) {
+  try { if (net.peer) net.peer.destroy(); } catch (_) {}
+  net.peer = null;
+  net.conns = [];
+  net.hostConn = null;
+  net.players = [];
+  net.mode = 'solo';
+  net.code = '';
+  if (!silent) updateLobbyUI();
+}
+
+// ============ 5. O‘YIN MEXANIKASI ============
 function getBest(caseId) {
-  try { return +localStorage.getItem('c404_best_' + caseId) || 0; } catch (_) { return 0; }
+  try { return +localStorage.getItem('c404_v2_best_' + caseId) || 0; } catch (_) { return 0; }
 }
 function setBest(caseId, score) {
   try {
-    const prev = getBest(caseId);
-    if (score > prev) localStorage.setItem('c404_best_' + caseId, String(score));
+    if (score > getBest(caseId)) localStorage.setItem('c404_v2_best_' + caseId, String(score));
   } catch (_) {}
 }
 
+function showToast(msg) {
+  if (!msg) return;
+  const el = $('#toast-feed');
+  el.textContent = '📡 ' + msg;
+  el.classList.remove('hidden');
+}
+
+function pushChat(sender, text, isSys = false) {
+  const clean = String(text || '').trim().slice(0, 180);
+  if (!clean) return;
+  st.chat.push({ sender, text: clean, sys: isSys });
+  if (st.chat.length > 40) st.chat.shift();
+  renderChat();
+  if (net.mode === 'host') broadcastState();
+}
+
+function renderChat() {
+  const box = $('#chat-log');
+  if (!box) return;
+  box.innerHTML = st.chat.length
+    ? st.chat.map((m) => m.sys
+        ? `<div class="chat-msg sys">• ${E(m.text)}</div>`
+        : `<div class="chat-msg"><b>${E(m.sender)}:</b> ${E(m.text)}</div>`
+      ).join('')
+    : '<div class="chat-msg sys">Sheriklar bilan topilgan dalillarni shu yerda muhokama qiling...</div>';
+  box.scrollTop = box.scrollHeight;
+}
+
 function renderHome() {
+  curCase = null;
   $('#intro').classList.remove('hidden');
   $('#game').classList.add('hidden');
   $('#end').classList.add('hidden');
+  updateLobbyUI();
+
   $('#cases-grid').innerHTML = CASES.map((c) => {
     const best = getBest(c.id);
+    const disabledAttr = net.mode === 'guest' ? 'disabled' : '';
+    const btnLabel = net.mode === 'guest' ? 'Xona egasi tanlaydi...' : 'Ishni ochish';
     return `
       <article class="case-card">
         <div class="case-thumb">${makeSceneArt(c.id)}</div>
@@ -1054,13 +1467,13 @@ function renderHome() {
           <div>
             <div class="case-meta">
               <span>${E(c.code)} · ${E(c.diff)}</span>
-              <span class="case-badge ${best ? 'solved' : ''}">${best ? `OCHILGAN (${best} harakat)` : 'OCHILMAGAN'}</span>
+              <span class="case-badge ${best ? 'solved' : ''}">${best ? `YOPILGAN (${best} harakat)` : 'OCHILMAGAN'}</span>
             </div>
             <h3>${E(c.title)}</h3>
             <p class="case-loc">${E(c.loc)}</p>
             <p class="case-desc">${E(c.brief)}</p>
           </div>
-          <button class="btn" data-open-case="${c.id}" type="button">Ishni ochish</button>
+          <button type="button" class="btn" data-open-case="${c.id}" ${disabledAttr}>${btnLabel}</button>
         </div>
       </article>
     `;
@@ -1068,78 +1481,212 @@ function renderHome() {
 }
 
 function startCase(caseId) {
+  if (net.mode === 'guest') return;
   curCase = CASES.find((c) => c.id === caseId) || CASES[0];
   ended = false;
-  pendingAccuseId = null;
-  st.ap = AP0;
-  st.found = [];
-  st.asked = {};
-  st.logs = {};
-  st.out = {};
-  st.caught = {};
+  const totalAp = net.mode === 'host' ? 12 + Math.min(8, (net.players.length - 1) * 4) : 12;
 
+  st = {
+    ap: totalAp,
+    maxAp: totalAp,
+    found: [],
+    synth: [],
+    unlockedSpots: [],
+    asked: {},
+    logs: {},
+    strikes: {},
+    chat: [{ sender: 'Tizim', text: `Tergov boshlandi! Jamoa uchun ${totalAp} harakat ajratildi.`, sys: true }]
+  };
+
+  openGameScreen();
+  renderGame();
+  if (net.mode === 'host') broadcastState(`Xona egasi "${curCase.title}" ishini boshladi!`);
+}
+
+function openGameScreen() {
   $('#intro').classList.add('hidden');
   $('#end').classList.add('hidden');
   $('#game').classList.remove('hidden');
+  $('#toast-feed').classList.add('hidden');
 
   $('#scene-art').innerHTML = makeSceneArt(curCase.id);
-  $('#case-code-label').textContent = curCase.code;
+  $('#case-code-label').textContent = curCase.code + (net.code ? ` · XONA: ${net.code}` : '');
   $('#case-loc-label').textContent = curCase.loc;
   $('#case-headline').textContent = curCase.headline;
   $('#case-brief').textContent = curCase.brief;
 
   const notesEl = $('#case-notes');
-  try { notesEl.value = localStorage.getItem('c404_notes_' + curCase.id) || ''; } catch (_) { notesEl.value = ''; }
-
-  beep(360, 0.08);
-  renderGame();
+  try { notesEl.value = localStorage.getItem('c404_v2_notes_' + curCase.id) || ''; } catch (_) { notesEl.value = ''; }
   window.scrollTo(0, 0);
 }
 
-function spendAp(n) {
-  st.ap = Math.max(0, st.ap - n);
+function getAllEvidenceList() {
+  if (!curCase) return [];
+  const base = st.found.map((id) => {
+    const sp = curCase.spots.find((x) => x.id === id);
+    return { id: sp.id, n: sp.n, t: sp.t, isSynth: false };
+  });
+  const syn = st.synth.map((x) => ({ id: x.id, n: x.n, t: x.t, isSynth: true }));
+  return [...base, ...syn];
+}
+
+function dispatchAction(action, payload) {
+  if (ended || !curCase) return;
+  const sender = getMyName();
+  if (net.mode === 'guest' && net.hostConn?.open) {
+    net.hostConn.send({ type: 'ACTION', action, payload, sender });
+    return;
+  }
+  applyGameAction(action, payload, sender);
+}
+
+function applyGameAction(action, payload, sender) {
+  if (ended || !curCase) return;
+  let toast = '';
+
+  if (action === 'spot') {
+    const sp = curCase.spots.find((x) => x.id === payload.spotId);
+    const isUnlocked = !sp.locked || st.unlockedSpots.includes(sp.id);
+    if (!sp || !isUnlocked || st.found.includes(sp.id) || st.ap < 1) return;
+    st.found.push(sp.id);
+    st.ap -= 1;
+    beep(310, 0.05);
+    toast = `${sender} «${sp.n}» nuqtasini tekshirdi (-1 harakat).`;
+    pushChat('Tizim', toast, true);
+  } else if (action === 'ask') {
+    const s = curCase.suspects.find((x) => x.id === payload.susId);
+    if (!s || st.asked[s.id] || st.ap < 1) return;
+    st.asked[s.id] = true;
+    st.ap -= 1;
+    if (s.unlocksSpot && !st.unlockedSpots.includes(s.unlocksSpot)) {
+      st.unlockedSpots.push(s.unlocksSpot);
+    }
+    beep(260, 0.05);
+    toast = `${sender} ${s.n}ni so‘roq qildi (-1 harakat).`;
+    pushChat('Tizim', toast, true);
+  } else if (action === 'combine') {
+    const { a, b } = payload;
+    if (!a || !b || a === b || st.ap < 1) return;
+    const recipe = curCase.combos.find((c) => (c.a === a && c.b === b) || (c.a === b && c.b === a));
+    st.ap -= 1;
+    if (recipe && !st.synth.some((x) => x.id === recipe.id)) {
+      st.synth.push({ id: recipe.id, n: recipe.n, t: recipe.t });
+      if (recipe.unlocksSpot && !st.unlockedSpots.includes(recipe.unlocksSpot)) {
+        st.unlockedSpots.push(recipe.unlocksSpot);
+      }
+      beep(520, 0.12, 'sine');
+      toast = `${sender} yangi xulosa chiqardi: «${recipe.n}»!`;
+      pushChat('Tizim', toast, true);
+    } else {
+      beep(170, 0.12, 'sawtooth');
+      toast = `${sender} birlashtirgan dalillar bog‘lanmadi (-1 harakat).`;
+      pushChat('Tizim', toast, true);
+    }
+  } else if (action === 'confront') {
+    const { susId, evId } = payload;
+    const s = curCase.suspects.find((x) => x.id === susId);
+    if (!s || (st.strikes[susId] || 0) >= 2) return;
+    const already = (st.logs[susId] || []).some((l) => l.e === evId);
+    if (already) return;
+
+    const hit = s.br[evId];
+    st.logs[susId] = st.logs[susId] || [];
+
+    if (hit) {
+      st.logs[susId].push({ e: evId, k: hit.type, t: hit.text });
+      if (hit.unlocksSpot && !st.unlockedSpots.includes(hit.unlocksSpot)) {
+        st.unlockedSpots.push(hit.unlocksSpot);
+      }
+      beep(490, 0.11, 'sine');
+      toast = `${sender} ${s.n}ning ko‘rsatmasini dalil bilan tekshirdi (0 harakat).`;
+      pushChat('Tizim', toast, true);
+    } else {
+      st.strikes[susId] = (st.strikes[susId] || 0) + 1;
+      st.ap = Math.max(0, st.ap - 2);
+      const lockedOut = st.strikes[susId] >= 2;
+      st.logs[susId].push({
+        e: evId,
+        k: 'no',
+        t: lockedOut
+          ? 'Dalil mos kelmadi (-2 harakat)! Gumondor asabiylashib, boshqa savollarga javob bermasligini aytdi.'
+          : 'Bu dalil uning gapiga zid kelmadi. Noto‘g‘ri yuzlashtirish uchun -2 harakat jarima!'
+      });
+      beep(150, 0.2, 'sawtooth', 0.08);
+      toast = `${sender} xato dalil ko‘rsatdi (-2 harakat jarima)!`;
+      pushChat('Tizim', toast, true);
+    }
+  } else if (action === 'finish') {
+    evaluateWarrant(payload.warrant);
+    return;
+  }
+
   renderGame();
+  if (toast) showToast(toast);
+  if (net.mode === 'host') broadcastState(toast);
+
   if (st.ap <= 0 && !ended) {
-    setTimeout(() => { if (!ended) finish(null); }, 650);
+    setTimeout(() => {
+      if (!ended) {
+        alert('Harakatlar tugadi! Endi hozirgacha to‘plangan dalillar asosida yakuniy Ayblov Orderini to‘ldirishingiz shart.');
+        openWarrantModal();
+      }
+    }, 500);
   }
 }
 
 function renderGame() {
   if (!curCase) return;
-  $('#ap-num').textContent = st.ap;
-  $('#pips').innerHTML = Array.from({ length: AP0 }, (_, i) => `<i class="pip ${i < st.ap ? '' : 'off'}"></i>`).join('');
-  $('#hint').textContent = st.ap <= 3 ? 'Vaqt tugamoqda!' : '';
+  $('#ap-num').textContent = `${st.ap} / ${st.maxAp}`;
+  $('#pips').innerHTML = Array.from({ length: st.maxAp }, (_, i) => `<i class="pip ${i < st.ap ? '' : 'off'}"></i>`).join('');
+  $('#hint').textContent = st.ap <= 3 ? '⚠️ Harakat kam qoldi!' : '';
 
   $('#hot').innerHTML = curCase.spots.map((s) => {
     const done = st.found.includes(s.id);
+    const unlocked = !s.locked || st.unlockedSpots.includes(s.id);
+    if (!unlocked) {
+      return `<button type="button" class="locked" disabled>
+        <b>🔒 Yashirin nuqta</b>
+        <span>Ochish sharti: ${E(s.unlockHint || 'Boshqa dalilni toping')}</span>
+      </button>`;
+    }
     return `<button type="button" class="${done ? 'done' : ''}" data-s="${s.id}" ${done || st.ap <= 0 ? 'disabled' : ''}>
       <b>${E(s.n)}</b>
       <span>${done ? '✓ Tekshirildi' : E(s.d) + ' · 1 harakat'}</span>
     </button>`;
   }).join('');
 
-  $('#ev-count').textContent = `${st.found.length} / ${curCase.spots.length}`;
-  $('#tray').innerHTML = st.found.length
-    ? st.found.map((id) => {
-        const sp = curCase.spots.find((x) => x.id === id);
-        return `<div class="ev"><b>${E(sp.n)}:</b> ${E(sp.t)}</div>`;
-      }).join('')
+  const evList = getAllEvidenceList();
+  $('#ev-count').textContent = `${st.found.length} / ${curCase.spots.length} dalil (+${st.synth.length} xulosa)`;
+  $('#tray').innerHTML = evList.length
+    ? evList.map((ev) => `<div class="ev ${ev.isSynth ? 'synth' : ''}"><b>${ev.isSynth ? '🧪 ' : ''}${E(ev.n)}:</b> ${E(ev.t)}</div>`).join('')
     : '<span style="color:var(--mute);font-size:.9rem;">Hali dalil topilmadi. Yuqoridagi nuqtalardan birini tekshiring.</span>';
 
+  // Laboratoriya selectlarini yangilash
+  const opts = '<option value="">Dalilni tanlang...</option>' + evList.map((ev) => `<option value="${ev.id}">${E(ev.n)}</option>`).join('');
+  const prevA = $('#comb-a').value;
+  const prevB = $('#comb-b').value;
+  $('#comb-a').innerHTML = opts;
+  $('#comb-b').innerHTML = opts;
+  if (evList.some((x) => x.id === prevA)) $('#comb-a').value = prevA;
+  if (evList.some((x) => x.id === prevB)) $('#comb-b').value = prevB;
+  $('#btn-combine').disabled = evList.length < 2 || st.ap <= 0;
+
+  // Gumondorlar
   $('#sus').innerHTML = curCase.suspects.map((s) => {
     const asked = Boolean(st.asked[s.id]);
-    const isOut = Boolean(st.out[s.id]);
-    const isCaught = Boolean(st.caught[s.id]);
+    const strikes = st.strikes[s.id] || 0;
+    const blocked = strikes >= 2;
     const logs = st.logs[s.id] || [];
+    const hasLie = logs.some((l) => l.k === 'lie');
 
-    let stLabel = 'SO‘ROQ QILINMAGAN';
-    let stCls = '';
-    if (isCaught) { stLabel = 'QOTIL FOSH ETILDI!'; stCls = 'killer'; }
-    else if (isOut) { stLabel = 'OQLANGAN ✓'; stCls = 'cleared'; }
-    else if (asked) { stLabel = 'SO‘ROQ QILINDI'; stCls = 'asked'; }
+    let badge = 'SO‘ROQ QILINMAGAN';
+    let bCls = '';
+    if (blocked) { badge = 'GAPIRMAYDI (2 XATO)'; bCls = 'blocked'; }
+    else if (hasLie) { badge = 'YOLG‘ON TUTILDI'; bCls = 'lie'; }
+    else if (asked) { badge = 'SO‘ROQ QILINDI'; bCls = 'asked'; }
 
     return `
-      <div class="sus ${isOut ? 'out' : ''} ${isCaught ? 'caught' : ''}">
+      <div class="sus ${blocked ? 'blocked' : ''}">
         <div class="sus-top">
           <div class="avatar-box">${makeAvatar(s.av)}</div>
           <div class="sus-info">
@@ -1148,7 +1695,7 @@ function renderGame() {
                 <h3>${E(s.n)}</h3>
                 <div class="role">${E(s.r)}</div>
               </div>
-              <span class="pill-status ${stCls}">${stLabel}</span>
+              <span class="pill-status ${bCls}">${badge}</span>
             </div>
           </div>
         </div>
@@ -1157,166 +1704,185 @@ function renderGame() {
 
         ${logs.map((l) => `
           <div class="log ${l.k}">
-            <span class="stamp ${l.k === 'm' ? 'm' : ''} ${l.k === 'n' || l.k === 'no' ? 'hidden' : ''}">
-              ${l.k === 'c' ? 'OG‘IR YOLG‘ON' : 'YENGIL YOLG‘ON'}
+            <span class="stamp ${l.k}">
+              ${l.k === 'lie' ? 'YOLG‘ON ANIQLANDI' : l.k === 'alibi' ? 'ALIBI / MA’LUMOT' : 'XATO DALIL (-2)'}
             </span>${E(l.t)}
           </div>
         `).join('')}
 
         <div class="row">
           ${asked
-            ? `<button type="button" class="btn ghost" data-c="${s.id}" ${st.found.length && st.ap > 0 ? '' : 'disabled'}>Dalil bilan yuzlashtirish · 1</button>
-               <button type="button" class="btn ${isCaught ? 'danger' : ''}" data-a="${s.id}" ${st.ap > 0 ? '' : 'disabled'}>Ayblash</button>`
-            : `<button type="button" class="btn ghost" data-q="${s.id}" ${st.ap > 0 ? '' : 'disabled'}>So‘roq qilish · 1</button>`}
+            ? `<button type="button" class="btn ghost" data-c="${s.id}" ${evList.length && !blocked ? '' : 'disabled'}>
+                 ${blocked ? 'Aloqa uzildi' : `Dalil bilan yuzlashtirish (${2 - strikes} imkoniyat)`}
+               </button>`
+            : `<button type="button" class="btn ghost" data-q="${s.id}" ${st.ap > 0 ? '' : 'disabled'}>So‘roq qilish · 1 harakat</button>`}
         </div>
       </div>
     `;
   }).join('');
+
+  renderChat();
 }
 
-function openConfront(suspectId) {
-  const s = curCase.suspects.find((x) => x.id === suspectId);
-  if (!s) return;
-  $('#dt').textContent = `${s.n}: qaysi dalil bilan yuzlashtirasiz?`;
-  const usedSet = new Set((st.logs[suspectId] || []).map((l) => l.e));
+function openConfront(susId) {
+  const s = curCase.suspects.find((x) => x.id === susId);
+  if (!s || (st.strikes[susId] || 0) >= 2) return;
+  const evList = getAllEvidenceList();
+  const usedSet = new Set((st.logs[susId] || []).map((l) => l.e));
 
-  $('#dl').innerHTML = st.found.map((fid) => {
-    const sp = curCase.spots.find((x) => x.id === fid);
-    const used = usedSet.has(fid);
-    return `<button type="button" class="pick ${used ? 'used' : ''}" data-e="${fid}">
-      ${E(sp.n)} ${used ? '(ishlatilgan · 0 harakat)' : '· 1 harakat'}
+  $('#dt').textContent = `${s.n}: qaysi dalilni ko‘rsatasiz?`;
+  $('#dl').innerHTML = evList.map((ev) => {
+    const used = usedSet.has(ev.id);
+    return `<button type="button" class="pick ${used ? 'used' : ''}" data-e="${ev.id}" ${used ? 'disabled' : ''}>
+      ${ev.isSynth ? '🧪 ' : ''}${E(ev.n)} ${used ? '(tekshirilgan)' : ''}
     </button>`;
   }).join('');
 
   $('#dl').onclick = (ev) => {
     const p = ev.target.closest('.pick');
-    if (!p) return;
-    const eid = p.dataset.e;
-    const already = usedSet.has(eid);
-    const hit = s.br[eid];
-
-    if (!already) {
-      const entry = hit
-        ? { e: eid, k: hit[0], t: hit[1] }
-        : { e: eid, k: 'no', t: 'Bu dalil uning ko‘rsatmasiga zid kelmaydi. Harakat behuda ketdi.' };
-      (st.logs[suspectId] = st.logs[suspectId] || []).push(entry);
-
-      if (hit && hit[0] === 'm') {
-        st.out[suspectId] = true;
-        beep(520, 0.12, 'sine');
-      } else if (hit && hit[0] === 'c') {
-        st.caught[suspectId] = true;
-        beep(150, 0.25, 'sawtooth', 0.09);
-      } else {
-        beep(190, 0.07);
-      }
-    }
+    if (!p || p.disabled) return;
     $('#dlg').close();
-    spendAp(already ? 0 : 1);
+    dispatchAction('confront', { susId, evId: p.dataset.e });
   };
   $('#dlg').showModal();
 }
 
-function openAccuseModal(suspectId) {
-  const s = curCase.suspects.find((x) => x.id === suspectId);
-  if (!s) return;
-  pendingAccuseId = suspectId;
-  $('#accuse-preview').innerHTML = `
-    <div class="avatar-box">${makeAvatar(s.av)}</div>
-    <div>
-      <h3 style="margin:0;">${E(s.n)}</h3>
-      <div style="color:var(--mute);font-size:.86rem;">${E(s.r)}</div>
-    </div>
-  `;
-  $('#accuse-dlg').showModal();
+function openWarrantModal() {
+  if (!curCase) return;
+  $('#w-killer').innerHTML = curCase.suspects.map((s) => `<option value="${s.id}">${E(s.n)} — ${E(s.r)}</option>`).join('');
+  $('#w-method').innerHTML = curCase.methods.map((m) => `<option value="${m.id}">${E(m.label)}</option>`).join('');
+  $('#w-motive').innerHTML = curCase.motives.map((v) => `<option value="${v.id}">${E(v.label)}</option>`).join('');
+  $('#warrant-dlg').showModal();
 }
 
-function finish(accusedId) {
+function evaluateWarrant(warrant) {
+  const sol = curCase.solution;
+  const win = warrant.killer === sol.killer && warrant.method === sol.method && warrant.motive === sol.motive;
+  renderEndScreen(warrant, win);
+  if (net.mode === 'host') {
+    net.conns.forEach((c) => {
+      if (c.open) c.send({ type: 'END', caseId: curCase.id, st, warrant, win });
+    });
+  }
+}
+
+function renderEndScreen(warrant, win) {
   ended = true;
-  const killer = curCase.suspects.find((x) => x.id === curCase.killer);
-  const win = accusedId === curCase.killer;
+  const sol = curCase.solution;
+  const killerObj = curCase.suspects.find((x) => x.id === sol.killer);
+  const methodObj = curCase.methods.find((x) => x.id === sol.method);
+  const motiveObj = curCase.motives.find((x) => x.id === sol.motive);
+
+  const okK = warrant.killer === sol.killer;
+  const okM = warrant.method === sol.method;
+  const okV = warrant.motive === sol.motive;
+
   const score = win ? Math.max(1, st.ap) : 0;
   if (win) setBest(curCase.id, score);
   const best = getBest(curCase.id);
 
   beep(win ? 580 : 140, 0.25, win ? 'triangle' : 'sawtooth');
-
   $('#game').classList.add('hidden');
   $('#end').classList.remove('hidden');
   window.scrollTo(0, 0);
 
-  const rank = !win ? '' : st.ap >= 6 ? 'Bosh Detektiv' : st.ap >= 3 ? 'Katta Tergovchi' : 'Omadli Izquvar';
-  const headline = win
-    ? 'Haqiqiy qotil fosh etildi!'
-    : accusedId
-      ? 'Begunoh odamni ayblab qo‘ydingiz!'
-      : 'Harakatlar tugadi — qotil qochib ketdi!';
-
+  const rank = !win ? '' : st.ap >= 5 ? 'Bosh Detektiv' : st.ap >= 2 ? 'Katta Tergovchi' : 'Izquvar';
   $('#end').innerHTML = `
-    <div class="kicker" style="margin-top:20px;">${win ? 'ISH YOPILDI' : 'ISH OCHIQ QOLDI'}</div>
-    <h2>${headline}</h2>
+    <div class="kicker" style="margin-top:16px;">${win ? 'ISH TO‘LIQ ISBOTLANDI' : 'ORDER RAD ETILDI'}</div>
+    <h2>${win ? 'Tabriklaymiz! Qotil va motiv fosh etildi!' : 'Ayblov orderida xatolik bor!'}</h2>
     ${win ? `<div class="rank-box">UNVON: ${rank.toUpperCase()} · QOLGAN HARAKAT: ${st.ap} · REKORD: ${best}</div>` : ''}
 
-    <div class="accuse-preview" style="margin:16px 0;">
-      <div class="avatar-box" style="border-color:var(--red);">${makeAvatar(killer.av)}</div>
-      <div>
-        <div class="kicker" style="margin-bottom:2px;color:var(--red);">HAQIQIY JINOYATCHI</div>
-        <h3 style="margin:0;">${E(killer.n)}</h3>
-        <div style="color:var(--mute);font-size:.88rem;">${E(killer.r)}</div>
+    <div class="score-grid">
+      <div class="score-cell ${okK ? 'ok' : 'bad'}">
+        <div class="kicker">1. QOTIL</div>
+        <b>${okK ? '✅ To‘g‘ri' : '❌ Xato'}</b>
+      </div>
+      <div class="score-cell ${okM ? 'ok' : 'bad'}">
+        <div class="kicker">2. USUL</div>
+        <b>${okM ? '✅ To‘g‘ri' : '❌ Xato'}</b>
+      </div>
+      <div class="score-cell ${okV ? 'ok' : 'bad'}">
+        <div class="kicker">3. MOTIV</div>
+        <b>${okV ? '✅ To‘g‘ri' : '❌ Xato'}</b>
       </div>
     </div>
 
     <div class="paper" style="margin:16px 0;">
-      <div class="paper-head"><span>TERGOV XULOSASI</span><span>${E(curCase.code)}</span></div>
+      <div class="paper-head"><span>HAQIQIY TERGOV XULOSASI</span><span>${E(curCase.code)}</span></div>
+      <p style="margin:0 0 8px;"><b>Qotil:</b> ${E(killerObj.n)} (${E(killerObj.r)})</p>
+      <p style="margin:0 0 8px;"><b>Usul:</b> ${E(methodObj.label)}</p>
+      <p style="margin:0 0 8px;"><b>Motiv:</b> ${E(motiveObj.label)}</p>
+      <hr style="border:0;border-top:1px dashed #9e8d70;margin:10px 0;">
       <p style="margin:0;">${E(curCase.outro)}</p>
     </div>
 
     <div class="row" style="margin-top:18px;">
-      <button type="button" class="btn" id="btn-replay">Qayta o‘ynash</button>
-      <button type="button" class="btn ghost" id="btn-all-cases">Boshqa ishni tanlash</button>
+      ${net.mode !== 'guest' ? '<button type="button" class="btn" id="btn-replay">Qayta o‘ynash</button>' : ''}
+      <button type="button" class="btn ghost" id="btn-all-cases">Ishlar ro‘yxatiga qaytish</button>
     </div>
   `;
 }
 
+// ============ 6. HODISALAR ============
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
 
   if (b.id === 'sound-toggle-home' || b.id === 'sound-toggle-game') { toggleSound(); return; }
+  if (b.id === 'btn-create-room') { createRoom(); return; }
+  if (b.id === 'btn-join-room') { joinRoom(); return; }
+  if (b.id === 'btn-leave-room') { leaveRoom(false); renderHome(); return; }
   if (b.dataset.openCase) { startCase(b.dataset.openCase); return; }
   if (b.id === 'btn-home' || b.id === 'btn-all-cases') { renderHome(); return; }
   if (b.id === 'btn-replay' && curCase) { startCase(curCase.id); return; }
+  if (b.id === 'btn-open-warrant') { openWarrantModal(); return; }
 
   if (ended) return;
 
-  if (b.dataset.s && st.ap > 0) {
-    if (!st.found.includes(b.dataset.s)) {
-      st.found.push(b.dataset.s);
-      beep(310, 0.05);
-      spendAp(1);
-    }
-  } else if (b.dataset.q && st.ap > 0) {
-    st.asked[b.dataset.q] = true;
-    beep(260, 0.05);
-    spendAp(1);
-  } else if (b.dataset.c) {
-    openConfront(b.dataset.c);
-  } else if (b.dataset.a) {
-    openAccuseModal(b.dataset.a);
+  if (b.dataset.s) dispatchAction('spot', { spotId: b.dataset.s });
+  else if (b.dataset.q) dispatchAction('ask', { susId: b.dataset.q });
+  else if (b.dataset.c) openConfront(b.dataset.c);
+  else if (b.id === 'btn-combine') {
+    const a = $('#comb-a').value;
+    const bVal = $('#comb-b').value;
+    if (a && bVal && a !== bVal) dispatchAction('combine', { a, b: bVal });
+  } else if (b.id === 'btn-send-chat') {
+    sendChatMessage();
   }
 });
 
+function sendChatMessage() {
+  const inp = $('#chat-input');
+  const txt = inp.value.trim();
+  if (!txt || !curCase) return;
+  inp.value = '';
+  const sender = getMyName();
+  if (net.mode === 'guest' && net.hostConn?.open) {
+    net.hostConn.send({ type: 'CHAT', sender, text: txt });
+  } else {
+    pushChat(sender, txt, false);
+  }
+}
+
+$('#chat-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); sendChatMessage(); }
+});
+
 $('#dx').onclick = () => $('#dlg').close();
-$('#accuse-cancel').onclick = () => { pendingAccuseId = null; $('#accuse-dlg').close(); };
-$('#accuse-confirm').onclick = () => {
-  const id = pendingAccuseId;
-  $('#accuse-dlg').close();
-  if (id && !ended) finish(id);
+$('#warrant-cancel').onclick = () => $('#warrant-dlg').close();
+$('#warrant-submit').onclick = () => {
+  const warrant = {
+    killer: $('#w-killer').value,
+    method: $('#w-method').value,
+    motive: $('#w-motive').value
+  };
+  $('#warrant-dlg').close();
+  dispatchAction('finish', { warrant });
 };
 
 $('#case-notes').addEventListener('input', (e) => {
   if (!curCase) return;
-  try { localStorage.setItem('c404_notes_' + curCase.id, e.target.value); } catch (_) {}
+  try { localStorage.setItem('c404_v2_notes_' + curCase.id, e.target.value); } catch (_) {}
 });
 
 renderHome();
